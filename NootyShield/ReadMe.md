@@ -1,22 +1,29 @@
-<div align="center">
+<p align="center">
+  <img width="96" height="96" alt="NootyShield Logo" src="[https://shield.nooty.ir/logo.png](https://shield.nooty.ir/logo.png)" />
+</p>
 
-# 🛡️ سپر نوتی | NootyShield `v1.5.51`
+<h1 align="center">🛡️ سپر نوتی | NootyShield <code>v1.5.51</code></h1>
 
-### مرکز رایگان، متن‌باز و پیشرفتهٔ حریم خصوصی، امنیت وب، ابرتبلیغ‌شکن و ضدردیابی مرورگر (Manifest V3)
+<p align="center">
+  <strong>مرکز رایگان، متن‌باز و پیشرفتهٔ حریم خصوصی، امنیت وب، ابرتبلیغ‌شکن و ضدردیابی مرورگر (Manifest V3)</strong><br/>
+  <sub>Protect · Detect · Control — محافظت · تشخیص · کنترل</sub>
+</p>
 
-**Protect · Detect · Control — محافظت · تشخیص · کنترل**
+<p align="center">
+  <a href="https://github.com/parsaprz429/Nooty/"><img src="https://img.shields.io/badge/Version-1.5.51-5b9bd5?style=for-the-badge" alt="Version 1.5.51" /></a>
+  <a href="https://shield.nooty.ir"><img src="https://img.shields.io/badge/Manifest-V3-2ea87e?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Manifest V3" /></a>
+  <a href="https://github.com/parsaprz429/Nooty/"><img src="https://img.shields.io/badge/Open%20Source-100%25%20Unminified-334155?style=for-the-badge&logo=github" alt="Open Source" /></a>
+  <a href="https://shield.nooty.ir"><img src="https://img.shields.io/badge/Telemetry-Zero%20%7C%20Local--First-2ea87e?style=for-the-badge" alt="Zero Telemetry" /></a>
+  <a href="https://t.me/nootyinfo"><img src="https://img.shields.io/badge/Telegram-@nootyinfo-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" /></a>
+</p>
 
-[[https://img.shields.io/badge/Version-1.5.51-5b9bd5?style=for-the-badge]](https://github.com/parsaprz429/Nooty/)
-[[https://img.shields.io/badge/Manifest-V3-2ea87e?style=for-the-badge&logo=googlechrome&logoColor=white]](https://shield.nooty.ir)
-[[https://img.shields.io/badge/Open%20Source-100%25%20Unminified-334155?style=for-the-badge&logo=github]](https://github.com/parsaprz429/Nooty/)
-[[https://img.shields.io/badge/Telemetry-Zero%20%7C%20Local--First-2ea87e?style=for-the-badge]](https://shield.nooty.ir)
-[[https://img.shields.io/badge/Telegram-@nootyinfo-26A5E4?style=for-the-badge&logo=telegram&logoColor=white]](https://t.me/nootyinfo)
+<p align="center">
+  <a href="https://shield.nooty.ir"><strong>وب‌سایت رسمی (shield.nooty.ir)</strong></a> ·
+  <a href="https://t.me/nootyinfo"><strong>کانال تلگرام (@nootyinfo)</strong></a> ·
+  <a href="https://github.com/parsaprz429/Nooty/"><strong>مخزن گیت‌هاب</strong></a>
+</p>
 
-**[وب‌سایت رسمی (shield.nooty.ir)](https://shield.nooty.ir)** · **[کانال تلگرام (@nootyinfo)](https://t.me/nootyinfo)** · **[مخزن گیت‌هاب](https://github.com/parsaprz429/Nooty/)**
-
-</div>
-
-<div dir="rtl">
+---
 
 **سپر نوتی (NootyShield)** یک افزونهٔ کاملاً رایگان، بدون اشتراک، بدون مبهم‌سازی (`Unminified ES2022+`) و ۱۰۰٪ متن‌باز برای مرورگرهای مبتنی بر **Chromium** (گوگل کروم، بریو، مایکروسافت اج، ویوالدی و اپرا) است. نسخهٔ **`1.5.51`** علاوه بر هماهنگ‌سازی کامل هویت مرورگر با کشور خروجی، **همزیستی بدون تداخل با افزونه‌های VPN کروم**، جلوگیری از نشت **WebRTC و DNS**، محافظت از **اثرانگشت دیجیتال (Anti-Fingerprinting)** و بازگشایی **Google Flow و Gemini**، به یک **ابرتبلیغ‌شکن (Ad Blocker)**، **ضدردیابی (Anti-Tracker)**، **ضدفیشینگ (Anti-Phishing)**، **پایشگر مجوزها** و **ابزار پاک‌سازی مرورگر** با رابط کاربری مینیمال و رنگ‌های آرام‌بخش مجهز شده است — در حالی که روی وب‌سایت‌ها و درگاه‌های بانکی ایران (`.ir`) به‌طور خودکار غیرفعال می‌ماند.
 
@@ -150,8 +157,6 @@
   برای جلوگیری از اختلال در پرداخت‌های بانکی و سرویس‌های داخلی، تمام دامنه‌های `.ir` و فهرست سایت‌های میزبانی‌شده در ایران به‌صورت خودکار مستثنا هستند.
 - **اگر یک سایت خارجی به هم ریخت چه کار کنم؟**
   پنجرهٔ افزونه را باز کنید و روی دکمهٔ **«تعمیر سایت»** بزنید؛ سپرهای سنگین اثرانگشت فقط روی همان دامنه متوقف می‌شوند و امنیت اصلی حفظ می‌شود.
-
-</div>
 
 ---
 
