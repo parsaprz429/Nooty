@@ -211,7 +211,7 @@ $is_search_page = !empty($query);
     <title><?= $is_search_page ? htmlspecialchars($query) . ' - NootyPlus Search' : 'NootyPlus • جستجوی هوشمند و امن' ?></title>
     
     <!-- SEO & Metadata -->
-    <meta name="description" content="موتور جستجوی اختصاصی، امن و پرسرعت اکوسیستم نوتی با هوش مصنوعی و آنالیز همزمان چند موتور جستجو.">
+    <meta name="description" content="NootyPlus Search، رابط جستجوی وب نوتی با PHP برای وارد کردن عبارت و نمایش نتایج جستجو.">
     <meta name="author" content="Nooty Ecosystem">
     <meta name="theme-color" content="#090a0f">
 
