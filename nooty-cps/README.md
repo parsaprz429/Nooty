@@ -23,3 +23,19 @@ Open [index.html](index.html), select a duration, click to start and reset to re
 The HTML file contains the interface and test logic. No local dependency installation is needed.
 
 [خانه Nooty / Nooty home](../README.md) · [گزارش مشکل / Issues](https://github.com/parsaprz429/Nooty/issues)
+
+## ❓ پرسش‌های رایج / FAQ
+
+### نتیجه CPS چیست؟
+
+CPS تعداد کلیک در ثانیه است. برای مقایسه چند آزمون، مدت یکسانی انتخاب کنید. نتیجه به ورودی دستگاه و مرورگر وابسته است.
+
+### What does CPS mean?
+
+CPS means clicks per second. Use the same duration when comparing attempts. Results depend on the input device and browser.
+
+## 🛠️ توسعه / Development
+
+برای تغییر رابط یا منطق آزمون، فایل HTML را ویرایش و در مرورگر بازخوانی کنید. حالت‌های زمانی و شروع مجدد را بررسی کنید.
+
+Edit the HTML file to change the interface or test logic. Reload it in a browser and check each duration and the reset action.
