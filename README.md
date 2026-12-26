@@ -1,5 +1,16 @@
 # Nooty | اکوسیستم متن‌باز نوتی
 
+<p align="center">
+  <img src="assets/nooty-banner.png" alt="NootyCLI — AI coding assistant | دستیار برنامه‌نویسی نوتی" width="100%">
+</p>
+
+<p align="center">
+  <a href="docs/cli-fa.md">📖 راهنمای فارسی</a> ·
+  <a href="docs/cli-en.md">📘 English guide</a> ·
+  <a href="CONTRIBUTING.md">🤝 Contribute</a>
+</p>
+
+
 Nooty مجموعه‌ای از ابزارهای وب و ابزارهای خط فرمان است. این مخزن کد منبع ابزارهای نوتی و دستیار برنامه‌نویسی NootyCLI را در بر می‌گیرد.
 
 [وب‌سایت نوتی](https://nooty.ir) · [وب‌سایت CLI](https://cli.nooty.ir) · [گزارش مشکل](https://github.com/parsaprz429/Nooty/issues)
