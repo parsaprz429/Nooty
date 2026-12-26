@@ -440,7 +440,7 @@
 
     // Persian Number Formatting
     function formatFaNum(num) {
-        return Number(num).toLocaleString('fa-IR');
+        return Number(num).toLocaleString(new URLSearchParams(location.search).get('lang') === 'en' ? 'en-US' : 'fa-IR');
     }
 
     // Slider Event Handler
@@ -469,7 +469,7 @@
         gainNode.connect(audioCtx.destination);
         osc.start();
 
-        playBtn.textContent = '⏹ توقف پخش';
+        playBtn.textContent = new URLSearchParams(location.search).get('lang') === 'en' ? '⏹ Stop playback' : '⏹ توقف پخش';
         playBtn.className = 'btn btn-stop';
         playing = true;
     }
@@ -490,7 +490,7 @@
                 audioCtx.close();
                 audioCtx = null;
             }
-            playBtn.textContent = '▶ شروع پخش';
+            playBtn.textContent = new URLSearchParams(location.search).get('lang') === 'en' ? '▶ Start playback' : '▶ شروع پخش';
             playBtn.className = 'btn btn-play';
             playing = false;
         }, 60);
@@ -513,6 +513,44 @@
     window.addEventListener('beforeunload', () => {
         if (playing) stopAudio();
     });
+})();
+</script>
+
+<script>
+(function () {
+    const url = new URL(location.href);
+    const english = url.searchParams.get('lang') === 'en';
+    const nav = document.createElement('nav');
+    nav.setAttribute('aria-label', 'Language');
+    nav.style.cssText = 'display:flex;justify-content:center;gap:12px;padding:8px;position:relative;z-index:5';
+    for (const [code, label] of [['fa', 'فارسی'], ['en', 'English']]) {
+        const link = document.createElement('a');
+        const target = new URL(url);
+        target.searchParams.set('lang', code);
+        link.href = target.toString();
+        link.textContent = label;
+        link.style.cssText = 'color:inherit;text-decoration:underline';
+        nav.appendChild(link);
+    }
+    document.body.prepend(nav);
+    if (!english) return;
+    document.documentElement.lang = 'en';
+    document.documentElement.dir = 'ltr';
+    document.title = 'Nooty Frequency Generator';
+    document.querySelector('.modal-box h2').textContent = 'Warning and terms of use';
+    const paragraphs = document.querySelectorAll('.modal-box p');
+    paragraphs[0].textContent = 'This tool only plays audio frequencies. It is not a medical hearing test and cannot replace a professional examination.';
+    paragraphs[1].textContent = 'Keep your device volume low to reduce the risk of hearing damage.';
+    document.getElementById('acceptBtn').textContent = '✅ I understand';
+    document.querySelector('.card h3').textContent = '🔊 Nooty Frequency Generator';
+    document.querySelector('.freq-unit').textContent = 'Hertz (Hz)';
+    document.getElementById('slider').setAttribute('aria-label', 'Select frequency');
+    const labels = document.querySelectorAll('.range-labels span');
+    labels[0].textContent = '1,000 Hz';
+    labels[1].textContent = '40,000 Hz';
+    document.getElementById('playBtn').textContent = '▶ Start playback';
+    document.querySelector('.footer .brand').textContent = 'Nooty Ecosystem';
+    document.querySelector('.footer > div:last-child').textContent = 'Audio frequency tool | Not a medical device';
 })();
 </script>
 </body>
