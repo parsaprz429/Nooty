@@ -14,7 +14,7 @@ Nooty مجموعه‌ای از ابزارهای وب و ابزارهای خط ف
 | NootyCPS | سنجش تعداد کلیک در ثانیه در مرورگر | [تست کلیک](nooty-cps/index.html) |
 | NootyHide | ابزار پردازش متن در مرورگر | [رابط وب](nooty-hide/index.html) |
 | NootySpeedTest | بررسی دسترس‌پذیری وب‌سایت‌ها | [رابط وب](nooty-speedtest/index.php) |
-| Frequency Generator | تولید فرکانس صوتی در مرورگر | [آزمایش صوت](Hearing%20test/index.html) |
+| Frequency Generator | تولید فرکانس صوتی در مرورگر | [تولید صوت](Hearing%20test/index.html) |
 | NootyShield | پروژه مستقل در پوشه NootyShield | [مستندات](NootyShield/ReadMe.md) |
 
 ## شروع کار با CLI
