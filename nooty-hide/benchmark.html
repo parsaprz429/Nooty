@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>NootyHide · Algorithm Lab</title>
+<meta name="description" content="نمایش زنده عملیات رمزنگاری NootyHide — Argon2id + X-Wing + AES-256-GCM، همه در مرورگر شما.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" type="image/png" href="https://nooty.ir/logo.png">
+
+<style>
+@font-face{font-family:'Vazirmatn';src:url('https://ai.nooty.ir/libs/fonts/Vazirmatn%5Bwght%5D.woff2') format('woff2-variations');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url('https://ai.nooty.ir/libs/fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+
+:root{
+  --bg:#050506;--card:#0c0d12;--card2:#11131a;--line:rgba(255,255,255,.07);
+  --text:#ececf1;--dim:#8b8d98;--blue:#4f8cff;--cyan:#22d3ee;--green:#10b981;
+  --red:#ef4444;--amber:#f59e0b;--purple:#8b5cf6;
+  --mono:ui-monospace,'Cascadia Code','JetBrains Mono',Menlo,monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn',system-ui,sans-serif}
+body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.7;overflow-x:hidden;
+  background-image:radial-gradient(circle at 15% 0%,rgba(79,140,255,.06),transparent 40%),
+                   radial-gradient(circle at 85% 100%,rgba(139,92,246,.05),transparent 40%)}
+
+.wrap{width:min(980px,94vw);margin:0 auto;padding:1.2rem 1rem 3rem}
+
+/* Header */
+header{display:flex;align-items:center;justify-content:space-between;padding:.6rem 0 2rem;gap:1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem;color:var(--text);text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card2);object-fit:cover}
+.brand-text{direction:ltr;unicode-bidi:isolate;display:inline-flex;align-items:baseline}
+.brand-text .accent{color:var(--blue)}
+.lab-tag{font-size:.68rem;color:var(--dim);border:1px solid var(--line);padding:.22rem .65rem;border-radius:999px;font-family:var(--mono);letter-spacing:.3px;direction:ltr}
+
+/* Hero */
+.hero{padding:1rem 0 2.5rem;text-align:center}
+.hero h1{font-size:clamp(1.4rem,3vw,2rem);font-weight:900;letter-spacing:-.3px;margin-bottom:.7rem;line-height:1.35}
+.hero .lead{font-size:.92rem;color:var(--dim);max-width:600px;margin:0 auto 1.6rem;line-height:1.8}
+.cta{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+.run-btn{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;border:0;cursor:pointer;
+  font-weight:800;font-size:.9rem;border-radius:12px;padding:.85rem 1.8rem;display:inline-flex;align-items:center;gap:.55rem;
+  box-shadow:0 10px 28px rgba(79,140,255,.32);transition:.25s}
+.run-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 34px rgba(79,140,255,.42)}
+.run-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.status-line{font-size:.76rem;color:var(--dim);min-height:1.3em}
+.status-line.err{color:var(--red)}
+.status-line.ok{color:var(--green)}
+
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin-top:1.8rem;max-width:640px;margin-inline:auto}
+.total-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;text-align:center}
+.total-card .tl{font-size:.7rem;color:var(--dim);margin-bottom:.25rem}
+.total-card .tv{font-family:var(--mono);font-size:1.05rem;font-weight:800;color:var(--cyan);direction:ltr}
+.total-card .tv .u{font-size:.68rem;color:var(--dim);margin-inline-start:3px}
+.total-card.highlight .tv{color:var(--green)}
+
+/* Sections */
+section{margin-top:3rem}
+.sec-head{margin-bottom:1.4rem}
+.sec-head h2{font-size:1.1rem;font-weight:800;margin-bottom:.35rem;display:flex;align-items:center;gap:8px}
+.sec-head .sub{font-size:.8rem;color:var(--dim);line-height:1.7}
+.sec-ic{width:20px;height:20px;color:var(--blue);flex:0 0 auto}
+.sec-ic svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Pipeline */
+.steps{display:flex;flex-direction:column;gap:0}
+.step{display:grid;grid-template-columns:44px 1fr;gap:1rem;padding-bottom:1.5rem;position:relative}
+.step:not(:last-child)::after{content:'';position:absolute;right:21px;top:44px;bottom:0;width:2px;
+  background:linear-gradient(to bottom,rgba(79,140,255,.5),rgba(79,140,255,.08))}
+.step-icon{width:44px;height:44px;border-radius:50%;background:var(--card2);border:2px solid var(--blue);
+  display:grid;place-items:center;color:var(--blue);position:relative;z-index:1;flex:0 0 auto}
+.step-icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.step-body{padding-top:4px}
+.step-head{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.35rem}
+.step-num{font-family:var(--mono);font-size:.72rem;color:var(--blue);font-weight:700;direction:ltr}
+.step-title{font-weight:700;font-size:.92rem;color:var(--text)}
+.step-meta{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.45rem}
+.step-tech{font-family:var(--mono);font-size:.68rem;color:var(--cyan);direction:ltr;
+  background:rgba(34,211,238,.07);padding:2px 8px;border-radius:6px;border:1px solid rgba(34,211,238,.15)}
+.step-size{font-family:var(--mono);font-size:.68rem;color:var(--dim);direction:ltr}
+.step-plain{font-size:.82rem;color:var(--dim);line-height:1.75}
+
+/* Bench Grid */
+.bench-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem}
+.bench-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem;
+  display:flex;flex-direction:column;gap:.5rem;transition:border-color .25s,background .25s}
+.bench-card[data-state="done"]{border-color:rgba(79,140,255,.22)}
+.bench-card[data-state="running"]{border-color:var(--amber)}
+.bench-head{display:flex;align-items:center;gap:.55rem}
+.bench-ic{width:16px;height:16px;color:var(--blue);flex:0 0 auto}
+.bench-ic svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bench-label{font-weight:700;font-size:.86rem}
+.bench-value{font-family:var(--mono);font-size:1.45rem;font-weight:800;color:var(--dim);direction:ltr;line-height:1.2;min-height:1.5em}
+.bench-card[data-state="done"] .bench-value{color:var(--cyan)}
+.bench-card[data-state="running"] .bench-value{color:var(--amber)}
+.bench-value .u{font-size:.62rem;color:var(--dim);font-weight:600;margin-inline-start:3px}
+.bench-sub{font-size:.68rem;color:var(--dim);direction:rtl}
+.bench-tech{font-family:var(--mono);font-size:.66rem;color:var(--dim);direction:ltr;
+  background:rgba(255,255,255,.03);padding:3px 8px;border-radius:6px;display:inline-block;align-self:flex-start}
+.bench-plain{font-size:.76rem;color:var(--dim);line-height:1.7;margin-top:.35rem;padding-top:.7rem;
+  border-top:1px dashed var(--line)}
+
+/* Comparison */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cmp-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem}
+.cmp-card.win{border-color:rgba(16,185,129,.3);background:linear-gradient(135deg,var(--card),rgba(16,185,129,.03))}
+.cmp-title{font-weight:800;font-size:.9rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem}
+.cmp-title .dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.cmp-card.win .cmp-title .dot{background:var(--green)}
+.cmp-val{font-family:var(--mono);font-size:1.6rem;font-weight:800;color:var(--text);direction:ltr;margin-bottom:.6rem}
+.cmp-val .u{font-size:.68rem;color:var(--dim);margin-inline-start:3px}
+.cmp-note{font-size:.76rem;color:var(--dim);line-height:1.7}
+.cmp-note strong{color:var(--text)}
+
+.cmp-banner{grid-column:1/-1;background:linear-gradient(135deg,rgba(79,140,255,.06),rgba(139,92,246,.04));
+  border:1px solid rgba(79,140,255,.18);border-radius:14px;padding:1rem 1.2rem;font-size:.8rem;color:var(--dim);line-height:1.75}
+.cmp-banner strong{color:var(--text)}
+
+/* Why it matters */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+.why-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem}
+.why-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.55rem}
+.why-ic{width:18px;height:18px;color:var(--green);flex:0 0 auto}
+.why-ic svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.why-title{font-weight:800;font-size:.88rem;color:var(--text)}
+.why-text{font-size:.8rem;color:var(--dim);line-height:1.75}
+
+/* Self-test */
+.self-list{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem;display:flex;flex-direction:column;gap:.7rem}
+.self-line{display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:var(--dim)}
+.self-ic{width:16px;height:16px;flex:0 0 auto}
+.self-ic svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.self-line.ok{color:var(--text)}
+.self-line.ok .self-ic{color:var(--green)}
+.self-line.bad{color:var(--red)}
+.self-line.bad .self-ic{color:var(--red)}
+.self-num{font-family:var(--mono);font-size:.7rem;color:var(--dim);direction:ltr;min-width:18px}
+
+/* Details / Spec */
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem;margin-top:2rem}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;list-style:none;display:flex;align-items:center;gap:.5rem;color:var(--text)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'▸';color:var(--blue);transition:.2s;display:inline-block}
+details[open] summary::before{transform:rotate(90deg)}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem 1.2rem;margin-top:1rem;font-size:.74rem}
+.spec-grid div{display:flex;justify-content:space-between;gap:.6rem;padding:.25rem 0;border-bottom:1px dashed var(--line)}
+.spec-grid span:first-child{color:var(--dim)}
+.spec-grid span:last-child{font-family:var(--mono);color:var(--text);direction:ltr;text-align:left}
+
+footer{text-align:center;font-size:.72rem;color:var(--dim);padding:2rem 1rem 1rem}
+footer a{color:var(--blue);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:640px){
+  .compare{grid-template-columns:1fr}
+  .spec-grid{grid-template-columns:1fr}
+  .step{grid-template-columns:38px 1fr;gap:.75rem}
+  .step-icon{width:38px;height:38px}
+  .step:not(:last-child)::after{right:18px;top:38px}
+  .step-icon svg{width:17px;height:17px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="brand" href="https://nooty.ir" aria-label="NootyHide">
+    <img src="https://nooty.ir/logo.png" alt="" id="brandImg">
+    <span class="brand-text" dir="ltr">Nooty<span class="accent">Hide</span></span>
+  </a>
+  <span class="lab-tag">Algorithm Lab</span>
+</header>
+
+<section class="hero">
+  <h1>چطور NootyHide از داده شما محافظت می‌کند</h1>
+  <p class="lead">هر بار که متن خود را رمز می‌کنید، ۸ مرحله رمزنگاری در مرورگر شما اجرا می‌شود. این صفحه همان عملیات واقعی را زنده اندازه‌گیری می‌کند — نه از سرور، نه از نمودار آماده.</p>
+  <div class="cta">
+    <button class="run-btn" id="runBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+      <span>اجرای کامل بنچمارک</span>
+    </button>
+  </div>
+  <div class="status-line" id="status">آماده — کتابخانه‌ها در حال بارگذاری...</div>
+  <div class="totals" id="totals"></div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2><span class="sec-ic" id="icPipe"></span> مسیر رمزگذاری</h2>
+    <p class="sub">۸ مرحله از رمز عبور تا خروجی <code style="font-family:var(--mono);font-size:.78em;direction:ltr">NH3.3-</code>. هر مرحله با اندازه داده واقعی و توضیح ساده.</p>
+  </div>
+  <div class="steps" id="steps"></div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2><span class="sec-ic" id="icBench"></span> اندازه‌گیری زنده</h2>
+    <p class="sub">اعداد مستقیم از CPU مرورگر شما می‌آیند. میانه چند اجرا، با <code style="font-family:var(--mono);font-size:.78em">performance.now()</code>.</p>
+  </div>
+  <div class="bench-grid" id="benchGrid"></div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2><span class="sec-ic" id="icCmp"></span> چرا Argon2id به‌جای PBKDF2؟</h2>
+    <p class="sub">هر دو روی همین دستگاه اندازه‌گیری می‌شوند تا تفاوت واقعی را ببینید.</p>
+  </div>
+  <div class="compare" id="compare"></div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2><span class="sec-ic" id="icWhy"></span> چرا این مهم است؟</h2>
+    <p class="sub">چهار تضمین امنیتی که از معماری v3.3 بیرون می‌آید.</p>
+  </div>
+  <div class="why-grid" id="whyGrid"></div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2><span class="sec-ic" id="icSelf"></span> خودآزمایی</h2>
+    <p class="sub">۴ آزمونی که هر ابزار رمزنگاری واقعی باید پاس کند — با داده واقعی در همین صفحه.</p>
+  </div>
+  <div class="self-list" id="selfList"></div>
+</section>
+
+<details>
+  <summary>جزئیات فنی و اندازه‌های دقیق</summary>
+  <div class="spec-grid" id="specGrid"></div>
+</details>
+
+<footer>
+  © 2026 Nooty Ecosystem — <a href="https://nooty.ir">nooty.ir</a> · پردازش تماماً محلی
+</footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/hash-wasm@4/dist/argon2.umd.min.js"></script>
+<script type="module">
+'use strict';
+
+/* ============================================================
+   Icons — inline SVG, minimal stroke
+   ============================================================ */
+const P = {
+  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2M14 9l2 2"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+  dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.1" fill="currentColor" stroke="none"/>',
+  lock:'<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  shuffle:'<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+  package:'<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>',
+  send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+  brain:'<path d="M12 2a4 4 0 0 0-4 4 3 3 0 0 0-2 5 3 3 0 0 0 2 5 4 4 0 0 0 8 0 3 3 0 0 0 2-5 3 3 0 0 0-2-5 4 4 0 0 0-4-4z"/><path d="M12 6v12"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  unlock:'<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+  fingerprint:'<path d="M12 11a3 3 0 0 0-3 3c0 3 1 5 2 7M12 11a3 3 0 0 1 3 3c0 2-.3 4-1 6M8 11a5 5 0 0 1 8 0M5 12a7 7 0 0 1 14 0c0 2-.3 4-.8 6M12 5a8 8 0 0 0-8 8"/>',
+  check:'<path d="M20 6L9 17l-5-5"/>',
+  x:'<path d="M18 6L6 18M6 6l12 12"/>',
+  play:'<path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none"/>',
+  flask:'<path d="M9 3h6M10 3v6L4 20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1L14 9V3"/><path d="M7 16h10"/>'
+};
+const ic = (name, cls='') => `<span class="${cls}"><svg viewBox="0 0 24 24" aria-hidden="true">${P[name]}</svg></span>`;
+
+/* ============================================================
+   Crypto constants (matching v3.3)
+   ============================================================ */
+const te = new TextEncoder();
+const td = new TextDecoder();
+const ARGON = { t: 3, m: 65536, p: 4, dkLen: 32 };
+const VERSION = 0x03, SALT_LEN = 16, IV_LEN = 12;
+const CT_H_LEN = 1120, SK_LEN = 32, ENC_SK_LEN = 48;
+const PREFIX = 'NH3.3-';
+
+/* ============================================================
+   Crypto primitives
+   ============================================================ */
+async function argon2id(pw, salt){
+  if (window.hashwasm && typeof window.hashwasm.argon2id === 'function'){
+    const out = await window.hashwasm.argon2id({
+      password: pw, salt, parallelism: ARGON.p, iterations: ARGON.t,
+      memorySize: ARGON.m, hashLength: ARGON.dkLen, outputType: 'binary'
+    });
+    return out instanceof Uint8Array ? out : new Uint8Array(out);
+  }
+  const { argon2id: nb } = await import('https://esm.sh/@noble/hashes@2.4.0/argon2.js');
+  return nb(pw, salt, { t: ARGON.t, m: ARGON.m, p: ARGON.p, dkLen: ARGON.dkLen });
+}
+
+async function pbkdf2(pw, salt){
+  const base = await crypto.subtle.importKey('raw', te.encode(pw), 'PBKDF2', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits(
+    { name:'PBKDF2', salt, iterations: 600000, hash: 'SHA-256' }, base, 256
+  ));
+}
+
+let XWing = null;
+async function loadXWing(){
+  const urls = [
+    'https://esm.sh/@noble/post-quantum@0.7.1/hybrid.js',
+    'https://cdn.jsdelivr.net/npm/@noble/post-quantum@0.7.1/hybrid.js/+esm'
+  ];
+  for (const u of urls){
+    try {
+      const m = await import(u);
+      if (m.ml_kem768_x25519) return m.ml_kem768_x25519;
+    } catch(_){}
+  }
+  throw new Error('@noble/post-quantum failed to load');
+}
+
+async function hkdf(ikm, salt, info, len = 32){
+  const key = await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits(
+    { name:'HKDF', hash:'SHA-256', salt, info: te.encode(info) }, key, len * 8
+  ));
+}
+
+async function aesEnc(k, iv, pt, aad){
+  const key = await crypto.subtle.importKey('raw', k, 'AES-GCM', false, ['encrypt']);
+  return new Uint8Array(await crypto.subtle.encrypt(
+    { name:'AES-GCM', iv, additionalData: aad, tagLength: 128 }, key, pt
+  ));
+}
+async function aesDec(k, iv, ct, aad){
+  const key = await crypto.subtle.importKey('raw', k, 'AES-GCM', false, ['decrypt']);
+  return new Uint8Array(await crypto.subtle.decrypt(
+    { name:'AES-GCM', iv, additionalData: aad, tagLength: 128 }, key, ct
+  ));
+}
+
+function concat(...arrs){
+  const total = arrs.reduce((s, a) => s + a.length, 0);
+  const out = new Uint8Array(total);
+  let o = 0;
+  for (const a of arrs){ out.set(a, o); o += a.length; }
+  return out;
+}
+function b64uEnc(b){
+  let s = '';
+  for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function b64uDec(s){
+  s = s.replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  const bin = atob(s);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+/* ============================================================
+   Full crypto pipeline (identical to v3.3)
+   ============================================================ */
+async function encrypt(password, plaintext){
+  const salt = crypto.getRandomValues(new Uint8Array(SALT_LEN));
+  const kpw = await argon2id(password, salt);
+
+  const kp = XWing.keygen();
+  const { cipherText: ct_h, sharedSecret: ss_h } = XWing.encapsulate(kp.publicKey);
+
+  const iv_sk = crypto.getRandomValues(new Uint8Array(IV_LEN));
+  const enc_sk = await aesEnc(kpw, iv_sk, kp.secretKey, te.encode('NH3.3:sk:v1'));
+
+  const dek = await hkdf(ss_h, salt, 'NH3.3:dek:v1', 32);
+  const iv_m = crypto.getRandomValues(new Uint8Array(IV_LEN));
+  const ctHash = new Uint8Array(await crypto.subtle.digest('SHA-256', ct_h));
+  const aad_m = concat(te.encode('NH3.3:msg:v1'), ctHash);
+  const ct_m = await aesEnc(dek, iv_m, te.encode(plaintext), aad_m);
+
+  const payload = concat(
+    new Uint8Array([VERSION]), salt, ct_h, iv_sk, enc_sk, iv_m, ct_m
+  );
+  return PREFIX + b64uEnc(payload);
+}
+
+async function decrypt(password, ciphertext){
+  if (!ciphertext.startsWith(PREFIX)) throw new Error('Invalid prefix');
+  const payload = b64uDec(ciphertext.slice(PREFIX.length));
+  const minLen = 1 + SALT_LEN + CT_H_LEN + IV_LEN + ENC_SK_LEN + IV_LEN + 16;
+  if (payload.length < minLen) throw new Error('Truncated');
+  if (payload[0] !== VERSION) throw new Error('Unsupported version');
+
+  let o = 1;
+  const salt = payload.slice(o, o + SALT_LEN); o += SALT_LEN;
+  const ct_h = payload.slice(o, o + CT_H_LEN); o += CT_H_LEN;
+  const iv_sk = payload.slice(o, o + IV_LEN); o += IV_LEN;
+  const enc_sk = payload.slice(o, o + ENC_SK_LEN); o += ENC_SK_LEN;
+  const iv_m = payload.slice(o, o + IV_LEN); o += IV_LEN;
+  const ct_m = payload.slice(o);
+
+  const kpw = await argon2id(password, salt);
+  const sk = await aesDec(kpw, iv_sk, enc_sk, te.encode('NH3.3:sk:v1'));
+
+  let ss_h;
+  try { ss_h = XWing.decapsulate(ct_h, sk); }
+  catch(_) { throw new Error('Decapsulation failed'); }
+
+  const dek = await hkdf(ss_h, salt, 'NH3.3:dek:v1', 32);
+  const ctHash = new Uint8Array(await crypto.subtle.digest('SHA-256', ct_h));
+  const aad_m = concat(te.encode('NH3.3:msg:v1'), ctHash);
+  const plain = await aesDec(dek, iv_m, ct_m, aad_m);
+  return td.decode(plain);
+}
+
+/* ============================================================
+   Benchmark helper
+   ============================================================ */
+async function bench(fn, runs){
+  const times = [];
+  for (let i = 0; i < runs; i++){
+    const t0 = performance.now();
+    await fn();
+    times.push(performance.now() - t0);
+    await new Promise(r => setTimeout(r, 0));
+  }
+  times.sort((a, b) => a - b);
+  return { ms: times[Math.floor(times.length / 2)], runs };
+}
+
+/* ============================================================
+   Pipeline data (8 stages)
+   ============================================================ */
+const PIPELINE = [
+  {
+    icon:'brain', num:'01', title:'مشتق‌سازی کلید از رمز عبور',
+    tech:'Argon2id · m=64 MiB · t=3 · p=4 · dkLen=32',
+    size:'K_pw = 32 B',
+    plain:'رمز عبور شما با ۶۴ مگابایت حافظه و ۳ دور پردازش به یک کلید ۲۵۶ بیتی تبدیل می‌شود. این کار کرک با کارت گرافیک را به‌شدت گران می‌کند.'
+  },
+  {
+    icon:'dice', num:'02', title:'تولید جفت‌کلید موقت',
+    tech:'X-Wing = ML-KEM-768 + X25519 · pk=1216 B · sk=32 B',
+    size:'pk_h=1216 B · sk_h=32 B',
+    plain:'دو قفل روی هم ساخته می‌شود: یکی کلاسیک (X25519) که امروز کار می‌کند، یکی پساکوانتومی (ML-KEM-768) که در برابر کامپیوترهای آینده مقاوم است.'
+  },
+  {
+    icon:'shield', num:'03', title:'تبادل راز مشترک',
+    tech:'Encaps(pk_h) → ct_h=1120 B · ss_h=32 B',
+    size:'ct_h=1120 B · ss_h=32 B',
+    plain:'با کلید عمومی، یک راز مشترک ۲۵۶ بیتی ساخته و در یک بسته رمزگذاری‌شده بسته‌بندی می‌شود. فقط صاحب کلید خصوصی می‌تواند بعداً بازش کند.'
+  },
+  {
+    icon:'lock', num:'04', title:'پاکت کلید خصوصی موقت',
+    tech:'AES-256-GCM(K_pw, sk_h) · IV=12 B · AAD="NH3.3:sk:v1"',
+    size:'enc_sk=48 B',
+    plain:'کلید خصوصی موقت با کلید مشتق از رمز عبور شما رمز می‌شود. این یعنی فقط شما می‌توانید بعداً رمزگشایی کنید — حتی اگر密文 لو برود.'
+  },
+  {
+    icon:'shuffle', num:'05', title:'مشتق‌سازی کلید پیام',
+    tech:'HKDF-SHA-256(ss_h, salt) · info="NH3.3:dek:v1" · 32 B',
+    size:'DEK=32 B',
+    plain:'از راز مشترک، یک کلید تازه و مستقل برای همین پیام استخراج می‌شود. این کار باعث می‌شود پیام‌های مختلف به هم ربط پیدا نکنند.'
+  },
+  {
+    icon:'lock', num:'06', title:'رمزنگاری متن اصلی',
+    tech:'AES-256-GCM(DEK, plaintext, AAD) · IV=12 B · AAD="NH3.3:msg:v1"‖SHA-256(ct_h)',
+    size:'ct_m = len + 16 B',
+    plain:'متن شما با استاندارد جهانی AES-256 رمز می‌شود و یک اثر انگشت دیجیتال (AAD) به آن می‌چسبد. اگر کسی حتی یک بایت را عوض کند، رمزگشایی فوراً شکست می‌خورد.'
+  },
+  {
+    icon:'package', num:'07', title:'بسته‌بندی همه قطعات',
+    tech:'v(1) ‖ salt(16) ‖ ct_h(1120) ‖ iv_sk(12) ‖ enc_sk(48) ‖ iv_m(12) ‖ ct_m',
+    size:'= 1221 + len + 16 B',
+    plain:'همه قطعات به ترتیب و با پیشوند نسخه کنار هم چیده می‌شوند تا خروجی نهایی یکدست باشد.'
+  },
+  {
+    icon:'send', num:'08', title:'خروجی آماده اشتراک',
+    tech:'NH3.3- + base64url(payload)',
+    size:'≈ 1.33× payload',
+    plain:'خروجی نهایی با پیشوند NH3.3- و کدگذاری base64url آماده کپی و اشتراک‌گذاری است. هر کس آن را ببیند، بدون رمز عبور شما هیچ کاری نمی‌تواند بکند.'
+  }
+];
+
+/* ============================================================
+   Benchmark card definitions
+   ============================================================ */
+const BENCH = [
+  { id:'argon', icon:'brain', label:'Argon2id',
+    tech:'m=64 MiB · t=3 · p=4',
+    plain:'۶۴ مگابایت حافظه به‌ازای هر تلاش. کرک با GPU به‌شدت گران می‌شود.' },
+  { id:'pbkdf2', icon:'clock', label:'PBKDF2 (مقایسه)',
+    tech:'600,000 iterations · SHA-256',
+    plain:'روش قدیمی‌تر — بدون هزینه حافظه. فقط CPU مصرف می‌کند.' },
+  { id:'kg', icon:'dice', label:'X-Wing KeyGen',
+    tech:'ML-KEM-768 + X25519',
+    plain:'تولید جفت‌کلید پساکوانتومی موقت — سریع و سبک.' },
+  { id:'enc', icon:'shield', label:'X-Wing Encaps',
+    tech:'ML-KEM-768 + X25519 · ct=1120 B',
+    plain:'تبادل راز مشترک با کلید عمومی — پایه امنیت پساکوانتومی.' },
+  { id:'dec', icon:'unlock', label:'X-Wing Decaps',
+    tech:'ML-KEM-768 + X25519 · sk=32 B',
+    plain:'بازیابی راز مشترک از密文 با کلید خصوصی.' },
+  { id:'hkdf', icon:'shuffle', label:'HKDF-SHA-256',
+    tech:'per call (÷1000)',
+    plain:'مشتق‌سازی کلید تازه از راز مشترک — تقریباً آنی.' },
+  { id:'aes', icon:'lock', label:'AES-256-GCM (1 KB)',
+    tech:'per call (÷1000) · WebCrypto',
+    plain:'رمزنگاری استاندارد جهانی — در سخت‌افزار مدرن نزدیک به آنی.' },
+  { id:'fullEnc', icon:'package', label:'رمزگذاری کامل',
+    tech:'Argon2id + X-Wing + HKDF + AES',
+    plain:'کل مسیر از رمز عبور تا خروجی NH3.3-. گلوگاه: Argon2id.' },
+  { id:'fullDec', icon:'send', label:'رمزگشایی کامل',
+    tech:'Argon2id + Decaps + HKDF + AES',
+    plain:'کل مسیر معکوس — تقریباً هم‌زمان با رمزگذاری.' }
+];
+
+/* ============================================================
+   Comparison data
+   ============================================================ */
+const COMPARE = [
+  { id:'argon', win:true, icon:'brain', title:'Argon2id',
+    note:'<strong>حافظه‌سخت</strong> — هر تلاش ۶۴ مگابایت RAM می‌خواهد. کرک با GPU/ASIC به‌شدت گران می‌شود. استاندارد RFC 9106.' },
+  { id:'pbkdf2', win:false, icon:'clock', title:'PBKDF2',
+    note:'فقط CPU — بدون هزینه حافظه. حمله با GPU سریع‌تر و ارزان‌تر است. برای رمزهای ضعیف، توصیه نمی‌شود.' }
+];
+
+/* ============================================================
+   Why-it-matters cards
+   ============================================================ */
+const WHY = [
+  { icon:'eye', title:'حتی اگر سرور لو برود',
+    text:'همه‌چیز در مرورگر شما اجرا می‌شود. هیچ متنی، هیچ رمزی، هیچ کلیدی به هیچ سروری فرستاده نمی‌شود. امنیت شما به امنیت سرور وابسته نیست.' },
+  { icon:'shield', title:'حتی اگر کامپیوتر کوانتومی بیاید',
+    text:'X-Wing دو الگوریتم را ترکیب می‌کند: X25519 (کلاسیک) و ML-KEM-768 (پساکوانتومی). حتی اگر یکی شکسته شود، دیگری امنیت را حفظ می‌کند.' },
+  { icon:'brain', title:'حتی اگر رمز عبور ضعیف باشد',
+    text:'Argon2id هر تلاش کرک را ۶۴ مگابایت حافظه و صدها میلی‌ثانیه زمان می‌طلبد. کرک با GPU و ASIC به‌شدت گران می‌شود.' },
+  { icon:'fingerprint', title:'حتی اگر یک بایت دستکاری شود',
+    text:'AES-256-GCM با AAD کار می‌کند. هر تغییری در密文 یا داده‌های عمومی، رمزگشایی را فوراً شکست می‌دهد — بدون لو دادن علت.' }
+];
+
+/* ============================================================
+   Spec grid data
+   ============================================================ */
+const SPECS = [
+  ['KEM', 'X-Wing (ML-KEM-768 + X25519)'],
+  ['KDF', 'Argon2id · m=65536 KiB · t=3 · p=4 · dkLen=32 · RFC 9106'],
+  ['HKDF', 'SHA-256 · info="NH3.3:dek:v1" · RFC 5869'],
+  ['AEAD', 'AES-256-GCM · IV=96-bit · tag=128-bit · AAD · NIST SP 800-38D'],
+  ['Combiner', 'SHA3-256 (X-Wing label)'],
+  ['Format', 'NH3.3- + base64url(v ‖ salt ‖ ct_h ‖ iv_sk ‖ enc_sk ‖ iv_m ‖ ct_m)'],
+  ['Sizes', 'pk=1216 B · sk=32 B · ct_h=1120 B · enc_sk=48 B · salt=16 B · iv=12 B · tag=16 B'],
+  ['Version byte', '0x03 (v3.3)'],
+  ['Min ciphertext', '1221 + plaintext + 16 B']
+];
+
+/* ============================================================
+   Rendering
+   ============================================================ */
+function renderPipeline(){
+  document.getElementById('steps').innerHTML = PIPELINE.map(s => `
+    <div class="step">
+      <div class="step-icon">${ic(s.icon)}</div>
+      <div class="step-body">
+        <div class="step-head">
+          <span class="step-num">${s.num}</span>
+          <span class="step-title">${s.title}</span>
+        </div>
+        <div class="step-meta">
+          <code class="step-tech">${s.tech}</code>
+          <span class="step-size">${s.size}</span>
+        </div>
+        <p class="step-plain">${s.plain}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderBench(){
+  document.getElementById('benchGrid').innerHTML = BENCH.map(b => `
+    <div class="bench-card" data-id="${b.id}" data-state="idle">
+      <div class="bench-head">
+        <span class="bench-ic">${ic(b.icon)}</span>
+        <span class="bench-label">${b.label}</span>
+      </div>
+      <div class="bench-value">—</div>
+      <div class="bench-sub">در انتظار اجرا</div>
+      <code class="bench-tech">${b.tech}</code>
+      <p class="bench-plain">${b.plain}</p>
+    </div>
+  `).join('');
+}
+
+function renderCompare(){
+  document.getElementById('compare').innerHTML = COMPARE.map(c => `
+    <div class="cmp-card ${c.win ? 'win' : ''}" data-cid="${c.id}">
+      <div class="cmp-title"><span class="dot"></span>${ic(c.icon, 'bench-ic')} ${c.title}</div>
+      <div class="cmp-val" data-cidval="${c.id}">—</div>
+      <div class="cmp-note">${c.note}</div>
+    </div>
+  `).join('') + `
+    <div class="cmp-banner">
+      <strong>نتیجه:</strong> Argon2id ممکن است در نگاه اول «کندتر» به نظر برسد، اما این کندی عمدی است. هر تلاش کرک نه فقط CPU، بلکه ۶۴ مگابایت حافظه را هم مصرف می‌کند — و همین باعث می‌شود حمله‌های موازی با GPU/ASIC هزاران برابر گران‌تر شوند.
+    </div>
+  `;
+}
+
+function renderWhy(){
+  document.getElementById('whyGrid').innerHTML = WHY.map(w => `
+    <div class="why-card">
+      <div class="why-head">
+        <span class="why-ic">${ic(w.icon)}</span>
+        <span class="why-title">${w.title}</span>
+      </div>
+      <p class="why-text">${w.text}</p>
+    </div>
+  `).join('');
+}
+
+function renderSpec(){
+  document.getElementById('specGrid').innerHTML = SPECS.map(([k, v]) =>
+    `<div><span>${k}</span><span>${v}</span></div>`
+  ).join('');
+}
+
+/* ============================================================
+   Update benchmark card
+   ============================================================ */
+function setCard(id, ms, runs, opts = {}){
+  const card = document.querySelector(`.bench-card[data-id="${id}"]`);
+  if (!card) return;
+  const valEl = card.querySelector('.bench-value');
+  const subEl = card.querySelector('.bench-sub');
+
+  let perCall = ms;
+  if (opts.divisor) perCall = ms / opts.divisor;
+
+  let val, unit;
+  if (perCall < 1){ val = (perCall * 1000).toFixed(1); unit = 'µs'; }
+  else if (perCall < 10){ val = perCall.toFixed(2); unit = 'ms'; }
+  else { val = perCall.toFixed(1); unit = 'ms'; }
+
+  valEl.innerHTML = `${val}<span class="u">${unit}</span>`;
+  const runTxt = opts.divisor
+    ? `میانه ${runs} اجرا (×${opts.divisor})`
+    : `میانه ${runs} اجرا`;
+  subEl.textContent = runTxt;
+  card.dataset.state = 'done';
+
+  if (opts.compareId){
+    const c = document.querySelector(`[data-cidval="${opts.compareId}"]`);
+    if (c) c.innerHTML = `${val}<span class="u">${unit}</span>`;
+  }
+}
+
+function setRunning(id){
+  const card = document.querySelector(`.bench-card[data-id="${id}"]`);
+  if (!card) return;
+  card.dataset.state = 'running';
+  const valEl = card.querySelector('.bench-value');
+  const subEl = card.querySelector('.bench-sub');
+  if (valEl) valEl.textContent = '…';
+  if (subEl) subEl.textContent = 'در حال اندازه‌گیری';
+}
+
+/* ============================================================
+   Totals display
+   ============================================================ */
+function showTotals(encRes, decRes, argonRes, xwingRes, aesRes){
+  const total = encRes.ms;
+  const argonPct = Math.round((argonRes.ms / total) * 100);
+  const xwingPct = Math.round((xwingRes.ms / total) * 100);
+  const aesPct = Math.max(0, 100 - argonPct - xwingPct);
+
+  document.getElementById('totals').innerHTML = `
+    <div class="total-card highlight">
+      <div class="tl">رمزگذاری کامل</div>
+      <div class="tv">${encRes.ms.toFixed(1)}<span class="u">ms</span></div>
+    </div>
+    <div class="total-card">
+      <div class="tl">رمزگشایی کامل</div>
+      <div class="tv">${decRes.ms.toFixed(1)}<span class="u">ms</span></div>
+    </div>
+    <div class="total-card">
+      <div class="tl">سهم Argon2id</div>
+      <div class="tv">${argonPct}<span class="u">%</span></div>
+    </div>
+    <div class="total-card">
+      <div class="tl">سهم X-Wing</div>
+      <div class="tv">${xwingPct}<span class="u">%</span></div>
+    </div>
+  `;
+}
+
+/* ============================================================
+   Status
+   ============================================================ */
+function setStatus(msg, state = 'ok'){
+  const el = document.getElementById('status');
+  el.textContent = msg;
+  el.className = 'status-line ' + (state === 'err' ? 'err' : state === 'ok' ? 'ok' : '');
+}
+
+/* ============================================================
+   Run everything
+   ============================================================ */
+async function runAll(){
+  if (!XWing){ setStatus('کتابخانه‌ها هنوز آماده نیستند', 'err'); return; }
+  const btn = document.getElementById('runBtn');
+  btn.disabled = true;
+  setStatus('در حال اندازه‌گیری — Argon2id چند ثانیه طول می‌کشد...');
+
+  const pw = 'benchmark-password-2026';
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+
+  // 1. Argon2id
+  setRunning('argon');
+  await new Promise(r => setTimeout(r, 20));
+  const argonRes = await bench(() => argon2id(pw, salt), 3);
+  setCard('argon', argonRes.ms, argonRes.runs, { compareId: 'argon' });
+
+  // 2. PBKDF2
+  setRunning('pbkdf2');
+  await new Promise(r => setTimeout(r, 20));
+  const pbkdfRes = await bench(() => pbkdf2(pw, salt), 3);
+  setCard('pbkdf2', pbkdfRes.ms, pbkdfRes.runs, { compareId: 'pbkdf2' });
+
+  // 3. X-Wing KeyGen
+  setRunning('kg');
+  await new Promise(r => setTimeout(r, 20));
+  const kgRes = await bench(() => { XWing.keygen(); }, 30);
+  setCard('kg', kgRes.ms, kgRes.runs);
+
+  // 4. X-Wing Encaps
+  setRunning('enc');
+  await new Promise(r => setTimeout(r, 20));
+  const kp = XWing.keygen();
+  const encRes = await bench(() => { XWing.encapsulate(kp.publicKey); }, 30);
+  setCard('enc', encRes.ms, encRes.runs);
+
+  // 5. X-Wing Decaps
+  setRunning('dec');
+  await new Promise(r => setTimeout(r, 20));
+  const sampleEnc = XWing.encapsulate(kp.publicKey);
+  const decRes = await bench(() => { XWing.decapsulate(sampleEnc.cipherText, kp.secretKey); }, 30);
+  setCard('dec', decRes.ms, decRes.runs);
+
+  // 6. HKDF ×1000
+  setRunning('hkdf');
+  await new Promise(r => setTimeout(r, 20));
+  const ss = crypto.getRandomValues(new Uint8Array(32));
+  const hkdfRes = await bench(async () => {
+    for (let i = 0; i < 1000; i++) await hkdf(ss, salt, 'NH3.3:dek:v1', 32);
+  }, 3);
+  setCard('hkdf', hkdfRes.ms, hkdfRes.runs, { divisor: 1000 });
+
+  // 7. AES ×1000
+  setRunning('aes');
+  await new Promise(r => setTimeout(r, 20));
+  const aesKey = crypto.getRandomValues(new Uint8Array(32));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = crypto.getRandomValues(new Uint8Array(1024));
+  const aad = te.encode('NH3.3:msg:v1');
+  const aesRes = await bench(async () => {
+    for (let i = 0; i < 1000; i++) await aesEnc(aesKey, iv, data, aad);
+  }, 3);
+  setCard('aes', aesRes.ms, aesRes.runs, { divisor: 1000 });
+
+  // 8. Full encrypt
+  setRunning('fullEnc');
+  await new Promise(r => setTimeout(r, 20));
+  const fullEncRes = await bench(() => encrypt(pw, 'متن آزمایشی برای بنچمارک'), 3);
+  setCard('fullEnc', fullEncRes.ms, fullEncRes.runs);
+
+  // 9. Full decrypt
+  setRunning('fullDec');
+  await new Promise(r => setTimeout(r, 20));
+  const sampleCt = await encrypt(pw, 'متن آزمایشی برای بنچمارک');
+  const fullDecRes = await bench(() => decrypt(pw, sampleCt), 3);
+  setCard('fullDec', fullDecRes.ms, fullDecRes.runs);
+
+  // Totals
+  const xwingSum = kgRes.ms + encRes.ms + decRes.ms;
+  showTotals(fullEncRes, fullDecRes, argonRes, { ms: xwingSum }, aesRes);
+
+  // Self-test
+  setStatus('در حال اجرای خودآزمایی...');
+  await runSelfTest();
+
+  setStatus('همه‌چیز آماده است — اعداد از CPU همین مرورگر آمده‌اند', 'ok');
+  btn.disabled = false;
+}
+
+/* ============================================================
+   Self-test
+   ============================================================ */
+function renderSelfResult(results){
+  document.getElementById('selfList').innerHTML = results.map((r, i) => `
+    <div class="self-line ${r.ok ? 'ok' : 'bad'}">
+      <span class="self-num">${String(i + 1).padStart(2, '0')}</span>
+      <span class="self-ic">${ic(r.ok ? 'check' : 'x')}</span>
+      <span>${r.text}</span>
+    </div>
+  `).join('');
+}
+
+async function runSelfTest(){
+  const out = [];
+  try {
+    const pw = 'Test-Password-2026!';
+    const msg = 'سلام دنیا — NootyHide self-test ' + Math.random();
+    const ct = await encrypt(pw, msg);
+    out.push({ ok: true, text: `رمزگذاری انجام شد — خروجی ${ct.length} کاراکتر` });
+
+    const pt = await decrypt(pw, ct);
+    out.push({ ok: pt === msg, text: pt === msg ? 'رفت‌وبرگشت موفق — متن اصلی دقیقاً بازگشت' : 'رفت‌وبرگشت ناموفق' });
+
+    const tampered = ct.slice(0, -4) + (ct.endsWith('AAAA') ? 'BBBB' : 'AAAA');
+    let tamperDetected = false;
+    try { await decrypt(pw, tampered); }
+    catch(_){ tamperDetected = true; }
+    out.push({ ok: tamperDetected, text: tamperDetected ? 'دستکاری شناسایی شد — تغییر یک بایت باعث شکست رمزگشایی' : 'دستکاری شناسایی نشد' });
+
+    let wrongRejected = false;
+    try { await decrypt('Wrong-Password-999', ct); }
+    catch(_){ wrongRejected = true; }
+    out.push({ ok: wrongRejected, text: wrongRejected ? 'رمز اشتباه رد شد — رمزگشایی با رمز متفاوت شکست خورد' : 'رمز اشتباه رد نشد' });
+
+  } catch(e){
+    out.push({ ok: false, text: 'خطای غیرمنتظره: ' + e.message });
+  }
+  renderSelfResult(out);
+}
+
+/* ============================================================
+   Init
+   ============================================================ */
+document.getElementById('icPipe').innerHTML = `<svg viewBox="0 0 24 24">${P.shuffle}</svg>`;
+document.getElementById('icBench').innerHTML = `<svg viewBox="0 0 24 24">${P.chart}</svg>`;
+document.getElementById('icCmp').innerHTML = `<svg viewBox="0 0 24 24">${P.brain}</svg>`;
+document.getElementById('icWhy').innerHTML = `<svg viewBox="0 0 24 24">${P.shield}</svg>`;
+document.getElementById('icSelf').innerHTML = `<svg viewBox="0 0 24 24">${P.flask}</svg>`;
+
+renderPipeline();
+renderBench();
+renderCompare();
+renderWhy();
+renderSpec();
+renderSelfResult([
+  { ok:false, text:'در انتظار اجرای بنچمارک...' },
+  { ok:false, text:'در انتظار اجرای بنچمارک...' },
+  { ok:false, text:'در انتظار اجرای بنچمارک...' },
+  { ok:false, text:'در انتظار اجرای بنچمارک...' }
+]);
+
+document.getElementById('runBtn').addEventListener('click', runAll);
+
+/* Brand logo fallback */
+const brandImg = document.getElementById('brandImg');
+brandImg.onerror = () => {
+  brandImg.onerror = null;
+  brandImg.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234f8cff'/><path d='M20 46V18l24 28V18' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/></svg>";
+};
+
+/* Load X-Wing library */
+try {
+  XWing = await loadXWing();
+  setStatus('آماده — روی «اجرای کامل بنچمارک» کلیک کنید', 'ok');
+} catch(e){
+  setStatus('بارگذاری کتابخانه ناموفق بود: ' + e.message, 'err');
+}
+</script>
+</body>
+</html>
