@@ -10,11 +10,11 @@ Nooty مجموعه‌ای از ابزارهای وب و ابزارهای خط ف
 | --- | --- | --- |
 | NootyCLI | دستیار هوش مصنوعی در ترمینال برای کار با پروژه‌های برنامه‌نویسی | [CLI](NootyCLI/README.md) |
 | NootyCLI Beta | نسخه آزمایشی دستیار ترمینال با تنظیم ارائه‌دهنده مدل و حالت‌های کاری | [Beta](NootyCLI/Beta/README.md) |
-| NootyPlus | رابط جستجوی وب | [جستجو](nooty-plus/search.php) |
-| NootyCPS | سنجش تعداد کلیک در ثانیه در مرورگر | [تست کلیک](nooty-cps/index.html) |
+| NootyPlus | رابط جستجوی وب | [راهنما](nooty-plus/README.md) |
+| NootyCPS | سنجش تعداد کلیک در ثانیه در مرورگر | [راهنما](nooty-cps/README.md) |
 | NootyHide | ابزار پردازش متن در مرورگر | [رابط وب](nooty-hide/index.html) |
 | NootySpeedTest | بررسی دسترس‌پذیری وب‌سایت‌ها | [رابط وب](nooty-speedtest/index.php) |
-| Frequency Generator | تولید فرکانس صوتی در مرورگر | [تولید صوت](Hearing%20test/index.html) |
+| Frequency Generator | تولید فرکانس صوتی در مرورگر | [راهنما](Hearing%20test/README.md) |
 | NootyShield | پروژه مستقل در پوشه NootyShield | [مستندات](NootyShield/ReadMe.md) |
 
 ## شروع کار با CLI
@@ -53,3 +53,24 @@ go build -o nooty-beta NootyCLI/Beta/nooty.go
 Nooty is a collection of web utilities and a Go-based AI coding terminal. Browse the [CLI guide](NootyCLI/README.md) and [beta guide](NootyCLI/Beta/README.md) for builds, commands and configuration. Web tools include a click-per-second test, search interface and frequency generator. See the table above for source locations.
 
 Repository license terms are in [LICENSE](LICENSE).
+
+### Browse the source
+
+| Project | Purpose | Guide |
+| --- | --- | --- |
+| NootyCLI | Go terminal coding assistant | [CLI](NootyCLI/README.md) |
+| NootyCLI Beta | Experimental terminal assistant | [Beta](NootyCLI/Beta/README.md) |
+| NootyPlus | PHP search interface | [Search](nooty-plus/README.md) |
+| NootyCPS | Browser click speed test | [CPS](nooty-cps/README.md) |
+| Frequency Generator | Browser audio frequency playback | [Audio](Hearing%20test/README.md) |
+
+### Build the CLI
+
+From the repository root, with Go installed:
+
+```bash
+go build -o nooty NootyCLI/nooty.go
+go build -o nooty-beta NootyCLI/Beta/nooty.go
+```
+
+See the individual guides for configuration and usage. Report issues with the tool name, version and reproduction steps. License terms are in [LICENSE](LICENSE).
