@@ -1,5 +1,9 @@
 # NootyPlus Search | جستجوی نوتی پلاس
 
+![Language](https://img.shields.io/badge/Language-PHP%20%C2%B7%20HTML%20%C2%B7%20CSS-00ADD8?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-Web-2563eb?style=for-the-badge)
+
+
 NootyPlus رابط جستجوی وب مبتنی بر PHP است که عبارت جستجو را از فرم دریافت و نتایج را نمایش می‌دهد.
 
 NootyPlus is a PHP web search interface that accepts a query and displays search results.
