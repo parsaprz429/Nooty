@@ -1,70 +1,51 @@
-# 🌌 NootyCLI
+# NootyCLI
 
-![Version](https://img.shields.io/badge/Version-0.2.2-6f42c1?style=for-the-badge)
-![Go](https://img.shields.io/badge/Language-Go-00ADD8?style=for-the-badge&logo=go)
-![Platforms](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20Windows-2563eb?style=for-the-badge)
+![Version](https://img.shields.io/badge/v0.2.2-6f42c1?style=flat-square)
+![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
+![Platforms](https://img.shields.io/badge/macOS%20%7C%20Linux%20%7C%20Windows-2563eb?style=flat-square)
 
-[🇮🇷 فارسی](#فارسی) · [🇬🇧 English](#english) · [🏠 Nooty](../README.md)
+[فارسی](#persian) · [English](#english) · [Nooty](../README.md)
 
-<div dir="rtl" lang="fa">
+---
 
-## فارسی
+<a name="persian"></a>
 
-### 🎯 معرفی
+<h2 dir="rtl" align="right">فارسی</h2>
 
-دستیار برنامه‌نویسی در ترمینال با حالت گفت‌وگو و اجرای تعاملی کارهای پروژه.
+<p dir="rtl" align="right">دستیار برنامه‌نویسی ترمینالی با حالت گفت‌وگو و کار تعاملی روی پروژه.</p>
 
-### 📦 پیش‌نیاز
+<h3 dir="rtl" align="right">شروع کار</h3>
 
-Go را نصب کنید. برای استفاده از مدل میزبانی‌شده به حساب و تنظیمات API نیاز دارید. کد هر نسخه مستقل و مبتنی بر کتابخانه استاندارد Go است.
-
-### 🚀 شروع کار
-
-از ریشه مخزن فرمان ساخت زیر را اجرا کنید. در ویندوز خروجی را با پسوند `.exe` بسازید و از PowerShell اجرا کنید.
-
-</div>
+<p dir="rtl" align="right">Go را نصب کنید و از ریشه مخزن فرمان‌های زیر را اجرا کنید. در ویندوز نام خروجی را با پسوند exe انتخاب کنید.</p>
 
 ```bash
 go build -o nooty NootyCLI/nooty.go
 ./nooty
 ```
 
-<div dir="rtl" lang="fa">
+<h3 dir="rtl" align="right">استفاده</h3>
 
-### 💻 استفاده
+<p dir="rtl" align="right">با فرمان <code>/config</code> مدل را تنظیم کنید. مسیر پروژه را با <code>/workspace set &lt;path&gt;</code> انتخاب کنید. برای گفت‌وگو از <code>/mode chat</code> و برای کار تعاملی از <code>/mode cli</code> استفاده کنید.</p>
 
-با فرمان `/config` مدل را تنظیم کنید. مسیر پروژه را با `/workspace set <path>` انتخاب کنید. برای گفت‌وگو از `/mode chat` و برای کار تعاملی از `/mode cli` استفاده کنید. فرمان `/help` راهنمای نسخه جاری را نمایش می‌دهد.
+<p dir="rtl" align="right"><a href="../docs/cli-fa.md">راهنمای فنی فارسی</a> شامل ساختار کد، فرمان‌ها و عیب‌یابی است.</p>
 
-### 📚 راهنمای تخصصی
-
-[راهنمای فنی فارسی](../docs/cli-fa.md) شامل ساختار کد، جریان اجرا، فرمان‌ها و عیب‌یابی است. نصب‌کننده Bash نیز در همین پوشه قرار دارد. پیش از اجرا محتوای آن را بخوانید.
-
-</div>
-
-<div dir="ltr" lang="en">
+---
 
 ## English
 
-### 🎯 Overview
+A Go-based terminal coding assistant for chat and interactive project work.
 
-A terminal coding assistant with conversational and interactive project workflows.
+### Getting started
 
-### 📦 Requirements
+Install Go and run the commands above from the repository root. On Windows, use an `.exe` output name and launch it from PowerShell.
 
-Install Go. Hosted models require a compatible API account and configuration. Each edition is a standalone Go source file using the standard library. The repository does not pin a minimum Go version in a go.mod file.
+### Usage
 
-### 🚀 Getting started
+Use `/config` to configure the model and `/workspace set <path>` to select an existing project directory. Choose `/mode chat` for conversation or `/mode cli` for interactive work. Run `/help` for the edition's command reference.
 
-Run the build and launch commands above from the repository root. On Windows, use an `.exe` output name and launch it in PowerShell.
+### Developer resources
 
-### 💻 Usage
-
-Use `/config` to configure the model and `/workspace set <path>` to select a project. Choose `/mode chat` for conversation or `/mode cli` for interactive work. Run `/help` for the edition's command reference.
-
-### 📚 Developer reference
-
-[English developer guide](../docs/cli-en.md) covers the source layout, execution flow, commands and troubleshooting. A Bash installer is available in this directory. Read it before running it.
-
-</div>
-
-[🤝 Contributing](../CONTRIBUTING.md) · [📄 License](../LICENSE)
+- [Source code](nooty.go)
+- [English developer guide](../docs/cli-en.md)
+- [Contributing](../CONTRIBUTING.md)
+- [License](../LICENSE)
