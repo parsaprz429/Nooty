@@ -1,705 +1,984 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>NootyHide — ابزار رمزنگاری پیشرفته و محرمانه متون</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>NootyHide v3.3 — رمزنگاری پساکوانتومی</title>
+<meta name="description" content="NootyHide v3.3 — X-Wing (ML-KEM-768 + X25519) + Argon2id + AES-256-GCM. دوزبانه، محلی، Zero-Knowledge.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" type="image/png" href="https://nooty.ir/logo.png">
 
-  <!-- SEO & OpenGraph -->
-  <meta name="description" content="NootyHide - ابزار رمزنگاری و رمزگشایی محرمانه متون مبتنی بر الگوریتم AES-256-GCM و PBKDF2 بدون ارسال داده به سرور (Zero-Knowledge).">
-  <meta name="author" content="Nooty Ecosystem">
-  <meta name="theme-color" content="#030305">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="NootyHide — Client-Side Encryption Tool">
-  <meta property="og:description" content="متون حساس خود را با الگوریتم امن AES-GCM مستقیماً در مرورگر رمزگذاری کنید.">
-  <meta property="og:image" content="https://nooty.ir/logo.png">
+<style>
+@font-face{font-family:'Vazirmatn';src:url('https://ai.nooty.ir/libs/fonts/Vazirmatn%5Bwght%5D.woff2') format('woff2-variations');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url('https://ai.nooty.ir/libs/fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="https://nooty.ir/logo.png" id="favicon">
+:root{
+  --bg:#050506;--card:#0c0d12;--card2:#11131a;--line:rgba(255,255,255,.07);
+  --text:#ececf1;--dim:#8b8d98;--blue:#4f8cff;--cyan:#22d3ee;--green:#10b981;
+  --red:#ef4444;--amber:#f59e0b;--mono:ui-monospace,'Cascadia Code',Menlo,monospace;
+  --shadow:0 24px 60px rgba(0,0,0,.55);
+}
+:root[data-theme="light"]{
+  --bg:#f7f8fa;--card:#ffffff;--card2:#f0f2f5;--line:rgba(0,0,0,.09);
+  --text:#111318;--dim:#5b6070;--blue:#2563eb;--cyan:#0891b2;--green:#059669;
+  --red:#dc2626;--amber:#d97706;--shadow:0 12px 40px rgba(0,0,0,.08);
+}
 
-  <!-- Direct Font Setup with Multi-layer Fallbacks from ai.nooty.ir -->
-  <style>
-    /* 1. Primary Variable Font */
-    @font-face {
-      font-family: 'Vazirmatn';
-      src: url('https://ai.nooty.ir/libs/fonts/Vazirmatn%5Bwght%5D.woff2') format('woff2-variations'),
-           url('https://ai.nooty.ir/libs/fonts/Vazirmatn-Regular.woff2') format('woff2');
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: swap;
-    }
-    /* 2. Static Fallbacks for unsupported browsers or slow connections */
-    @font-face {
-      font-family: 'Vazirmatn';
-      src: url('https://ai.nooty.ir/libs/fonts/Vazirmatn-Regular.woff2') format('woff2');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Vazirmatn';
-      src: url('https://ai.nooty.ir/libs/fonts/Vazirmatn-Bold.woff2') format('woff2');
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn',system-ui,sans-serif}
+body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;line-height:1.65;overflow-x:hidden;transition:background .3s,color .3s}
+.glow{position:fixed;width:55vw;height:55vw;max-width:560px;max-height:560px;border-radius:50%;filter:blur(150px);z-index:-1;opacity:.09;pointer-events:none;transition:opacity .3s}
+.g1{top:-18%;right:-12%;background:var(--blue)}
+.g2{bottom:-18%;left:-12%;background:#7c3aed}
+:root[data-theme="light"] .glow{opacity:.05}
 
-    :root {
-      --bg: #030305;
-      --surface: rgba(10, 10, 15, 0.85);
-      --surface-light: rgba(18, 18, 26, 0.75);
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --accent-blue: #3b82f6;
-      --accent-purple: #8b5cf6;
-      --accent-cyan: #06b6d4;
-      --border: rgba(255, 255, 255, 0.08);
-      --danger: #ef4444;
-      --success: #10b981;
-      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      --overlay: rgba(3, 3, 5, 0.82);
-    }
+.wrap{width:min(920px,94vw);margin:0 auto;padding:1rem;flex:1;display:flex;flex-direction:column}
 
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Tahoma, sans-serif; }
-    
-    body {
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      line-height: 1.6;
-    }
+header{display:flex;justify-content:space-between;align-items:center;padding:1rem 0 1.6rem;gap:.6rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.3rem;color:var(--text);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card2);object-fit:cover}
+.brand-text{direction:ltr;unicode-bidi:isolate;display:inline-flex;align-items:baseline}
+.brand-text .accent{color:var(--blue)}
+.header-actions{display:flex;gap:.5rem;align-items:center}
+.icon-btn{background:var(--card2);border:1px solid var(--line);color:var(--text);cursor:pointer;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;transition:.2s}
+.icon-btn:hover{border-color:var(--blue);color:var(--blue)}
+.lang-btn{background:var(--card2);border:1px solid var(--line);color:var(--text);cursor:pointer;padding:.45rem .8rem;border-radius:10px;font-size:.78rem;font-weight:700;transition:.2s;height:38px}
+.lang-btn:hover{border-color:var(--blue);color:var(--blue)}
 
-    /* Ambient Background Glows */
-    .ambient-glow {
-      position: fixed; width: 60vw; height: 60vw; max-width: 600px; max-height: 600px;
-      border-radius: 50%; filter: blur(140px); z-index: -1; opacity: 0.14;
-      animation: pulse 12s infinite alternate ease-in-out;
-      pointer-events: none;
-    }
-    .glow-blue { top: -20%; right: -10%; background: var(--accent-blue); }
-    .glow-purple { bottom: -20%; left: -10%; background: var(--accent-purple); }
-    
-    @keyframes pulse {
-      0% { transform: scale(1) translate(0, 0); }
-      100% { transform: scale(1.12) translate(-25px, 25px); }
-    }
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(1.1rem,2.5vw,1.8rem);box-shadow:var(--shadow);transition:background .3s}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.3rem;flex-wrap:wrap;gap:.5rem}
+.hd h1{font-size:1.05rem;font-weight:800;display:flex;align-items:center;gap:7px}
+.badge{font-size:.66rem;color:var(--dim);border:1px solid var(--line);padding:.18rem .55rem;border-radius:999px;font-family:var(--mono);direction:ltr}
 
-    .page-shell {
-      width: min(1200px, 94vw);
-      padding: clamp(1rem, 2vw, 2rem);
-      margin: 0 auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
+label{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;color:var(--dim);margin-bottom:.4rem}
+label .dim{font-weight:400;font-size:.74rem;color:var(--dim);opacity:.85}
+.field{margin-bottom:1.2rem}
+.row{display:flex;gap:.5rem}
+input,textarea{width:100%;background:var(--card2);border:1.5px solid var(--line);border-radius:11px;color:var(--text);padding:.75rem .95rem;font-size:.9rem;outline:none;transition:.2s}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,140,255,.12)}
+textarea{min-height:120px;line-height:1.65;resize:vertical;font-size:.88rem}
+textarea[readonly]{color:var(--green);background:color-mix(in srgb,var(--green) 5%,var(--card2))}
 
-    /* Navigation Bar */
-    .topbar {
-      position: sticky; top: 1rem; z-index: 20;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 0.8rem 1.4rem; margin: 0.5rem auto 2rem; width: 100%;
-      background: rgba(10, 10, 15, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-      transition: var(--transition);
-    }
-    
-    .brand {
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 900; font-size: 1.4rem; color: #fff; text-decoration: none;
-      letter-spacing: -0.3px;
-    }
-    .brand-logo {
-      width: 36px; height: 36px; border-radius: 10px; object-fit: cover;
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-    }
-    .brand-text-accent { color: var(--accent-blue); }
-    
-    .back-link {
-      color: var(--text); text-decoration: none; font-size: 0.88rem; opacity: 0.88;
-      display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600;
-      transition: var(--transition); background: rgba(255,255,255,0.04);
-      padding: 0.45rem 1rem; border-radius: 12px; border: 1px solid var(--border);
-    }
-    .back-link:hover { opacity: 1; color: var(--accent-cyan); border-color: var(--accent-cyan); }
+button{border:0;cursor:pointer;font-weight:700;font-size:.82rem;border-radius:10px;padding:.7rem 1rem;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;transition:.2s;user-select:none}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ico{background:var(--card2);color:var(--text);border:1px solid var(--line);padding:.7rem .8rem}
+.ico:hover{background:color-mix(in srgb,var(--blue) 10%,var(--card2))}
 
-    /* Tool UI Shell */
-    .tool-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: clamp(1.2rem, 2.5vw, 2.2rem);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-      backdrop-filter: blur(12px);
-    }
+.primary{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;box-shadow:0 8px 22px rgba(79,140,255,.28);width:100%}
+.primary:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(79,140,255,.38)}
+.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line);width:100%}
+.ghost:hover{background:color-mix(in srgb,var(--blue) 8%,var(--card2))}
+.danger{background:color-mix(in srgb,var(--red) 12%,var(--card2));color:var(--red);border:1px solid color-mix(in srgb,var(--red) 30%,var(--line));width:100%}
+.danger:hover{background:color-mix(in srgb,var(--red) 20%,var(--card2))}
 
-    .tool-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: clamp(1.2rem, 2vw, 2rem);
-    }
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.2rem}
+.meta{display:flex;justify-content:space-between;font-size:.7rem;color:var(--dim);margin-top:.4rem;padding:0 .2rem;gap:.5rem;flex-wrap:wrap;align-items:center}
+.meta .zk{display:inline-flex;align-items:center;gap:.3rem}
 
-    .section-title {
-      font-size: clamp(1.1rem, 1.6vw, 1.35rem);
-      font-weight: 800; margin-bottom: 1.2rem;
-      display: flex; align-items: center; justify-content: space-between;
-      color: #fff;
-    }
+.pw-strength{height:4px;border-radius:2px;background:var(--line);margin-top:.5rem;overflow:hidden}
+.pw-strength-bar{height:100%;width:0;transition:width .3s,background .3s;border-radius:2px}
 
-    .form-group { margin-bottom: 1.4rem; }
-    label {
-      display: flex; align-items: center; gap: 6px; margin-bottom: 0.5rem;
-      font-weight: 600; color: #d1d5db; font-size: 0.88rem;
-    }
+.reqs{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.25rem .9rem;margin:.65rem 0 .1rem;padding:0}
+.reqs li{display:flex;align-items:center;gap:.35rem;font-size:.72rem;color:var(--dim);transition:color .2s}
+.reqs li.ok{color:var(--green)}
+.reqs .req-ic{width:13px;height:13px;color:inherit}
+:root[dir="ltr"] .reqs{text-align:left}
 
-    .input-group { display: flex; gap: 0.6rem; align-items: stretch; }
-    .icon-buttons-row { display: flex; gap: 0.5rem; flex-shrink: 0; }
+details{margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1.2rem}
+summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--text);list-style:none;display:flex;align-items:center;gap:7px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'▸';color:var(--blue);transition:.2s;display:inline-block}
+details[open] summary::before{transform:rotate(90deg)}
 
-    input, textarea {
-      width: 100%; padding: 0.85rem 1rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1.5px solid var(--border);
-      border-radius: 12px; color: var(--text);
-      font-size: 0.95rem; outline: none;
-      transition: var(--transition);
-    }
-    input:focus, textarea:focus {
-      border-color: var(--accent-blue);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
-      background: rgba(255, 255, 255, 0.05);
-    }
-    textarea { min-height: 145px; line-height: 1.6; resize: vertical; }
+.bench{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin-top:1rem}
+.bcard{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:.8rem;text-align:center}
+.bcard h4{font-size:.68rem;color:var(--dim);font-weight:500;margin-bottom:.3rem}
+.bval{font-size:1.05rem;font-weight:800;color:var(--cyan);font-variant-numeric:tabular-nums;font-family:var(--mono);direction:ltr}
+.bunit{font-size:.65rem;color:var(--dim);margin-top:.15rem}
 
-    /* Modern Vector Buttons */
-    button {
-      border: none; cursor: pointer; font-weight: 700; font-size: 0.88rem;
-      border-radius: 12px; transition: var(--transition);
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-      padding: 0.85rem 1.1rem; user-select: none;
-    }
-    button:active { transform: scale(0.97); }
-    
-    .btn-icon {
-      background: rgba(255, 255, 255, 0.06); color: #fff;
-      padding: 0 0.85rem; border: 1px solid var(--border);
-    }
-    .btn-icon:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255,255,255,0.22); }
+.brow{display:flex;gap:.7rem;margin-top:1rem;flex-wrap:wrap}
+.brow button{flex:1;min-width:140px}
+.benchbtn{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#03141a}
+.self{background:linear-gradient(135deg,#7c3aed,#4f8cff);color:#fff}
 
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.5rem; }
-    
-    .btn-encrypt {
-      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
-      color: #fff; box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
-    }
-    .btn-encrypt:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(59, 130, 246, 0.4); }
-    
-    .btn-decrypt {
-      background: transparent; border: 1.5px solid var(--accent-blue); color: var(--accent-blue);
-    }
-    .btn-decrypt:hover { background: rgba(59, 130, 246, 0.12); transform: translateY(-2px); }
+#status{font-size:.76rem;color:var(--dim);margin-top:.6rem;min-height:1.2em}
+#status.err{color:var(--red)}
+#status.ok{color:var(--green)}
 
-    kbd {
-      background: rgba(255, 255, 255, 0.15); border-radius: 4px; padding: 2px 5px;
-      font-size: 0.7rem; font-family: monospace; border: 1px solid rgba(255,255,255,0.2);
-    }
+#selfResult{margin-top:.8rem}
+.self-line{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--dim);margin:3px 0}
+.self-line.ok .req-ic{color:var(--green)}
+.self-line.bad{color:var(--red)}
+.self-line.bad .req-ic{color:var(--red)}
 
-    /* Result Workspace */
-    .result-card {
-      background: var(--surface-light);
-      border: 1px solid var(--border);
-      border-radius: 22px; padding: 1.4rem;
-      display: flex; flex-direction: column; gap: 1rem;
-      justify-content: space-between;
-    }
-    
-    .result-stats {
-      font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; padding: 0 4px;
-      align-items: center;
-    }
+footer{text-align:center;font-size:.72rem;color:var(--dim);padding:1.8rem 1rem 1rem;margin-top:auto}
+footer a{color:var(--blue);text-decoration:none}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:.35rem .9rem;max-width:620px;margin:.8rem auto 0;font-size:.68rem}
+:root[dir="ltr"] .specs{text-align:left}
+.specs div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:.15rem 0;gap:.5rem}
+.specs span:first-child{color:var(--dim)}
+.specs span:last-child{color:var(--text);font-family:var(--mono);direction:ltr}
 
-    .btn-copy-result {
-      width: 100%;
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff; box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
-    }
-    .btn-copy-result:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(16, 185, 129, 0.35); }
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--green);color:#fff;padding:.7rem 1.2rem;border-radius:12px;font-size:.82rem;font-weight:700;opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.16,1,.3,1);z-index:1000;box-shadow:0 12px 30px rgba(0,0,0,.35);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:var(--red)}
 
-    .btn-swap {
-      width: 100%; background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border); color: var(--text);
-    }
-    .btn-swap:hover { background: rgba(255, 255, 255, 0.1); }
+/* Icon system */
+.ic{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex:0 0 auto;line-height:0;color:inherit}
+.ic svg{width:100%;height:100%;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic-lg{width:18px;height:18px}
+.ic-sm{width:13px;height:13px}
 
-    /* Dynamic Toast */
-    #toast {
-      visibility: hidden; min-width: 280px;
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: white; text-align: center; border-radius: 14px; padding: 12px 20px;
-      position: fixed; z-index: 1000; bottom: 30px; left: 50%;
-      transform: translateX(-50%) translateY(20px); opacity: 0;
-      font-size: 0.9rem; font-weight: 700;
-      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-    }
-    #toast.show { visibility: visible; transform: translateX(-50%) translateY(0); opacity: 1; }
-
-    /* Modal Component */
-    .modal-overlay {
-      display: flex; position: fixed; inset: 0; background: var(--overlay); z-index: 999;
-      justify-content: center; align-items: center; padding: 1rem;
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      opacity: 0; visibility: hidden; transition: all 0.35s ease;
-    }
-    .modal-overlay.show { opacity: 1; visibility: visible; }
-    
-    .modal-content {
-      background: #0d0e15; padding: 2rem; border-radius: 24px;
-      max-width: 480px; width: 100%; border: 1px solid var(--border);
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
-      transform: scale(0.92); transition: var(--transition);
-    }
-    .modal-overlay.show .modal-content { transform: scale(1); }
-    .modal-content h2 { margin-bottom: 1.2rem; text-align: center; font-size: 1.3rem; color: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    
-    .tutorial-steps { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 1.5rem; }
-    .step {
-      display: flex; gap: 1rem; align-items: center;
-      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
-      padding: 0.9rem 1rem; border-radius: 14px;
-    }
-    .step-icon { 
-      background: rgba(59, 130, 246, 0.1); color: var(--accent-blue); 
-      width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; 
-    }
-    .step-text h4 { color: var(--accent-blue); margin-bottom: 0.1rem; font-size: 0.92rem; }
-    .step-text p { color: var(--muted); font-size: 0.83rem; line-height: 1.4; }
-
-    .modal-actions {
-      display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; flex-wrap: wrap;
-    }
-    .modal-actions label { margin: 0; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; color: var(--muted); }
-    .modal-actions input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--accent-blue); cursor: pointer; }
-    
-    .btn-close-modal {
-      background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
-      color: #fff; padding: 0.7rem 1.4rem; border-radius: 12px;
-    }
-
-    /* Footer Branding */
-    .footer {
-      text-align: center; font-size: 0.8rem; color: var(--muted);
-      padding: 24px 20px 10px; margin-top: auto; width: 100%;
-    }
-    .footer a { color: var(--accent-blue); text-decoration: none; font-weight: 600; }
-    .footer a:hover { text-decoration: underline; }
-
-    /* Responsive Design */
-    @media (max-width: 980px) {
-      .tool-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 640px) {
-      .input-group { flex-direction: column; }
-      .icon-buttons-row { width: 100%; }
-      .icon-buttons-row > button { flex: 1; }
-      .actions { grid-template-columns: 1fr; }
-      .topbar { margin-bottom: 1.2rem; }
-    }
-  </style>
+@media(max-width:560px){
+  .actions{grid-template-columns:1fr}
+  .specs{grid-template-columns:1fr}
+  .reqs{grid-template-columns:1fr}
+  .brow button{min-width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
+<div class="glow g1"></div><div class="glow g2"></div>
 
-  <!-- Ambient Glow Effects -->
-  <div class="ambient-glow glow-blue"></div>
-  <div class="ambient-glow glow-purple"></div>
+<div class="wrap">
+<header>
+  <a class="brand" href="https://nooty.ir" aria-label="NootyHide">
+    <img src="https://nooty.ir/logo.png" alt="" id="brandImg">
+    <span class="brand-text" dir="ltr">Nooty<span class="accent">Hide</span></span>
+  </a>
+  <div class="header-actions">
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()" aria-label="Language">EN</button>
+    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" data-i18n-title="themeTitle" aria-label="Theme"></button>
+  </div>
+</header>
 
-  <!-- Modal Tutorial -->
-  <div id="tutorialModal" class="modal-overlay">
-    <div class="modal-content">
-      <h2>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
-        راهنمای سریع NootyHide
-      </h2>
-      <div class="tutorial-steps">
-        <div class="step">
-          <div class="step-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          </div>
-          <div class="step-text">
-            <h4>۱. تنظیم کلید رمزنگاری</h4>
-            <p>یک رمز عبور مطمئن وارد کنید یا با دکمه تولید کلید، یک رمز تصادفی امن بسازید.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <div class="step-text">
-            <h4>۲. رمزگذاری امن (AES-256)</h4>
-            <p>متن خود را وارد کرده و دکمه <strong>رمزگذاری</strong> را فشار دهید.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
-          </div>
-          <div class="step-text">
-            <h4>۳. رمزگشایی سریع متون</h4>
-            <p>متن قفل‌شده (با پیشوند NH-) و کلید مربوطه را وارد کرده و رمزگشایی کنید.</p>
-          </div>
-        </div>
-      </div>
-      <div class="modal-actions">
-        <label><input type="checkbox" id="dontShowAgain"> دیگر نمایش نده</label>
-        <button class="btn-close-modal" onclick="closeModal()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-          متوجه شدم
-        </button>
-      </div>
+<main class="card">
+  <div class="hd">
+    <h1><span class="ic ic-lg" data-icon="lock"></span><span data-i18n="title"></span></h1>
+    <span class="badge">v3.3 · X-Wing · Argon2id</span>
+  </div>
+
+  <div class="field">
+    <label for="password"><span class="ic ic-sm" data-icon="key"></span><span data-i18n="lblPw"></span></label>
+    <div class="row">
+      <input type="password" id="password" autocomplete="off" data-i18n-ph="pwPlaceholder" aria-describedby="pwHint">
+      <button class="ico" id="btnShow" onclick="togglePw()" data-i18n-title="titleShow" data-i18n-aria="titleShow"><span class="ic" data-icon="eye"></span></button>
+      <button class="ico" id="btnGen" onclick="genPw()" data-i18n-title="titleGen" data-i18n-aria="titleGen"><span class="ic" data-icon="dice"></span></button>
+      <button class="ico" id="btnCopyPw" onclick="copyPw()" data-i18n-title="titleCopy" data-i18n-aria="titleCopy"><span class="ic" data-icon="copy"></span></button>
+    </div>
+    <div class="pw-strength"><div class="pw-strength-bar" id="pwBar"></div></div>
+    <ul class="reqs" id="reqs">
+      <li data-req="len"><span class="ic ic-sm req-ic" id="reqIc-len"></span><span data-i18n="reqLen"></span></li>
+      <li data-req="upper"><span class="ic ic-sm req-ic" id="reqIc-upper"></span><span data-i18n="reqUpper"></span></li>
+      <li data-req="lower"><span class="ic ic-sm req-ic" id="reqIc-lower"></span><span data-i18n="reqLower"></span></li>
+      <li data-req="digit"><span class="ic ic-sm req-ic" id="reqIc-digit"></span><span data-i18n="reqDigit"></span></li>
+      <li data-req="special"><span class="ic ic-sm req-ic" id="reqIc-special"></span><span data-i18n="reqSpecial"></span></li>
+    </ul>
+    <div class="meta"><span id="pwHint"></span><span id="pwLen">۰</span></div>
+  </div>
+
+  <div class="field">
+    <label for="inputText">
+      <span class="ic ic-sm" data-icon="file"></span>
+      <span data-i18n="lblIn"></span>
+      <span class="dim" data-i18n="inHint"></span>
+    </label>
+    <textarea id="inputText" data-i18n-ph="inPlaceholder" aria-describedby="inLen"></textarea>
+    <div class="meta"><span id="inLen">۰ کاراکتر</span><span>UTF-8</span></div>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="btnEnc" onclick="doEncrypt()"><span class="ic" data-icon="lock"></span><span data-i18n="btnEnc"></span></button>
+    <button class="ghost" id="btnDec" onclick="doDecrypt()"><span class="ic" data-icon="unlock"></span><span data-i18n="btnDec"></span></button>
+  </div>
+
+  <div class="field" style="margin-top:1.3rem">
+    <label for="outputText"><span class="ic ic-sm" data-icon="bolt"></span><span data-i18n="lblOut"></span></label>
+    <textarea id="outputText" readonly data-i18n-ph="outPlaceholder" aria-live="polite"></textarea>
+    <div class="meta">
+      <span id="outLen">۰ کاراکتر</span>
+      <span class="zk"><span class="ic ic-sm" data-icon="shield"></span><span>Zero-Knowledge</span></span>
     </div>
   </div>
 
-  <div class="page-shell">
-    
-    <!-- Topbar Navigation -->
-    <header class="topbar">
-      <a href="https://nooty.ir" class="brand" aria-label="NootyHide Logo">
-        <img src="https://nooty.ir/logo.png" alt="Nooty Logo" class="brand-logo" id="brandLogo">
-        <span>Nooty<span class="brand-text-accent">Hide</span></span>
-      </a>
-      <a class="back-link" href="https://nooty.ir">
-        بازگشت به خانه
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-      </a>
-    </header>
-
-    <!-- Main Tool Workspace -->
-    <main class="tool-card">
-      <div class="tool-grid">
-        
-        <!-- Left Section: Input Form -->
-        <section>
-          <div class="section-title">
-            <span style="display: flex; align-items: center; gap: 8px;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              رمزنگاری محرمانه متون
-            </span>
-            <span style="font-size: 0.75rem; color: var(--muted); font-weight: 500;">AES-GCM 256-bit</span>
-          </div>
-
-          <div class="form-group">
-            <label for="key">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
-              کلید رمزنگاری (پسورد)
-            </label>
-            <div class="input-group">
-              <input type="password" id="key" placeholder="رمز عبور دلخواه خود را وارد کنید..." autocomplete="off">
-              <div class="icon-buttons-row">
-                <button type="button" class="btn-icon" onclick="togglePassword()" title="نمایش / مخفی کردن">
-                  <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
-                <button type="button" class="btn-icon" onclick="generateKey()" title="تولید کلید تصادفی امن">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-                </button>
-                <button type="button" class="btn-icon" onclick="copyKey()" title="کپی کلید">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-              <label for="textData" style="margin-bottom: 0;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                متن ورودی (اصلی یا رمزگذاری شده)
-              </label>
-              <span class="result-stats" id="inputStats">۰ کاراکتر</span>
-            </div>
-            <textarea id="textData" placeholder="متن حساس خود را بنویسید یا متن قفل‌شده (شروع با NH-) را جهت رمزگشایی وارد کنید..."></textarea>
-          </div>
-
-          <div class="actions">
-            <button type="button" class="btn-encrypt" onclick="processData('encrypt')">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              رمزگذاری <kbd>Ctrl+Enter</kbd>
-            </button>
-            <button type="button" class="btn-decrypt" onclick="processData('decrypt')">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
-              رمزگشایی متن
-            </button>
-          </div>
-        </section>
-
-        <!-- Right Section: Result Output -->
-        <section class="result-card">
-          <div class="section-title">
-            <span style="display: flex; align-items: center; gap: 8px;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              نتیجه عملیات
-            </span>
-            <button type="button" style="background:transparent; border:none; padding:0; color:var(--muted); font-size:0.8rem; display:flex; align-items:center; gap:4px;" onclick="clearAll()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-              پاکسازی
-            </button>
-          </div>
-
-          <textarea id="result" readonly placeholder="نتیجه خروجی در این بخش قرار می‌گیرد..."></textarea>
-          
-          <div class="result-stats">
-            <span id="resultStats">۰ کاراکتر</span>
-            <span style="display: flex; align-items: center; gap: 4px;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              Zero-Knowledge Architecture
-            </span>
-          </div>
-
-          <div style="display: flex; flex-direction: column; gap: 0.6rem;">
-            <button type="button" class="btn-copy-result" onclick="copyResult()">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              کپی متن خروجی
-            </button>
-            <button type="button" class="btn-swap" onclick="swapResultToInput()" title="انتقال نتیجه به کادر ورودی">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-              انتقال نتیجه به ورودی
-            </button>
-          </div>
-        </section>
-
-      </div>
-    </main>
-
-    <!-- Footer Branding -->
-    <footer class="footer">
-      <div>© 2026 Nooty Ecosystem — <a href="https://nooty.ir" target="_blank" rel="noopener">nooty.ir</a></div>
-      <div style="opacity: 0.6; margin-top: 4px;">پردازش تماماً محلی در مرورگر کاربر بدون ذخیره‌سازی سمت سرور</div>
-    </footer>
-
+  <div class="actions">
+    <button class="ghost" onclick="copyOut()" id="btnCopyOut"><span class="ic" data-icon="copy"></span><span data-i18n="btnCopyOut"></span></button>
+    <button class="ghost" onclick="swapOut()" id="btnSwap"><span class="ic" data-icon="swap"></span><span data-i18n="btnSwap"></span></button>
   </div>
 
-  <!-- Dynamic Toast Indicator -->
-  <div id="toast">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-    <span>عملیات با موفقیت انجام شد!</span>
+  <div class="actions" style="margin-top:.7rem">
+    <button class="danger" onclick="clearAll(false)" id="btnClear"><span class="ic" data-icon="trash"></span><span data-i18n="btnClear"></span></button>
+    <button class="ghost" onclick="clearAll(true)" id="btnClearAll"><span class="ic" data-icon="trashall"></span><span data-i18n="btnClearAll"></span></button>
   </div>
 
-  <script>
-    'use strict';
+  <div id="status" role="status" aria-live="polite"></div>
 
-    // SVG Logo Fallback System for Offline/Network Drop Handling
-    const brandLogo = document.getElementById('brandLogo');
-    const DEFAULT_LOGO_SVG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="%233b82f6"><rect width="100" height="100" rx="20"/><path d="M30 70V30l40 40V30" stroke="%23fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
-    if (brandLogo) {
-      brandLogo.onerror = () => { if (brandLogo.src !== DEFAULT_LOGO_SVG) brandLogo.src = DEFAULT_LOGO_SVG; };
-    }
+  <details>
+    <summary><span class="ic ic-sm" data-icon="chart"></span><span data-i18n="benchSummary"></span></summary>
+    <div class="brow">
+      <button class="benchbtn" id="btnBench" onclick="runBench()"><span class="ic" data-icon="play"></span><span data-i18n="btnBench"></span></button>
+      <button class="self" id="btnSelf" onclick="runSelfTest()"><span class="ic" data-icon="flask"></span><span data-i18n="btnSelf"></span></button>
+    </div>
+    <div class="bench" id="benchGrid">
+      <div class="bcard"><h4 data-i18n="benchReady"></h4><div class="bval">—</div><div class="bunit" data-i18n="benchClick"></div></div>
+    </div>
+    <div id="selfResult"></div>
+  </details>
+</main>
 
-    // Modal Lifecycle
-    window.addEventListener('DOMContentLoaded', () => {
-      if (localStorage.getItem('nootyhide_tutorial_hidden') !== 'true') {
-        const modal = document.getElementById('tutorialModal');
-        modal.style.display = 'flex';
-        setTimeout(() => modal.classList.add('show'), 50);
-      }
-      setupStatsCounters();
+<footer>
+  <div>© 2026 Nooty Ecosystem — <a href="https://nooty.ir">nooty.ir</a></div>
+  <div class="specs">
+    <div><span data-i18n="spKemL"></span><span>X-Wing (ML-KEM-768 + X25519)</span></div>
+    <div><span data-i18n="spKdfL"></span><span>Argon2id · m=64MiB · t=3 · p=4</span></div>
+    <div><span data-i18n="spHkdfL"></span><span>HKDF-SHA-256 (domain-separated)</span></div>
+    <div><span data-i18n="spAeadL"></span><span>AES-256-GCM + AAD</span></div>
+    <div><span data-i18n="spCombL"></span><span>SHA3-256 (X-Wing label)</span></div>
+    <div><span data-i18n="spFmtL"></span><span>NH3.3- · base64url · v0x03</span></div>
+  </div>
+  <div style="opacity:.55;margin-top:.8rem" data-i18n="footerNote"></div>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/hash-wasm@4/dist/argon2.umd.min.js"></script>
+
+<script type="module">
+'use strict';
+
+/* ============================================================
+   i18n
+   ============================================================ */
+const I18N = {
+  fa: {
+    title:'رمزنگاری محرمانه',
+    lblPw:'رمز عبور', pwPlaceholder:'عبارت عبور قوی وارد کنید...',
+    lblIn:'متن ورودی', inHint:'(اصلی یا NH3.3-)',
+    inPlaceholder:'متن حساس خود را بنویسید یا خروجی NH3.3- را برای رمزگشایی وارد کنید...',
+    lblOut:'خروجی', outPlaceholder:'نتیجه اینجا قرار می‌گیرد...',
+    btnEnc:'رمزگذاری', btnDec:'رمزگشایی',
+    btnCopyOut:'کپی خروجی', btnSwap:'انتقال به ورودی',
+    btnClear:'پاکسازی فوری', btnClearAll:'پاکسازی کامل',
+    benchSummary:'بنچمارک و خودآزمایی', btnBench:'اجرای بنچمارک', btnSelf:'خودآزمایی امنیتی',
+    benchReady:'آماده', benchClick:'کلیک کنید',
+    benchMedian:'میانه', benchRuns:'اجرا',
+    fullEnc:'رمزگذاری کامل', fullDec:'رمزگشایی کامل',
+    reqLen:'حداقل ۸ کاراکتر', reqUpper:'حرف بزرگ (A-Z)', reqLower:'حرف کوچک (a-z)',
+    reqDigit:'عدد (0-9)', reqSpecial:'کاراکتر خاص (مانند !@#$)',
+    strengthPrefix:'قدرت', strength:['خیلی ضعیف','ضعیف','متوسط','خوب','قوی','عالی'],
+    pwHintEmpty:'برای رمزگذاری، هر ۵ شرط باید برقرار باشد',
+    chars:'کاراکتر', langLabel:'EN', themeTitle:'تغییر تم',
+    footerNote:'پردازش تماماً محلی — بدون ارسال داده به سرور',
+    statusReady:'آماده — X-Wing + Argon2id بارگذاری شد',
+    statusLibFail:'خطای بارگذاری کتابخانه: ',
+    statusPwEmpty:'رمز عبور را وارد کنید', statusInEmpty:'متن ورودی را وارد کنید',
+    statusWeakPw:'رمز عبور شرایط امنیتی را برآورده نمی‌کند',
+    statusEncrypting:'در حال رمزگذاری (Argon2id + X-Wing)...', statusDecrypting:'در حال رمزگشایی...',
+    statusEncrypted:'رمزگذاری شد', statusDecrypted:'رمزگشایی شد',
+    statusFail:'رمزگشایی ناموفق: رمز عبور اشتباه یا داده دستکاری شده',
+    statusCopied:'کپی شد', statusCleared:'پاکسازی شد', statusSwapped:'خروجی به ورودی منتقل شد',
+    statusGenPw:'رمز عبور تصادفی امن تولید شد',
+    statusBenchRunning:'بنچمارک در حال اجراست (Argon2id ممکن است چند ثانیه طول بکشد)...',
+    statusBenchDone:'بنچمارک کامل شد', statusSelfRunning:'در حال اجرای خودآزمایی...',
+    toastCopied:'کپی شد — کلیپ‌بورد پس از ۳۰ ثانیه پاک می‌شود',
+    toastEmpty:'مقداری وجود ندارد',
+    selfPass1:'رمزگذاری انجام شد', selfPass2:'رفت‌وبرگشت موفق',
+    selfPass3:'دستکاری شناسایی شد', selfPass4:'رمز اشتباه رد شد',
+    selfFail1:'رفت‌وبرگشت ناموفق', selfFail2:'دستکاری شناسایی نشد',
+    selfFail3:'رمز اشتباه رد نشد', selfErr:'خطای غیرمنتظره: ',
+    spKemL:'KEM', spKdfL:'KDF', spHkdfL:'مشتق‌سازی کلید', spAeadL:'AEAD',
+    spCombL:'ترکیب‌کننده', spFmtL:'فرمت',
+    titleShow:'نمایش رمز', titleGen:'تولید تصادفی', titleCopy:'کپی',
+    errPrefix:'خطا: '
+  },
+  en: {
+    title:'Confidential Encryption',
+    lblPw:'Password', pwPlaceholder:'Enter a strong passphrase...',
+    lblIn:'Input text', inHint:'(plain or NH3.3-)',
+    inPlaceholder:'Write sensitive text or paste NH3.3- output for decryption...',
+    lblOut:'Output', outPlaceholder:'Result will appear here...',
+    btnEnc:'Encrypt', btnDec:'Decrypt',
+    btnCopyOut:'Copy output', btnSwap:'Move to input',
+    btnClear:'Clear now', btnClearAll:'Clear all',
+    benchSummary:'Benchmark & self-test', btnBench:'Run benchmark', btnSelf:'Security self-test',
+    benchReady:'Ready', benchClick:'Click to start',
+    benchMedian:'median', benchRuns:'runs',
+    fullEnc:'Full encrypt', fullDec:'Full decrypt',
+    reqLen:'At least 8 characters', reqUpper:'Uppercase letter (A-Z)', reqLower:'Lowercase letter (a-z)',
+    reqDigit:'Digit (0-9)', reqSpecial:'Special character (e.g. !@#$)',
+    strengthPrefix:'Strength', strength:['Very weak','Weak','Fair','Good','Strong','Excellent'],
+    pwHintEmpty:'All 5 criteria required for encryption',
+    chars:'chars', langLabel:'فا', themeTitle:'Toggle theme',
+    footerNote:'All processing local — no data sent to server',
+    statusReady:'Ready — X-Wing + Argon2id loaded',
+    statusLibFail:'Library load failed: ',
+    statusPwEmpty:'Please enter a password', statusInEmpty:'Please enter input text',
+    statusWeakPw:'Password does not meet security requirements',
+    statusEncrypting:'Encrypting (Argon2id + X-Wing)...', statusDecrypting:'Decrypting...',
+    statusEncrypted:'Encrypted', statusDecrypted:'Decrypted',
+    statusFail:'Decryption failed: wrong password or tampered data',
+    statusCopied:'Copied', statusCleared:'Cleared', statusSwapped:'Output moved to input',
+    statusGenPw:'Secure random password generated',
+    statusBenchRunning:'Benchmark running (Argon2id may take a few seconds)...',
+    statusBenchDone:'Benchmark complete', statusSelfRunning:'Running self-test...',
+    toastCopied:'Copied — clipboard clears in 30s',
+    toastEmpty:'Nothing to copy',
+    selfPass1:'Encryption succeeded', selfPass2:'Round-trip succeeded',
+    selfPass3:'Tampering detected', selfPass4:'Wrong password rejected',
+    selfFail1:'Round-trip failed', selfFail2:'Tampering NOT detected',
+    selfFail3:'Wrong password NOT rejected', selfErr:'Unexpected error: ',
+    spKemL:'KEM', spKdfL:'KDF', spHkdfL:'Key Derivation', spAeadL:'AEAD',
+    spCombL:'Combiner', spFmtL:'Format',
+    titleShow:'Show password', titleGen:'Generate random', titleCopy:'Copy',
+    errPrefix:'Error: '
+  }
+};
+
+let LANG = localStorage.getItem('nh_lang') || 'fa';
+function t(key){ return I18N[LANG][key] ?? key; }
+
+/* ============================================================
+   Icon system — minimal inline SVG (24×24, 1.8px stroke)
+   ============================================================ */
+const PATHS = {
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+  moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  lock:'<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  unlock:'<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/>',
+  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2M14 9l2 2"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 5.2A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17.4 17.4 0 0 1-3.2 4.2M6.5 6.7A16.7 16.7 0 0 0 2 12s3.5 7 10 7a10.9 10.9 0 0 0 4.3-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.1" fill="currentColor" stroke="none"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+  swap:'<path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/>',
+  trash:'<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>',
+  trashall:'<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/>',
+  play:'<path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none"/>',
+  flask:'<path d="M9 3h6M10 3v6L4 20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1L14 9V3"/><path d="M7 16h10"/>',
+  circlecheck:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+  circlex:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'
+};
+
+function hydrateIcons(root){
+  (root || document).querySelectorAll('[data-icon]').forEach(el => {
+    const name = el.dataset.icon;
+    if (PATHS[name]) el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${PATHS[name]}</svg>`;
+  });
+}
+function icSpan(name, cls='ic'){
+  return `<span class="${cls}"><svg viewBox="0 0 24 24" aria-hidden="true">${PATHS[name]}</svg></span>`;
+}
+function setInnerIcon(el, name){
+  if (el && PATHS[name]) el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${PATHS[name]}</svg>`;
+}
+
+/* ============================================================
+   Theme & Language
+   ============================================================ */
+let THEME = localStorage.getItem('nh_theme') ||
+  (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+
+function applyTheme(){
+  document.documentElement.dataset.theme = THEME;
+  const b = document.getElementById('themeBtn');
+  if (b) b.innerHTML = icSpan(THEME === 'dark' ? 'moon' : 'sun');
+}
+function toggleTheme(){
+  THEME = THEME === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('nh_theme', THEME);
+  applyTheme();
+}
+
+let lastBench = null, lastSelf = null;
+let statusKey = null, busyState = false;
+
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === 'fa' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  document.getElementById('langBtn').textContent = t('langLabel');
+  if (statusKey) setStatus(t(statusKey), statusKey === 'statusWeakPw', statusKey);
+  updatePwUI();
+  updateInLen();
+  updateOutLen();
+  if (lastBench) renderBench(lastBench);
+  if (lastSelf) renderSelf(lastSelf);
+}
+function toggleLang(){
+  LANG = LANG === 'fa' ? 'en' : 'fa';
+  localStorage.setItem('nh_lang', LANG);
+  applyLang();
+}
+
+/* ============================================================
+   Toast
+   ============================================================ */
+let toastTimer;
+function toast(msg, isErr){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (isErr ? ' err' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+/* ============================================================
+   Password policy
+   ============================================================ */
+function pwChecks(v){
+  return {
+    len: v.length >= 8,
+    upper: /[A-Z]/.test(v),
+    lower: /[a-z]/.test(v),
+    digit: /[0-9]/.test(v),
+    special: /[^A-Za-z0-9\s]/.test(v)
+  };
+}
+function pwAllOk(v){
+  const c = pwChecks(v);
+  return c.len && c.upper && c.lower && c.digit && c.special;
+}
+function refreshEncBtn(){
+  const ok = pwAllOk(document.getElementById('password').value);
+  document.getElementById('btnEnc').disabled = busyState || !ok;
+}
+
+function updatePwUI(){
+  const v = document.getElementById('password').value;
+  const c = pwChecks(v);
+  const keys = ['len','upper','lower','digit','special'];
+  let score = 0;
+  keys.forEach(k => {
+    const ok = c[k];
+    if (ok) score++;
+    const li = document.querySelector(`li[data-req="${k}"]`);
+    if (li) li.classList.toggle('ok', ok);
+    setInnerIcon(document.getElementById('reqIc-' + k), ok ? 'circlecheck' : 'circlex');
+  });
+
+  const n = v.length;
+  let labelIdx;
+  if (n === 0 || score <= 1) labelIdx = 0;
+  else if (score === 2) labelIdx = 1;
+  else if (score === 3) labelIdx = 2;
+  else if (score === 4) labelIdx = 3;
+  else labelIdx = (n >= 12 ? 5 : 4);
+
+  const colors = ['var(--red)','var(--red)','var(--amber)','var(--amber)','var(--blue)','var(--green)'];
+  const bar = document.getElementById('pwBar');
+  const hint = document.getElementById('pwHint');
+  const pct = n === 0 ? 0 : Math.max(8, (score / 5) * 100);
+  bar.style.width = pct + '%';
+  bar.style.background = colors[labelIdx];
+
+  if (n === 0){
+    hint.textContent = t('pwHintEmpty');
+    hint.style.color = 'var(--dim)';
+  } else {
+    hint.textContent = `${t('strengthPrefix')}: ${t('strength')[labelIdx]}`;
+    hint.style.color = colors[labelIdx];
+  }
+
+  const lenEl = document.getElementById('pwLen');
+  lenEl.textContent = LANG === 'fa' ? n.toLocaleString('fa-IR') : String(n);
+  refreshEncBtn();
+}
+
+function updateInLen(){
+  const n = document.getElementById('inputText').value.length;
+  const num = LANG === 'fa' ? n.toLocaleString('fa-IR') : String(n);
+  document.getElementById('inLen').textContent = `${num} ${t('chars')}`;
+}
+function updateOutLen(){
+  const n = document.getElementById('outputText').value.length;
+  const num = LANG === 'fa' ? n.toLocaleString('fa-IR') : String(n);
+  document.getElementById('outLen').textContent = `${num} ${t('chars')}`;
+}
+
+/* ============================================================
+   Crypto helpers
+   ============================================================ */
+const te = new TextEncoder();
+const td = new TextDecoder();
+
+function concat(...arrs){
+  const total = arrs.reduce((s, a) => s + a.length, 0);
+  const out = new Uint8Array(total);
+  let o = 0;
+  for (const a of arrs){ out.set(a, o); o += a.length; }
+  return out;
+}
+function b64uEnc(b){
+  let s = '';
+  for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function b64uDec(s){
+  s = s.replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  const bin = atob(s);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+/* ============================================================
+   Library loading
+   ============================================================ */
+let XWing = null;
+let libReady = false;
+
+async function loadLibraries(){
+  const urls = [
+    'https://esm.sh/@noble/post-quantum@0.7.1/hybrid.js',
+    'https://cdn.jsdelivr.net/npm/@noble/post-quantum@0.7.1/hybrid.js/+esm'
+  ];
+  for (const u of urls){
+    try {
+      const m = await import(u);
+      if (m.ml_kem768_x25519){ XWing = m.ml_kem768_x25519; break; }
+    } catch(_){}
+  }
+  libReady = !!XWing;
+  if (!libReady) throw new Error('@noble/post-quantum failed to load');
+}
+
+/* ============================================================
+   Argon2id (64 MiB, t=3, p=4 — RFC 9106)
+   ============================================================ */
+const ARGON = { t: 3, m: 65536, p: 4, dkLen: 32 };
+
+async function argon2id(password, salt){
+  if (window.hashwasm && typeof window.hashwasm.argon2id === 'function'){
+    const out = await window.hashwasm.argon2id({
+      password, salt,
+      parallelism: ARGON.p,
+      iterations: ARGON.t,
+      memorySize: ARGON.m,
+      hashLength: ARGON.dkLen,
+      outputType: 'binary'
     });
+    return out instanceof Uint8Array ? out : new Uint8Array(out);
+  }
+  const { argon2id: nobleArgon } = await import('https://esm.sh/@noble/hashes@2.4.0/argon2.js');
+  return nobleArgon(password, salt, { t: ARGON.t, m: ARGON.m, p: ARGON.p, dkLen: ARGON.dkLen });
+}
 
-    function closeModal() {
-      if (document.getElementById('dontShowAgain').checked) {
-        localStorage.setItem('nootyhide_tutorial_hidden', 'true');
-      }
-      const modal = document.getElementById('tutorialModal');
-      modal.classList.remove('show');
-      setTimeout(() => modal.style.display = 'none', 400);
-    }
+/* ============================================================
+   HKDF / AES-GCM
+   ============================================================ */
+async function hkdf(ikm, salt, info, len = 32){
+  const key = await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits(
+    { name:'HKDF', hash:'SHA-256', salt, info: te.encode(info) }, key, len * 8
+  ));
+}
+async function aesEnc(keyBytes, iv, pt, aad){
+  const k = await crypto.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['encrypt']);
+  return new Uint8Array(await crypto.subtle.encrypt(
+    { name:'AES-GCM', iv, additionalData: aad, tagLength:128 }, k, pt
+  ));
+}
+async function aesDec(keyBytes, iv, ct, aad){
+  const k = await crypto.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['decrypt']);
+  return new Uint8Array(await crypto.subtle.decrypt(
+    { name:'AES-GCM', iv, additionalData: aad, tagLength:128 }, k, ct
+  ));
+}
 
-    // Toast Alert System with SVG Icons
-    let toastTimeout;
-    function showToast(msg, isError = false) {
-      const toast = document.getElementById("toast");
-      const iconSvg = isError 
-        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
-        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
+/* ============================================================
+   X-Wing KEM (ML-KEM-768 + X25519) — @noble
+   ============================================================ */
+function kemKeygen(){
+  const kp = XWing.keygen();
+  return { publicKey: kp.publicKey, secretKey: kp.secretKey };
+}
+function kemEncapsulate(pk){
+  const { cipherText, sharedSecret } = XWing.encapsulate(pk);
+  return { ciphertext: cipherText, sharedSecret };
+}
+function kemDecapsulate(ct, sk){
+  return XWing.decapsulate(ct, sk);
+}
 
-      toast.innerHTML = `${iconSvg} <span>${msg}</span>`;
-      toast.style.background = isError ? "var(--danger)" : "linear-gradient(135deg, #10b981, #059669)";
-      toast.classList.add("show");
-      
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => toast.classList.remove("show"), 3200);
-    }
+/* ============================================================
+   Format
+   ============================================================ */
+const VERSION = 0x03;
+const SALT_LEN = 16, IV_LEN = 12;
+const CT_H_LEN = 1120, SK_LEN = 32, ENC_SK_LEN = SK_LEN + 16;
+const PREFIX = 'NH3.3-';
 
-    // Character Counter System
-    function setupStatsCounters() {
-      const textData = document.getElementById('textData');
-      const result = document.getElementById('result');
-      const inputStats = document.getElementById('inputStats');
-      const resultStats = document.getElementById('resultStats');
+/* ============================================================
+   Encrypt / Decrypt
+   ============================================================ */
+async function encrypt(password, plaintext){
+  const salt = crypto.getRandomValues(new Uint8Array(SALT_LEN));
+  const kpw = await argon2id(password, salt);
 
-      textData.addEventListener('input', () => {
-        inputStats.innerText = `${textData.value.length.toLocaleString('fa-IR')} کاراکتر`;
-      });
+  const kp = kemKeygen();
+  const { ciphertext: ct_h, sharedSecret: ss_h } = kemEncapsulate(kp.publicKey);
 
-      const observer = new MutationObserver(() => {
-        resultStats.innerText = `${result.value.length.toLocaleString('fa-IR')} کاراکتر`;
-      });
-      observer.observe(result, { attributes: true, childList: true, characterData: true, subtree: true });
-    }
+  const iv_sk = crypto.getRandomValues(new Uint8Array(IV_LEN));
+  const enc_sk = await aesEnc(kpw, iv_sk, kp.secretKey, te.encode('NH3.3:sk:v1'));
 
-    // Password Eye Toggle
-    function togglePassword() {
-      const input = document.getElementById("key");
-      const eyeIcon = document.getElementById("eyeIcon");
-      if (input.type === "password") {
-        input.type = "text";
-        eyeIcon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
-      } else {
-        input.type = "password";
-        eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
-      }
-    }
+  const dek = await hkdf(ss_h, salt, 'NH3.3:dek:v1', 32);
+  const iv_m = crypto.getRandomValues(new Uint8Array(IV_LEN));
+  const ctHash = new Uint8Array(await crypto.subtle.digest('SHA-256', ct_h));
+  const aad_m = concat(te.encode('NH3.3:msg:v1'), ctHash);
+  const ct_m = await aesEnc(dek, iv_m, te.encode(plaintext), aad_m);
 
-    // Cryptographically Secure Key Generator
-    function generateKey() {
-      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=";
-      const array = new Uint8Array(20);
-      window.crypto.getRandomValues(array);
-      
-      let key = "";
-      for (let i = 0; i < array.length; i++) {
-        key += chars.charAt(array[i] % chars.length);
-      }
-      
-      const keyInput = document.getElementById("key");
-      keyInput.value = key;
-      keyInput.type = "text";
-      
-      const eyeIcon = document.getElementById("eyeIcon");
-      eyeIcon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+  const payload = concat(
+    new Uint8Array([VERSION]), salt, ct_h, iv_sk, enc_sk, iv_m, ct_m
+  );
+  return PREFIX + b64uEnc(payload);
+}
 
-      showToast("کلید تصادفی با امنیت بالا تولید شد");
-    }
+async function decrypt(password, ciphertext){
+  if (!ciphertext.startsWith(PREFIX)) throw new Error('Invalid prefix');
+  const payload = b64uDec(ciphertext.slice(PREFIX.length));
+  const minLen = 1 + SALT_LEN + CT_H_LEN + IV_LEN + ENC_SK_LEN + IV_LEN + 16;
+  if (payload.length < minLen) throw new Error('Truncated data');
+  if (payload[0] !== VERSION) throw new Error('Unsupported version');
 
-    function copyKey() {
-      const keyText = document.getElementById("key").value;
-      if (!keyText) { showToast("کلیدی برای کپی وجود ندارد!", true); return; }
-      navigator.clipboard.writeText(keyText).then(() => showToast("کلید با موفقیت کپی شد"));
-    }
+  let o = 1;
+  const salt = payload.slice(o, o + SALT_LEN); o += SALT_LEN;
+  const ct_h = payload.slice(o, o + CT_H_LEN); o += CT_H_LEN;
+  const iv_sk = payload.slice(o, o + IV_LEN); o += IV_LEN;
+  const enc_sk = payload.slice(o, o + ENC_SK_LEN); o += ENC_SK_LEN;
+  const iv_m = payload.slice(o, o + IV_LEN); o += IV_LEN;
+  const ct_m = payload.slice(o);
 
-    function copyResult() {
-      const resultText = document.getElementById("result").value;
-      if (!resultText) { showToast("نتیجه‌ای برای کپی وجود ندارد!", true); return; }
-      navigator.clipboard.writeText(resultText).then(() => showToast("متن خروجی کپی شد"));
-    }
+  const kpw = await argon2id(password, salt);
+  const sk = await aesDec(kpw, iv_sk, enc_sk, te.encode('NH3.3:sk:v1'));
 
-    function swapResultToInput() {
-      const resultVal = document.getElementById("result").value;
-      if (!resultVal) { showToast("کادر خروجی خالی است!", true); return; }
-      document.getElementById("textData").value = resultVal;
-      document.getElementById("result").value = "";
-      document.getElementById("inputStats").innerText = `${resultVal.length.toLocaleString('fa-IR')} کاراکتر`;
-      showToast("خروجی به کادر ورودی منتقل شد");
-    }
+  let ss_h;
+  try { ss_h = kemDecapsulate(ct_h, sk); }
+  catch(_) { throw new Error('Decapsulation failed'); }
 
-    function clearAll() {
-      document.getElementById("textData").value = "";
-      document.getElementById("result").value = "";
-      document.getElementById("key").value = "";
-      document.getElementById("inputStats").innerText = "۰ کاراکتر";
-      showToast("تمام کادرها پاکسازی شدند");
-    }
+  const dek = await hkdf(ss_h, salt, 'NH3.3:dek:v1', 32);
+  const ctHash = new Uint8Array(await crypto.subtle.digest('SHA-256', ct_h));
+  const aad_m = concat(te.encode('NH3.3:msg:v1'), ctHash);
+  const plain = await aesDec(dek, iv_m, ct_m, aad_m);
+  return td.decode(plain);
+}
 
-    // Cryptographic Core (AES-256-GCM + PBKDF2 - 200,000 Iterations)
-    async function getCryptoKey(password, salt) {
-      const enc = new TextEncoder();
-      const keyMaterial = await crypto.subtle.importKey("raw", enc.encode(password), {name: "PBKDF2"}, false, ["deriveKey"]);
-      return crypto.subtle.deriveKey(
-        { name: "PBKDF2", salt: salt, iterations: 200000, hash: "SHA-256" },
-        keyMaterial,
-        { name: "AES-GCM", length: 256 },
-        true, ["encrypt", "decrypt"]
-      );
-    }
+/* ============================================================
+   Status & busy
+   ============================================================ */
+function setStatus(msg, isErr, key = null){
+  const el = document.getElementById('status');
+  el.textContent = msg;
+  el.className = isErr ? 'err' : 'ok';
+  statusKey = key;
+}
+function busy(b){
+  busyState = b;
+  document.getElementById('btnDec').disabled = b;
+  document.getElementById('btnBench').disabled = b;
+  document.getElementById('btnSelf').disabled = b;
+  refreshEncBtn();
+}
 
-    function buf2hex(buffer) {
-      return Array.from(new Uint8Array(buffer)).map(x => x.toString(16).padStart(2, '0')).join('');
-    }
+/* ============================================================
+   Actions
+   ============================================================ */
+async function doEncrypt(){
+  if (!libReady){ setStatus(t('statusLibFail') + 'not ready', true); return; }
+  const pwEl = document.getElementById('password');
+  const pw = pwEl.value;
+  const pt = document.getElementById('inputText').value;
 
-    function hex2buf(hexString) {
-      const bytes = new Uint8Array(Math.ceil(hexString.length / 2));
-      for (let i = 0; i < bytes.length; i++) {
-        bytes[i] = parseInt(hexString.substr(i * 2, 2), 16);
-      }
-      return bytes;
-    }
+  if (!pw){ setStatus(t('statusPwEmpty'), true, 'statusPwEmpty'); pwEl.focus(); return; }
+  if (!pwAllOk(pw)){
+    setStatus(t('statusWeakPw'), true, 'statusWeakPw');
+    pwEl.focus();
+    return;
+  }
+  if (!pt){ setStatus(t('statusInEmpty'), true, 'statusInEmpty'); return; }
 
-    async function processData(action) {
-      const password = document.getElementById('key').value;
-      const text = document.getElementById('textData').value.trim();
-      const resultBox = document.getElementById('result');
+  busy(true);
+  setStatus(t('statusEncrypting'), false, 'statusEncrypting');
+  try {
+    const t0 = performance.now();
+    const out = await encrypt(pw, pt);
+    document.getElementById('outputText').value = out;
+    updateOutLen();
+    setStatus(`${t('statusEncrypted')} — ${Math.round(performance.now() - t0)} ms`);
+  } catch(e){
+    setStatus(t('errPrefix') + e.message, true);
+  } finally { busy(false); }
+}
 
-      if (!password) { showToast("لطفاً کلید (رمز عبور) را وارد کنید.", true); return; }
-      if (!text) { showToast("لطفاً متن ورودی را وارد کنید.", true); return; }
+async function doDecrypt(){
+  if (!libReady){ setStatus(t('statusLibFail') + 'not ready', true); return; }
+  const pw = document.getElementById('password').value;
+  const ct = document.getElementById('inputText').value.trim();
+  if (!pw){ setStatus(t('statusPwEmpty'), true, 'statusPwEmpty'); return; }
+  if (!ct){ setStatus(t('statusInEmpty'), true, 'statusInEmpty'); return; }
+  busy(true);
+  setStatus(t('statusDecrypting'), false, 'statusDecrypting');
+  try {
+    const t0 = performance.now();
+    const out = await decrypt(pw, ct);
+    document.getElementById('outputText').value = out;
+    updateOutLen();
+    setStatus(`${t('statusDecrypted')} — ${Math.round(performance.now() - t0)} ms`);
+  } catch(_){
+    setStatus(t('statusFail'), true);
+    document.getElementById('outputText').value = '';
+    updateOutLen();
+  } finally { busy(false); }
+}
 
-      try {
-        if (action === 'encrypt') {
-          const salt = crypto.getRandomValues(new Uint8Array(16));
-          const iv   = crypto.getRandomValues(new Uint8Array(12));
-          const key  = await getCryptoKey(password, salt);
+function togglePw(){
+  const i = document.getElementById('password');
+  i.type = i.type === 'password' ? 'text' : 'password';
+  document.getElementById('btnShow').innerHTML = icSpan(i.type === 'password' ? 'eye' : 'eyeoff');
+}
 
-          const encodedText = new TextEncoder().encode(text);
-          const encryptedContent = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, encodedText);
+function genPw(){
+  const up = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  const lo = 'abcdefghijkmnopqrstuvwxyz';
+  const dg = '23456789';
+  const sp = '!@#$%^&*-_=+';
+  const all = up + lo + dg + sp;
+  const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+  const pick = set => set[rnd(1)[0] % set.length];
 
-          const finalBuffer = new Uint8Array(salt.length + iv.length + encryptedContent.byteLength);
-          finalBuffer.set(salt, 0);
-          finalBuffer.set(iv, salt.length);
-          finalBuffer.set(new Uint8Array(encryptedContent), salt.length + iv.length);
+  const chars = [pick(up), pick(lo), pick(dg), pick(sp)];
+  for (let i = 0; i < 20; i++) chars.push(pick(all));
 
-          resultBox.value = "NH-" + buf2hex(finalBuffer);
-          showToast("متن با موفقیت رمزگذاری شد");
-        } 
-        else if (action === 'decrypt') {
-          if (!text.startsWith("NH-")) {
-            throw new Error("فرمت متن نامعتبر است (باید با NH- شروع شود)");
-          }
-          
-          const dataHex = text.replace(/^NH-/, "");
-          const dataBuffer = hex2buf(dataHex);
+  // Fisher–Yates shuffle with crypto randomness
+  for (let i = chars.length - 1; i > 0; i--){
+    const j = rnd(1)[0] % (i + 1);
+    [chars[i], chars[j]] = [chars[j], chars[i]];
+  }
+  const pw = chars.join('');
+  const el = document.getElementById('password');
+  el.value = pw;
+  el.type = 'text';
+  document.getElementById('btnShow').innerHTML = icSpan('eyeoff');
+  updatePwUI();
+  setStatus(t('statusGenPw'), false, 'statusGenPw');
+}
 
-          if (dataBuffer.length < 28) throw new Error("داده مخدوش است");
+function copyPw(){
+  const v = document.getElementById('password').value;
+  if (!v){ toast(t('toastEmpty'), true); return; }
+  navigator.clipboard.writeText(v).then(() => {
+    toast(t('toastCopied'));
+    setTimeout(() => navigator.clipboard.writeText('').catch(() => {}), 30000);
+  });
+}
+function copyOut(){
+  const v = document.getElementById('outputText').value;
+  if (!v){ toast(t('toastEmpty'), true); return; }
+  navigator.clipboard.writeText(v).then(() => {
+    toast(t('toastCopied'));
+    setTimeout(() => navigator.clipboard.writeText('').catch(() => {}), 30000);
+  });
+}
+function swapOut(){
+  const v = document.getElementById('outputText').value;
+  if (!v){ toast(t('toastEmpty'), true); return; }
+  document.getElementById('inputText').value = v;
+  document.getElementById('outputText').value = '';
+  updateInLen(); updateOutLen();
+  setStatus(t('statusSwapped'), false, 'statusSwapped');
+}
+function clearAll(full){
+  document.getElementById('inputText').value = '';
+  document.getElementById('outputText').value = '';
+  if (full){
+    document.getElementById('password').value = '';
+    document.getElementById('password').type = 'password';
+    document.getElementById('btnShow').innerHTML = icSpan('eye');
+  }
+  updateInLen(); updateOutLen(); updatePwUI();
+  setStatus(t('statusCleared'), false, 'statusCleared');
+}
 
-          const salt = dataBuffer.slice(0, 16);
-          const iv   = dataBuffer.slice(16, 28);
-          const data = dataBuffer.slice(28);
+/* ============================================================
+   Benchmark
+   ============================================================ */
+function median(a){ a.sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; }
+async function bench(fn, runs){
+  const times = [];
+  for (let i = 0; i < runs; i++){
+    const t0 = performance.now();
+    await fn();
+    times.push(performance.now() - t0);
+    await new Promise(r => setTimeout(r, 0));
+  }
+  return { ms: median(times), runs };
+}
 
-          const key = await getCryptoKey(password, salt);
-          const decryptedContent = await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, data);
+function renderBench(results){
+  const grid = document.getElementById('benchGrid');
+  grid.innerHTML = '';
+  results.forEach(r => {
+    const us = r.ms < 1;
+    const val = us ? (r.ms * 1000).toFixed(1) : r.ms.toFixed(1);
+    const unit = us ? 'µs' : 'ms';
+    const label = r.labelKey ? t(r.labelKey) : r.label;
+    const div = document.createElement('div');
+    div.className = 'bcard';
+    div.innerHTML = `<h4>${label}</h4><div class="bval">${val} ${unit}</div><div class="bunit">${t('benchMedian')} ${r.runs} ${t('benchRuns')}</div>`;
+    grid.appendChild(div);
+  });
+}
 
-          resultBox.value = new TextDecoder().decode(decryptedContent);
-          showToast("رمزگشایی با موفقیت انجام شد");
-        }
-      } catch (err) {
-        console.error(err);
-        showToast("خطا: کلید اشتباه است یا فرمت داده مخدوش شده.", true);
-        resultBox.value = "";
-      }
-    }
+async function runBench(){
+  if (!libReady){ setStatus(t('statusLibFail') + 'not ready', true); return; }
+  busy(true);
+  const grid = document.getElementById('benchGrid');
+  grid.innerHTML = '<div class="bcard"><h4>…</h4><div class="bval">…</div><div class="bunit"></div></div>';
+  setStatus(t('statusBenchRunning'), false, 'statusBenchRunning');
 
-    // Global Keyboard Shortcuts
-    document.addEventListener('keydown', (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key === 'Enter') {
-        e.preventDefault();
-        processData('decrypt');
-      } else if (e.ctrlKey && e.key === 'Enter') {
-        e.preventDefault();
-        processData('encrypt');
-      }
-    });
-  </script>
+  const results = [];
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const testPw = 'benchmark-password-2026';
+
+  results.push({ label:'Argon2id (64MiB · t=3 · p=4)', ...(await bench(() => argon2id(testPw, salt), 3)) });
+  results.push({ label:'X-Wing KeyGen', ...(await bench(() => { XWing.keygen(); }, 30)) });
+
+  const kp = XWing.keygen();
+  results.push({ label:'X-Wing Encaps', ...(await bench(() => { XWing.encapsulate(kp.publicKey); }, 30)) });
+
+  const enc = XWing.encapsulate(kp.publicKey);
+  results.push({ label:'X-Wing Decaps', ...(await bench(() => { XWing.decapsulate(enc.cipherText, kp.secretKey); }, 30)) });
+
+  const ss = crypto.getRandomValues(new Uint8Array(32));
+  results.push({ label:'HKDF-SHA-256 (×1000)', ...(await bench(async () => {
+    for (let i = 0; i < 1000; i++) await hkdf(ss, salt, 'NH3.3:dek:v1', 32);
+  }, 3)) });
+
+  const aesKey = crypto.getRandomValues(new Uint8Array(32));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = crypto.getRandomValues(new Uint8Array(1024));
+  const aad = te.encode('NH3.3:msg:v1');
+  results.push({ label:'AES-256-GCM 1KB (×1000)', ...(await bench(async () => {
+    for (let i = 0; i < 1000; i++) await aesEnc(aesKey, iv, data, aad);
+  }, 3)) });
+
+  results.push({ labelKey:'fullEnc', ...(await bench(() => encrypt(testPw, 'benchmark text'), 3)) });
+
+  const sampleCt = await encrypt(testPw, 'benchmark text');
+  results.push({ labelKey:'fullDec', ...(await bench(() => decrypt(testPw, sampleCt), 3)) });
+
+  lastBench = results;
+  renderBench(results);
+  setStatus(t('statusBenchDone'), false, 'statusBenchDone');
+  busy(false);
+}
+
+/* ============================================================
+   Self-test
+   ============================================================ */
+function renderSelf(d){
+  const el = document.getElementById('selfResult');
+  const num = n => LANG === 'fa' ? n.toLocaleString('fa-IR') : String(n);
+  const line = (ok, text) =>
+    `<div class="self-line ${ok ? 'ok' : 'bad'}">${icSpan(ok ? 'circlecheck' : 'circlex', 'ic ic-sm req-ic')}<span>${text}</span></div>`;
+
+  const lines = [];
+  lines.push(line(true, `${num(1)}. ${t('selfPass1')} (${num(d.encLen)} ${t('chars')})`));
+  lines.push(line(d.roundTrip, `${num(2)}. ${d.roundTrip ? t('selfPass2') : t('selfFail1')}`));
+  lines.push(line(d.tamper, `${num(3)}. ${d.tamper ? t('selfPass3') : t('selfFail2')}`));
+  lines.push(line(d.wrongPw, `${num(4)}. ${d.wrongPw ? t('selfPass4') : t('selfFail3')}`));
+  if (d.error) lines.push(line(false, t('selfErr') + d.error));
+  el.innerHTML = lines.join('');
+}
+
+async function runSelfTest(){
+  if (!libReady){ setStatus(t('statusLibFail') + 'not ready', true); return; }
+  busy(true);
+  const el = document.getElementById('selfResult');
+  el.textContent = t('statusSelfRunning');
+  setStatus(t('statusSelfRunning'), false, 'statusSelfRunning');
+
+  const d = { encLen: 0, roundTrip: false, tamper: false, wrongPw: false, error: null };
+  try {
+    const pw = 'Test-Password-2026!';
+    const msg = 'سلام دنیا — NootyHide v3.3 self-test ' + Math.random();
+    const ct = await encrypt(pw, msg);
+    d.encLen = ct.length;
+
+    const pt = await decrypt(pw, ct);
+    d.roundTrip = (pt === msg);
+
+    const tampered = ct.slice(0, -4) + (ct.endsWith('AAAA') ? 'BBBB' : 'AAAA');
+    try { await decrypt(pw, tampered); d.tamper = false; }
+    catch(_){ d.tamper = true; }
+
+    try { await decrypt('Wrong-Password-999', ct); d.wrongPw = false; }
+    catch(_){ d.wrongPw = true; }
+
+  } catch(e){ d.error = e.message; }
+
+  lastSelf = d;
+  renderSelf(d);
+  busy(false);
+}
+
+/* ============================================================
+   Init & events
+   ============================================================ */
+document.getElementById('password').addEventListener('input', updatePwUI);
+document.getElementById('inputText').addEventListener('input', updateInLen);
+document.getElementById('outputText').addEventListener('input', updateOutLen);
+
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey && e.shiftKey && e.key === 'Enter'){ e.preventDefault(); doDecrypt(); }
+  else if (e.ctrlKey && e.key === 'Enter'){ e.preventDefault(); doEncrypt(); }
+  else if (e.ctrlKey && e.key.toLowerCase() === 'k'){ e.preventDefault(); document.getElementById('password').focus(); }
+  else if (e.key === 'Escape' && document.activeElement.tagName === 'TEXTAREA'){ e.preventDefault(); clearAll(false); }
+});
+
+const brandImg = document.getElementById('brandImg');
+brandImg.onerror = () => {
+  brandImg.onerror = null;
+  brandImg.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234f8cff'/><path d='M20 46V18l24 28V18' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/></svg>";
+};
+
+window.toggleLang = toggleLang;
+window.toggleTheme = toggleTheme;
+window.togglePw = togglePw;
+window.genPw = genPw;
+window.copyPw = copyPw;
+window.copyOut = copyOut;
+window.swapOut = swapOut;
+window.clearAll = clearAll;
+window.doEncrypt = doEncrypt;
+window.doDecrypt = doDecrypt;
+window.runBench = runBench;
+window.runSelfTest = runSelfTest;
+
+/* Boot */
+hydrateIcons();
+applyTheme();
+applyLang();
+setStatus(t('statusReady'), false, 'statusReady');
+updatePwUI();
+try {
+  await loadLibraries();
+  if (libReady) setStatus(t('statusReady') + ' · @noble', false, 'statusReady');
+  else setStatus(t('statusLibFail') + 'no library', true);
+} catch(e){
+  setStatus(t('statusLibFail') + e.message, true);
+}
+</script>
 </body>
 </html>
