@@ -1,41 +1,47 @@
-# NootyCPS — Clicks per Second Test | تست سرعت کلیک
+# NootyCPS
 
-![Language](https://img.shields.io/badge/Language-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-00ADD8?style=for-the-badge)
-![Platform](https://img.shields.io/badge/Platform-Browser-2563eb?style=for-the-badge)
+![Technology](https://img.shields.io/badge/Technology-HTML%20%C2%B7%20CSS%20%C2%B7%20JavaScript-2563eb?style=for-the-badge)
 
+[🇮🇷 فارسی](#فارسی) · [🇬🇧 English](#english) · [🏠 Nooty](../README.md)
 
-NootyCPS ابزار مرورگری سنجش تعداد کلیک در ثانیه است. زمان آزمون را انتخاب کنید و با کلیک روی ناحیه آزمون نتیجه را ببینید.
+<div dir="rtl" lang="fa">
 
-NootyCPS is a browser-based clicks-per-second (CPS) test with selectable test durations.
+## فارسی
 
-## استفاده / Usage
+### 🎯 معرفی
 
-1. فایل [index.html](index.html) را در مرورگر باز کنید.
-2. زمان ۱، ۳، ۵، ۱۵ یا ۳۰ ثانیه را انتخاب کنید.
-3. آزمون را شروع کنید و برای تکرار از دکمه شروع مجدد استفاده کنید.
+ابزار مرورگری سنجش تعداد کلیک در ثانیه.
 
-Open [index.html](index.html), select a duration, click to start and reset to repeat the test.
+### 🚀 روش استفاده
 
-## ساختار / Structure
+index.html را در مرورگر باز کنید. مدت آزمون را انتخاب کنید و روی ناحیه آزمون کلیک کنید. برای تکرار از دکمه شروع مجدد استفاده کنید.
 
-رابط و منطق آزمون در فایل HTML قرار دارند. برای استفاده محلی به نصب وابستگی نیاز ندارید.
+### 💡 نکات
 
-The HTML file contains the interface and test logic. No local dependency installation is needed.
+مدت‌های آزمون ۱، ۳، ۵، ۱۵ و ۳۰ ثانیه هستند. برای مقایسه، مدت یکسانی انتخاب کنید.
 
-[خانه Nooty / Nooty home](../README.md) · [گزارش مشکل / Issues](https://github.com/parsaprz429/Nooty/issues)
+</div>
 
-## ❓ پرسش‌های رایج / FAQ
+<div dir="ltr" lang="en">
 
-### نتیجه CPS چیست؟
+## English
 
-CPS تعداد کلیک در ثانیه است. برای مقایسه چند آزمون، مدت یکسانی انتخاب کنید. نتیجه به ورودی دستگاه و مرورگر وابسته است.
+### 🎯 Overview
 
-### What does CPS mean?
+A browser-based clicks-per-second test.
 
-CPS means clicks per second. Use the same duration when comparing attempts. Results depend on the input device and browser.
+### 🚀 Usage
 
-## 🛠️ توسعه / Development
+Open index.html in your browser. Select a duration and click the test area. Use reset to repeat.
 
-برای تغییر رابط یا منطق آزمون، فایل HTML را ویرایش و در مرورگر بازخوانی کنید. حالت‌های زمانی و شروع مجدد را بررسی کنید.
+### 💡 Notes
 
-Edit the HTML file to change the interface or test logic. Reload it in a browser and check each duration and the reset action.
+Test durations are 1, 3, 5, 15 and 30 seconds. Use the same duration for comparisons.
+
+### 📁 Source
+
+[index.html](index.html)
+
+</div>
+
+[📄 License](../LICENSE) · [🤝 Contributing](../CONTRIBUTING.md)
