@@ -1,5 +1,9 @@
 # Nooty Frequency Generator | مولد فرکانس صوتی
 
+![Language](https://img.shields.io/badge/Language-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-00ADD8?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-Browser-2563eb?style=for-the-badge)
+
+
 ابزار مرورگری تولید موج صوتی با انتخاب فرکانس در رابط کاربری.
 
 A browser-based frequency generator with a frequency slider and playback control.
