@@ -1,103 +1,76 @@
-# Nooty | اکوسیستم متن‌باز نوتی
+# Nooty
 
-![Language](https://img.shields.io/badge/Language-Go%20%C2%B7%20PHP%20%C2%B7%20HTML-00ADD8?style=for-the-badge)
-![Platform](https://img.shields.io/badge/Platform-Web%20%C2%B7%20CLI-2563eb?style=for-the-badge)
+**Open-source developer tools and browser utilities**
 
+[فارسی](#فارسی) · [English](#english) · [Documentation](docs/README.md)
 
-<p align="center">
-  <a href="docs/cli-fa.md">📖 راهنمای فارسی</a> ·
-  <a href="docs/cli-en.md">📘 English guide</a> ·
-  <a href="CONTRIBUTING.md">🤝 Contribute</a>
-</p>
+![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
+![License](https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat-square)
 
+---
 
-Nooty مجموعه‌ای از ابزارهای وب و ابزارهای خط فرمان است. این مخزن کد منبع ابزارهای نوتی و دستیار برنامه‌نویسی NootyCLI را در بر می‌گیرد.
+<h2 dir="rtl" align="right">فارسی</h2>
 
-[وب‌سایت نوتی](https://nooty.ir) · [وب‌سایت CLI](https://cli.nooty.ir) · [گزارش مشکل](https://github.com/parsaprz429/Nooty/issues)
+<p dir="rtl" align="right">نوتی مجموعه‌ای متن‌باز از ابزارهای وب و دستیار برنامه‌نویسی ترمینالی است. در این مخزن می‌توانید کد منبع، راهنمای اجرا و مستندات فنی هر ابزار را پیدا کنید.</p>
 
-<div dir="rtl" lang="fa">
+<h3 dir="rtl" align="right">ابزارها</h3>
 
-## ابزارها
+<ul dir="rtl" align="right">
+  <li><a href="NootyCLI/README.md">NootyCLI</a> — دستیار برنامه‌نویسی در ترمینال، نوشته‌شده با Go.</li>
+  <li><a href="NootyCLI/Beta/README.md">NootyCLI Beta</a> — نسخه آزمایشی با انتخاب ارائه‌دهنده مدل و نقشه فضای کاری.</li>
+  <li><a href="nooty-plus/README.md">NootyPlus</a> — رابط جستجوی وب مبتنی بر PHP.</li>
+  <li><a href="nooty-cps/README.md">NootyCPS</a> — آزمون تعداد کلیک در ثانیه در مرورگر.</li>
+  <li><a href="Hearing%20test/README.md">مولد فرکانس صوتی</a> — پخش فرکانس انتخابی در مرورگر با هشدارهای استفاده.</li>
+  <li><a href="nooty-speedtest/README.md">NootySpeedTest</a> — نمایش نتیجه بررسی دسترس‌پذیری وب‌سایت.</li>
+  <li><a href="nooty-hide/index.html">NootyHide</a> — رابط وب پروژه.</li>
+  <li><a href="NootyShield/ReadMe.md">NootyShield</a> — مستندات پروژه مستقل.</li>
+</ul>
 
-| ابزار | کاربرد | کد منبع |
-| --- | --- | --- |
-| NootyCLI | دستیار هوش مصنوعی در ترمینال برای کار با پروژه‌های برنامه‌نویسی | [CLI](NootyCLI/README.md) |
-| NootyCLI Beta | نسخه آزمایشی دستیار ترمینال با تنظیم ارائه‌دهنده مدل و حالت‌های کاری | [Beta](NootyCLI/Beta/README.md) |
-| NootyPlus | رابط جستجوی وب | [راهنما](nooty-plus/README.md) |
-| NootyCPS | سنجش تعداد کلیک در ثانیه در مرورگر | [راهنما](nooty-cps/README.md) |
-| NootyHide | ابزار پردازش متن در مرورگر | [رابط وب](nooty-hide/index.html) |
-| NootySpeedTest | بررسی دسترس‌پذیری وب‌سایت‌ها | [رابط وب](nooty-speedtest/index.php) |
-| Frequency Generator | تولید فرکانس صوتی در مرورگر | [راهنما](Hearing%20test/README.md) |
-| NootyShield | پروژه مستقل در پوشه NootyShield | [مستندات](NootyShield/ReadMe.md) |
+<h3 dir="rtl" align="right">شروع کار</h3>
 
-## شروع کار با CLI
-
-نسخه موردنظر را انتخاب کنید و راهنمای همان پوشه را بخوانید.
-
-- [راهنمای NootyCLI](NootyCLI/README.md)
-- [راهنمای NootyCLI Beta](NootyCLI/Beta/README.md)
-
-هر نسخه یک فایل مستقل Go دارد. برای ساخت از ریشه مخزن، Go را نصب کرده و دستور مناسب را اجرا کنید.
-
-```bash
-go build -o nooty NootyCLI/nooty.go
-go build -o nooty-beta NootyCLI/Beta/nooty.go
-```
-
-برای اجرای فایل ساخته‌شده در macOS یا Linux از `./nooty` یا `./nooty-beta` استفاده کنید. استفاده از مدل‌های میزبانی‌شده به حساب و تنظیمات ارائه‌دهنده نیاز دارد.
-
-## ساختار مخزن
-
-- `NootyCLI/` — نسخه اصلی CLI و نصب‌کننده
-- `NootyCLI/Beta/` — نسخه آزمایشی و نصب‌کننده مستقل
-- `nooty-cps/`، `nooty-hide/` و `Hearing test/` — ابزارهای مرورگر
-- `nooty-plus/` و `nooty-speedtest/` — صفحات PHP
-- `NootyShield/` — فایل‌های پروژه NootyShield
-- `index.html` — صفحه معرفی اکوسیستم
-
-## مشارکت و مجوز
-
-برای گزارش اشکال، [Issue](https://github.com/parsaprz429/Nooty/issues) باز کنید و نام ابزار، نسخه و مراحل بازتولید را بنویسید. پیش از ارسال تغییرات، شاخه جداگانه بسازید و شرح تغییرات را در Pull Request درج کنید.
-
-مجوز مخزن در [LICENSE](LICENSE) آمده است. برای اطلاعات مربوط به گزارش‌های حساس، [SECURITY.md](SECURITY.md) را ببینید.
-
-</div>
-
-<div dir="ltr" lang="en">
-
-## English overview
-
-Nooty is an open-source collection of web utilities and a Go-based AI coding terminal. The repository groups independent tools under one project so users can browse their source and follow tool-specific guides.
-
-| Project | Purpose | Guide |
-| --- | --- | --- |
-| NootyCLI | Terminal coding assistant | [CLI](NootyCLI/README.md) |
-| NootyCLI Beta | Experimental CLI edition | [Beta](NootyCLI/Beta/README.md) |
-| NootyPlus | PHP search interface | [Search](nooty-plus/README.md) |
-| NootyCPS | Clicks-per-second test | [CPS](nooty-cps/README.md) |
-| Frequency Generator | Browser audio playback | [Audio](Hearing%20test/README.md) |
-| NootyHide | Browser text utility | [Source](nooty-hide/index.html) |
-| NootySpeedTest | Website availability interface | [Source](nooty-speedtest/index.php) |
-| NootyShield | Separate project directory | [Project README](NootyShield/ReadMe.md) |
-
-## Getting started
-
-Install Go to build either CLI edition from the repository root.
+<p dir="rtl" align="right">برای شروع با دستیار ترمینال، Go را نصب کنید و از ریشه مخزن فرمان ساخت زیر را اجرا کنید. راهنمای هر نسخه شامل روش پیکربندی و فرمان‌های تعاملی است.</p>
 
 ```bash
 go build -o nooty NootyCLI/nooty.go
 ./nooty
 ```
 
-For the experimental edition, build `NootyCLI/Beta/nooty.go` as a separate executable. Configure a compatible model provider before sending requests. The browser tools can be opened locally as described in their guides. PHP pages require a PHP runtime and any services they depend on.
+[راهنمای فنی فارسی CLI](docs/cli-fa.md) · [راهنمای مشارکت](CONTRIBUTING.md)
 
-## Developer resources
+---
 
-- [English CLI developer guide](docs/cli-en.md)
-- [راهنمای فنی فارسی CLI](docs/cli-fa.md)
-- [Contributing](CONTRIBUTING.md)
-- [License](LICENSE)
+<div dir="ltr">
 
-[راهنمای مشارکت / Contributing](CONTRIBUTING.md)
+## English
+
+Nooty is an open-source collection of developer tools and browser utilities. This repository contains the Go-based NootyCLI coding assistant, a PHP search interface and several standalone web tools.
+
+### Tools
+
+| Project | Purpose |
+| --- | --- |
+| [NootyCLI](NootyCLI/README.md) | Go-based terminal coding assistant |
+| [NootyCLI Beta](NootyCLI/Beta/README.md) | Experimental CLI with provider selection and workspace mapping |
+| [NootyPlus](nooty-plus/README.md) | PHP web search interface |
+| [NootyCPS](nooty-cps/README.md) | Browser clicks-per-second test |
+| [Frequency Generator](Hearing%20test/README.md) | Browser audio frequency playback |
+| [NootySpeedTest](nooty-speedtest/README.md) | Website availability results interface |
+| [NootyHide](nooty-hide/index.html) | Web interface |
+| [NootyShield](NootyShield/ReadMe.md) | Separate project documentation |
+
+### Getting started
+
+Install Go and build the CLI from the repository root using the commands above. For PHP tools, see their individual setup guides.
+
+### Documentation
+
+- [CLI developer guide](docs/cli-en.md) — architecture, commands and troubleshooting
+- [Contributing](CONTRIBUTING.md) — reporting issues and submitting changes
+- [License](LICENSE) — GNU Affero General Public License v3.0
+
+### Project links
+
+[Website](https://nooty.ir) · [CLI website](https://cli.nooty.ir) · [Issues](https://github.com/parsaprz429/Nooty/issues)
 
 </div>
