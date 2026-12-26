@@ -74,3 +74,5 @@ go build -o nooty-beta NootyCLI/Beta/nooty.go
 ```
 
 See the individual guides for configuration and usage. Report issues with the tool name, version and reproduction steps. License terms are in [LICENSE](LICENSE).
+
+[راهنمای مشارکت / Contributing](CONTRIBUTING.md)
