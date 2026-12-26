@@ -1,5 +1,16 @@
 # NootyCLI
 
+<p align="center">
+  <img src="../assets/nooty-banner.png" alt="NootyCLI — AI coding assistant | دستیار برنامه‌نویسی نوتی" width="100%">
+</p>
+
+<p align="center">
+  <a href="../docs/cli-fa.md">📖 راهنمای فارسی</a> ·
+  <a href="../docs/cli-en.md">📘 English guide</a> ·
+  <a href="../CONTRIBUTING.md">🤝 Contribute</a>
+</p>
+
+
 NootyCLI یک دستیار برنامه‌نویسی در ترمینال است که با Go نوشته شده است. نسخه این پوشه در کد با نام **v0.2.2 Radin Pro** معرفی می‌شود.
 
 [خانه مخزن](../README.md) · [نسخه بتا](Beta/README.md) · [وب‌سایت CLI](https://cli.nooty.ir)
