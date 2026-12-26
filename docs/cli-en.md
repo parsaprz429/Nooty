@@ -1,5 +1,8 @@
 # NootyCLI developer guide
 
+<div dir="ltr" lang="en">
+
+
 [Home](../README.md) · [Persian guide](cli-fa.md) · [CLI](../NootyCLI/README.md) · [Beta](../NootyCLI/Beta/README.md)
 
 ## 1. What is NootyCLI?
@@ -102,3 +105,6 @@ Configuration is stored in `~/.nooty/config.json` and notes in `~/.nooty/memorie
 ## 9. Contributing
 
 See [CONTRIBUTING](../CONTRIBUTING.md) and [LICENSE](../LICENSE). Include the edition and reproduction steps when reporting a problem.
+
+
+</div>
