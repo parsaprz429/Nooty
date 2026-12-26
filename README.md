@@ -2,13 +2,15 @@
 
 **Open-source developer tools and browser utilities**
 
-[فارسی](#فارسی) · [English](#english) · [Documentation](docs/README.md)
+[فارسی](#persian) · [English](#english) · [Documentation](docs/README.md)
 
 ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
 ![License](https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat-square)
 
 ---
+
+<a name="persian"></a>
 
 <h2 dir="rtl" align="right">فارسی</h2>
 
