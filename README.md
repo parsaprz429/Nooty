@@ -1,7 +1,7 @@
 # Nooty | اکوسیستم متن‌باز نوتی
 
 <p align="center">
-  <img src="assets/nooty-banner.png" alt="NootyCLI — AI coding assistant | دستیار برنامه‌نویسی نوتی" width="100%">
+  <img src="assets/nooty-ecosystem.png" alt="NootyCLI — AI coding assistant | دستیار برنامه‌نویسی نوتی" width="100%">
 </p>
 
 <p align="center">
@@ -61,29 +61,35 @@ go build -o nooty-beta NootyCLI/Beta/nooty.go
 
 ## English overview
 
-Nooty is a collection of web utilities and a Go-based AI coding terminal. Browse the [CLI guide](NootyCLI/README.md) and [beta guide](NootyCLI/Beta/README.md) for builds, commands and configuration. Web tools include a click-per-second test, search interface and frequency generator. See the table above for source locations.
-
-Repository license terms are in [LICENSE](LICENSE).
-
-### Browse the source
+Nooty is an open-source collection of web utilities and a Go-based AI coding terminal. The repository groups independent tools under one project so users can browse their source and follow tool-specific guides.
 
 | Project | Purpose | Guide |
 | --- | --- | --- |
-| NootyCLI | Go terminal coding assistant | [CLI](NootyCLI/README.md) |
-| NootyCLI Beta | Experimental terminal assistant | [Beta](NootyCLI/Beta/README.md) |
+| NootyCLI | Terminal coding assistant | [CLI](NootyCLI/README.md) |
+| NootyCLI Beta | Experimental CLI edition | [Beta](NootyCLI/Beta/README.md) |
 | NootyPlus | PHP search interface | [Search](nooty-plus/README.md) |
-| NootyCPS | Browser click speed test | [CPS](nooty-cps/README.md) |
-| Frequency Generator | Browser audio frequency playback | [Audio](Hearing%20test/README.md) |
+| NootyCPS | Clicks-per-second test | [CPS](nooty-cps/README.md) |
+| Frequency Generator | Browser audio playback | [Audio](Hearing%20test/README.md) |
+| NootyHide | Browser text utility | [Source](nooty-hide/index.html) |
+| NootySpeedTest | Website availability interface | [Source](nooty-speedtest/index.php) |
+| NootyShield | Separate project directory | [Project README](NootyShield/ReadMe.md) |
 
-### Build the CLI
+## Getting started
 
-From the repository root, with Go installed:
+Install Go to build either CLI edition from the repository root.
 
 ```bash
 go build -o nooty NootyCLI/nooty.go
-go build -o nooty-beta NootyCLI/Beta/nooty.go
+./nooty
 ```
 
-See the individual guides for configuration and usage. Report issues with the tool name, version and reproduction steps. License terms are in [LICENSE](LICENSE).
+For the experimental edition, build `NootyCLI/Beta/nooty.go` as a separate executable. Configure a compatible model provider before sending requests. The browser tools can be opened locally as described in their guides. PHP pages require a PHP runtime and any services they depend on.
+
+## Developer resources
+
+- [English CLI developer guide](docs/cli-en.md)
+- [راهنمای فنی فارسی CLI](docs/cli-fa.md)
+- [Contributing](CONTRIBUTING.md)
+- [License](LICENSE)
 
 [راهنمای مشارکت / Contributing](CONTRIBUTING.md)
