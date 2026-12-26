@@ -1,5 +1,7 @@
 # Contributing to Nooty | مشارکت در نوتی
 
+<div dir="rtl" lang="fa">
+
 ## فارسی
 
 ۱. ابزار و مسیر مربوط به تغییر را مشخص کنید. پیش از شروع، Issues موجود را بررسی کنید.
@@ -12,6 +14,11 @@
 
 برای گزارش اشکال، نام ابزار، نسخه، سیستم‌عامل و مراحل بازتولید را ذکر کنید. کلید API و داده‌های شخصی را در گزارش عمومی قرار ندهید.
 
+
+</div>
+
+<div dir="ltr" lang="en">
+
 ## English
 
 1. Identify the tool and directory involved. Check existing issues first.
@@ -22,3 +29,6 @@
 For bug reports, include the tool, version, operating system and steps to reproduce. Omit API keys and personal data from public reports.
 
 [Issues](https://github.com/parsaprz429/Nooty/issues) · [Repository home](README.md) · [License](LICENSE)
+
+
+</div>
