@@ -1,5 +1,9 @@
 # NootyCPS — Clicks per Second Test | تست سرعت کلیک
 
+![Language](https://img.shields.io/badge/Language-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-00ADD8?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-Browser-2563eb?style=for-the-badge)
+
+
 NootyCPS ابزار مرورگری سنجش تعداد کلیک در ثانیه است. زمان آزمون را انتخاب کنید و با کلیک روی ناحیه آزمون نتیجه را ببینید.
 
 NootyCPS is a browser-based clicks-per-second (CPS) test with selectable test durations.
