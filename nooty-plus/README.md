@@ -29,3 +29,17 @@ Open `http://localhost:8000/search.php`. Results depend on upstream search servi
 [search.php](search.php) contains the search form and results interface.
 
 [خانه Nooty / Nooty home](../README.md) · [Issues](https://github.com/parsaprz429/Nooty/issues)
+
+## 🔎 جریان جستجو / Search flow
+
+فرم عبارت را با پارامتر `q` ارسال می‌کند. صفحه PHP عبارت را دریافت کرده و نمای نتایج یا پیام نبود نتیجه را نمایش می‌دهد.
+
+The form submits the query as the `q` parameter. The PHP page reads it and renders results or a no-results message.
+
+## 🛠️ عیب‌یابی / Troubleshooting
+
+- اگر PHP اجرا نمی‌شود، نصب بودن PHP و مسیر اجرای فرمان را بررسی کنید.
+- اگر نتیجه‌ای نمایش داده نمی‌شود، عبارت و دسترس‌پذیری سرویس‌های مورد استفاده را بررسی کنید.
+
+- If PHP does not start, check the PHP installation and working directory.
+- If no results appear, check the query and availability of the services the application uses.
