@@ -5,6 +5,8 @@
 
 [🇮🇷 فارسی](#فارسی) · [🇬🇧 English](#english) · [🏠 Nooty](../README.md)
 
+<div dir="rtl" lang="fa">
+
 ## فارسی
 
 ### 🧭 مسیر مطالعه
@@ -14,6 +16,11 @@
 - [نسخه بتا](../NootyCLI/Beta/README.md) — قابلیت‌های آزمایشی
 - [مشارکت](../CONTRIBUTING.md) — گزارش اشکال و ارسال تغییرات
 
+
+</div>
+
+<div dir="ltr" lang="en">
+
 ## English
 
 ### 🧭 Reading guide
@@ -22,6 +29,9 @@
 - [Main CLI](../NootyCLI/README.md) — getting started
 - [Beta CLI](../NootyCLI/Beta/README.md) — experimental features
 - [Contributing](../CONTRIBUTING.md) — issues and pull requests
+
+
+</div>
 
 ## 📝 Documentation conventions
 
