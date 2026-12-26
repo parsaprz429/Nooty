@@ -1,8 +1,11 @@
-# NootyCLI
+# NootyCLI · 0.2.2
 
-<p align="center">
-  <img src="../assets/nooty-banner.png" alt="NootyCLI — AI coding assistant | دستیار برنامه‌نویسی نوتی" width="100%">
-</p>
+![Version: 0.2.2](https://img.shields.io/badge/Version-0.2.2-6f42c1?style=for-the-badge)
+![Language: Go](https://img.shields.io/badge/Language-Go-00ADD8?style=for-the-badge&logo=go)
+![Platform: macOS · Linux · Windows](https://img.shields.io/badge/Platform-macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-2563eb?style=for-the-badge)
+
+[🇮🇷 راهنمای فارسی](../docs/cli-fa.md) · [🇬🇧 English guide](../docs/cli-en.md)
+
 
 <p align="center">
   <a href="../docs/cli-fa.md">📖 راهنمای فارسی</a> ·
