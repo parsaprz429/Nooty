@@ -396,6 +396,12 @@ $is_search_page = !empty($query);
         .home-mode .search-box { height: 56px; padding: 0 20px; }
         .home-mode .footer { border-top: none; }
     </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css">
+    <style>
+      body, button, input, select, textarea {
+        font-family: Vazirmatn, system-ui, sans-serif;
+      }
+    </style>
 </head>
 <body class="<?= !$is_search_page ? 'home-mode' : '' ?>">
 
