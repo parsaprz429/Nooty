@@ -1,5 +1,16 @@
 # NootyCLI Beta
 
+<p align="center">
+  <img src="../../assets/nooty-banner.png" alt="NootyCLI — AI coding assistant | دستیار برنامه‌نویسی نوتی" width="100%">
+</p>
+
+<p align="center">
+  <a href="../../docs/cli-fa.md">📖 راهنمای فارسی</a> ·
+  <a href="../../docs/cli-en.md">📘 English guide</a> ·
+  <a href="../../CONTRIBUTING.md">🤝 Contribute</a>
+</p>
+
+
 نسخه آزمایشی دستیار برنامه‌نویسی NootyCLI با پیاده‌سازی تک‌فایلی Go. نام نسخه در کد **v0.3.0 Titan** است. رفتار و فرمان‌های این نسخه ممکن است تغییر کنند.
 
 [خانه مخزن](../../README.md) · [نسخه اصلی CLI](../README.md) · [وب‌سایت CLI](https://cli.nooty.ir)
