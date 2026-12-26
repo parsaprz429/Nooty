@@ -1,43 +1,47 @@
-# Nooty Frequency Generator | مولد فرکانس صوتی
+# Nooty Frequency Generator
 
-![Language](https://img.shields.io/badge/Language-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-00ADD8?style=for-the-badge)
-![Platform](https://img.shields.io/badge/Platform-Browser-2563eb?style=for-the-badge)
+![Technology](https://img.shields.io/badge/Technology-HTML%20%C2%B7%20CSS%20%C2%B7%20JavaScript-2563eb?style=for-the-badge)
 
+[🇮🇷 فارسی](#فارسی) · [🇬🇧 English](#english) · [🏠 Nooty](../README.md)
 
-ابزار مرورگری تولید موج صوتی با انتخاب فرکانس در رابط کاربری.
+<div dir="rtl" lang="fa">
 
-A browser-based frequency generator with a frequency slider and playback control.
+## فارسی
 
-## استفاده / Usage
+### 🎯 معرفی
 
-فایل [index.html](index.html) را باز کنید، هشدارهای صفحه را بخوانید و پیش از پخش صدای دستگاه را پایین نگه دارید. فرکانس را انتخاب و پخش را آغاز کنید. صدای بلند یا فرکانس‌های نامناسب می‌توانند آسیب‌رسان باشند. این ابزار برای تشخیص پزشکی طراحی نشده است.
+مولد فرکانس صوتی در مرورگر با کنترل پخش.
 
-Open [index.html](index.html), read the on-page warnings, keep device volume low, select a frequency and start playback. This tool is not a medical hearing assessment.
+### 🚀 روش استفاده
 
-## محدوده / Range
+هشدارهای صفحه را بخوانید، صدا را پایین نگه دارید، فرکانس را انتخاب و پخش را آغاز کنید.
 
-رابط فعلی بازه ۱۰۰۰ تا ۴۰۰۰۰ هرتز را ارائه می‌کند. خروجی به سخت‌افزار و مرورگر وابسته است.
+### 💡 نکات
 
-The current slider spans 1,000–40,000 Hz. Actual output depends on the browser and audio hardware.
+بازه انتخاب ۱۰۰۰ تا ۴۰۰۰۰ هرتز است. خروجی به سخت‌افزار وابسته است. این ابزار برای تشخیص پزشکی نیست.
 
-[خانه Nooty / Nooty home](../README.md)
+</div>
 
-## 🎛️ کنترل‌ها / Controls
+<div dir="ltr" lang="en">
 
-| کنترل / Control | کاربرد / Purpose |
-| --- | --- |
-| Frequency slider | انتخاب فرکانس / Select frequency |
-| Play button | آغاز پخش / Start playback |
-| Initial warning | نمایش هشدار استفاده / Show usage warning |
+## English
 
-## ⚠️ نکات استفاده / Usage notes
+### 🎯 Overview
 
-از صدای بلند و پخش طولانی خودداری کنید. فرکانس‌های بالا ممکن است برای برخی افراد شنیدنی نباشند و همچنان خطر آسیب داشته باشند. این ابزار جایگزین ارزیابی شنوایی توسط متخصص نیست.
+A browser frequency generator with playback controls.
 
-Avoid loud or prolonged playback. High frequencies may be inaudible to some listeners and can still cause harm. This tool cannot replace professional hearing assessment.
+### 🚀 Usage
 
-## 🛠️ توسعه / Development
+Read the on-page warnings, keep volume low, select a frequency and start playback.
 
-رابط در [index.html](index.html) قرار دارد. پس از تغییر، نمایش کنترل‌ها و عملکرد توقف و شروع را با صدای پایین بررسی کنید.
+### 💡 Notes
 
-The interface is in [index.html](index.html). After changes, check the controls and playback behavior at low volume.
+The slider spans 1,000–40,000 Hz. Output depends on hardware. This is not a medical assessment.
+
+### 📁 Source
+
+[index.html](index.html)
+
+</div>
+
+[📄 License](../LICENSE) · [🤝 Contributing](../CONTRIBUTING.md)
