@@ -622,5 +622,70 @@
         resetTest();
     })();
     </script>
+
+<script>
+(function () {
+    const url = new URL(window.location.href);
+    const english = url.searchParams.get('lang') === 'en';
+    const nav = document.createElement('nav');
+    nav.setAttribute('aria-label', 'Language');
+    nav.style.cssText = 'display:flex;justify-content:center;gap:12px;padding:8px;position:relative;z-index:5';
+    for (const [code, label] of [['fa', 'فارسی'], ['en', 'English']]) {
+        const link = document.createElement('a');
+        const target = new URL(url);
+        target.searchParams.set('lang', code);
+        link.href = target.toString();
+        link.textContent = label;
+        link.style.cssText = 'color:inherit;text-decoration:underline';
+        if ((english ? 'en' : 'fa') === code) link.setAttribute('aria-current', 'page');
+        nav.appendChild(link);
+    }
+    document.body.prepend(nav);
+    if (!english) return;
+    document.documentElement.lang = 'en';
+    document.documentElement.dir = 'ltr';
+    document.title = 'NootyCPS | Click Speed Test';
+    const translations = new Map([
+        ['ابزار پیشرفته و بومی سنجش سرعت کلیک (CPS Test)', 'Browser clicks-per-second test'],
+        ['۱ ثانیه', '1 second'], ['۳ ثانیه', '3 seconds'], ['۵ ثانیه', '5 seconds'],
+        ['۱۵ ثانیه', '15 seconds'], ['۳۰ ثانیه', '30 seconds'],
+        ['زمان باقی‌مانده', 'Time remaining'], ['سرعت کلیک (CPS)', 'Click speed (CPS)'],
+        ['تعداد کلیک‌ها', 'Clicks'], ['برای شروع کلیک کنید!', 'Click to start!'],
+        ['سریع‌تر کلیک کن! ⚡', 'Click faster! ⚡'], ['زمان تمام شد! 🎉', 'Time is up! 🎉'],
+        ['⚠️ کلیک غیرمجاز شناسایی شد!', '⚠️ Unusual click rate detected!'],
+        ['🔄 شروع مجدد تست', '🔄 Reset test'], ['مأموریت نوتی؛ بومی‌سازی ابزارهای مدرن', 'About NootyCPS'],
+        ['طراحی شده برای شبکه ملی و دسترسی آفلاین متمرکز', 'Designed for browser-based use'],
+        ['⚡ رتبه: -', '⚡ Rank: -']
+    ]);
+    const ranks = new Map([
+        ['🐢 لاک‌پشتی (Slow)', '🐢 Slow'], ['🐇 معمولی (Normal)', '🐇 Normal'],
+        ['⚡ پرو گیمر (Pro Gamer)', '⚡ Pro Gamer'], ['🔥 فوق‌العاده (Fast)', '🔥 Fast'],
+        ['🚀 فراانسانی (GODLIKE)', '🚀 Godlike']
+    ]);
+    function translate(node) {
+        if (node.nodeType === Node.TEXT_NODE) {
+            const original = node.textContent;
+            const key = original.trim();
+            let value = translations.get(key);
+            if (!value && key.startsWith('رتبه: ')) {
+                const rank = key.slice('رتبه: '.length);
+                value = 'Rank: ' + (ranks.get(rank) || rank);
+            }
+            if (value) node.textContent = original.replace(key, value);
+        } else if (node.nodeType === Node.ELEMENT_NODE && !['SCRIPT', 'STYLE'].includes(node.tagName)) {
+            for (const child of node.childNodes) translate(child);
+        }
+    }
+    translate(document.body);
+    const observer = new MutationObserver(records => {
+        for (const record of records) {
+            if (record.type === 'characterData') translate(record.target);
+            else for (const node of record.addedNodes) translate(node);
+        }
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
+</script>
+
 </body>
 </html>
