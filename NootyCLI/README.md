@@ -1,83 +1,70 @@
-# NootyCLI · 0.2.2
+# 🌌 NootyCLI
 
-![Version: 0.2.2](https://img.shields.io/badge/Version-0.2.2-6f42c1?style=for-the-badge)
-![Language: Go](https://img.shields.io/badge/Language-Go-00ADD8?style=for-the-badge&logo=go)
-![Platform: macOS · Linux · Windows](https://img.shields.io/badge/Platform-macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-2563eb?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-0.2.2-6f42c1?style=for-the-badge)
+![Go](https://img.shields.io/badge/Language-Go-00ADD8?style=for-the-badge&logo=go)
+![Platforms](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20Windows-2563eb?style=for-the-badge)
 
-[🇮🇷 راهنمای فارسی](../docs/cli-fa.md) · [🇬🇧 English guide](../docs/cli-en.md)
+[🇮🇷 فارسی](#فارسی) · [🇬🇧 English](#english) · [🏠 Nooty](../README.md)
 
+<div dir="rtl" lang="fa">
 
-<p align="center">
-  <a href="../docs/cli-fa.md">📖 راهنمای فارسی</a> ·
-  <a href="../docs/cli-en.md">📘 English guide</a> ·
-  <a href="../CONTRIBUTING.md">🤝 Contribute</a>
-</p>
+## فارسی
 
+### 🎯 معرفی
 
-NootyCLI یک دستیار برنامه‌نویسی در ترمینال است که با Go نوشته شده است. نسخه این پوشه در کد با نام **v0.2.2 Radin Pro** معرفی می‌شود.
+دستیار برنامه‌نویسی در ترمینال با حالت گفت‌وگو و اجرای تعاملی کارهای پروژه.
 
-[خانه مخزن](../README.md) · [نسخه بتا](Beta/README.md) · [وب‌سایت CLI](https://cli.nooty.ir)
+### 📦 پیش‌نیاز
 
-## قابلیت‌ها
+Go را نصب کنید. برای استفاده از مدل میزبانی‌شده به حساب و تنظیمات API نیاز دارید. کد هر نسخه مستقل و مبتنی بر کتابخانه استاندارد Go است.
 
-- گفت‌وگو با مدل و نمایش پاسخ به‌صورت جریانی
-- حالت CLI برای کار با فایل‌های پروژه و اجرای ابزارها
-- تنظیم مدل، نقطه اتصال API و مسیر پروژه
-- مدیریت یادداشت‌های ماندگار و مشاهده تاریخچه نشست
-- پیاده‌سازی تک‌فایلی با کتابخانه استاندارد Go
+### 🚀 شروع کار
 
-## پیش‌نیاز و ساخت
+از ریشه مخزن فرمان ساخت زیر را اجرا کنید. در ویندوز خروجی را با پسوند `.exe` بسازید و از PowerShell اجرا کنید.
 
-Go را نصب کنید. از ریشه مخزن اجرا کنید.
+</div>
 
 ```bash
 go build -o nooty NootyCLI/nooty.go
 ./nooty
 ```
 
-یا در پوشه `NootyCLI` دستور `go build -o nooty nooty.go` را اجرا کنید. در ویندوز می‌توانید نام خروجی را `nooty.exe` بگذارید.
+<div dir="rtl" lang="fa">
 
-نصب‌کننده Bash در [install.sh](install.sh) قرار دارد. پیش از اجرا محتوای آن را بررسی کنید.
+### 💻 استفاده
 
-## شروع کار
+با فرمان `/config` مدل را تنظیم کنید. مسیر پروژه را با `/workspace set <path>` انتخاب کنید. برای گفت‌وگو از `/mode chat` و برای کار تعاملی از `/mode cli` استفاده کنید. فرمان `/help` راهنمای نسخه جاری را نمایش می‌دهد.
 
-در محیط تعاملی از `/config` برای تنظیم API و مدل استفاده کنید. با `/workspace set <path>` مسیر پروژه را تعیین کنید. حالت پیش‌فرض گفت‌وگو است و با `/mode cli` می‌توانید حالت کار با ابزارها را انتخاب کنید. از وارد کردن کلید API در گزارش‌های عمومی خودداری کنید.
+### 📚 راهنمای تخصصی
 
-| دستور | کاربرد |
-| --- | --- |
-| `/help` | نمایش راهنما |
-| `/mode chat` یا `/mode cli` | تغییر حالت |
-| `/model list` | نمایش مدل‌های ارائه‌دهنده |
-| `/model show` | نمایش مدل فعلی |
-| `/workspace show` | نمایش مسیر پروژه |
-| `/memory list` | نمایش یادداشت‌ها |
-| `/history` | نمایش تاریخچه نشست |
-| `/clear` | پاک کردن صفحه |
-| `/exit` | خروج |
+[راهنمای فنی فارسی](../docs/cli-fa.md) شامل ساختار کد، جریان اجرا، فرمان‌ها و عیب‌یابی است. نصب‌کننده Bash نیز در همین پوشه قرار دارد. پیش از اجرا محتوای آن را بخوانید.
 
-## English guide
+</div>
 
-NootyCLI is a single-file Go terminal assistant for chat and project tasks. Build with `go build -o nooty nooty.go` from this directory. Launch `./nooty`, use `/config` to configure the API and model, and select `/mode cli` for agent mode. Run `/help` for the command reference.
+<div dir="ltr" lang="en">
 
-## بازخورد
+## English
 
-[GitHub Issues](https://github.com/parsaprz429/Nooty/issues) · [مجوز مخزن](../LICENSE)
+### 🎯 Overview
 
-## 💻 سیستم‌عامل‌ها / Platforms
+A terminal coding assistant with conversational and interactive project workflows.
 
-| سیستم‌عامل / OS | روش اجرا / Build and run |
-| --- | --- |
-| 🍎 macOS | Go build · Terminal |
-| 🐧 Linux | Go build · Terminal |
-| 🪟 Windows | Go build · PowerShell · `.exe` |
+### 📦 Requirements
 
-### 🐹 نسخه Go / Go version
+Install Go. Hosted models require a compatible API account and configuration. Each edition is a standalone Go source file using the standard library. The repository does not pin a minimum Go version in a go.mod file.
 
-کد از کتابخانه استاندارد Go استفاده می‌کند. نسخه حداقل دقیق در فایل go.mod این پوشه مشخص نشده است. با `go version` نسخه نصب‌شده را ببینید.
+### 🚀 Getting started
 
-The source uses the Go standard library. No minimum Go version is pinned in a go.mod file in this directory. Run `go version` to check your installation.
+Run the build and launch commands above from the repository root. On Windows, use an `.exe` output name and launch it in PowerShell.
 
-## 📚 مستندات فنی / Technical reference
+### 💻 Usage
 
-- [🇮🇷 راهنمای فارسی](../docs/cli-fa.md) — ساخت، جریان اجرا، توابع و داده‌های محلی
-- [🇬🇧 English developer guide](../docs/cli-en.md) — build, execution flow, functions and local state
+Use `/config` to configure the model and `/workspace set <path>` to select a project. Choose `/mode chat` for conversation or `/mode cli` for interactive work. Run `/help` for the edition's command reference.
+
+### 📚 Developer reference
+
+[English developer guide](../docs/cli-en.md) covers the source layout, execution flow, commands and troubleshooting. A Bash installer is available in this directory. Read it before running it.
+
+</div>
+
+[🤝 Contributing](../CONTRIBUTING.md) · [📄 License](../LICENSE)
