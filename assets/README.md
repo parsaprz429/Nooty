@@ -5,6 +5,8 @@
 
 [🇮🇷 فارسی](#فارسی) · [🇬🇧 English](#english) · [🏠 Nooty](../README.md)
 
+<div dir="rtl" lang="fa">
+
 ## فارسی
 
 ### 📁 فایل‌های بصری
@@ -15,6 +17,11 @@
 | [nooty-ecosystem.png](nooty-ecosystem.png) | طرح تصویری اکوسیستم |
 
 این تصاویر برای استفاده اختیاری در معرفی پروژه هستند. در صورت استفاده در مستندات، متن جایگزین توصیفی اضافه کنید.
+
+
+</div>
+
+<div dir="ltr" lang="en">
 
 ## English
 
@@ -28,3 +35,6 @@
 These images are optional project artwork. Use descriptive alternative text when embedding an image.
 
 [📄 License](../LICENSE)
+
+
+</div>
