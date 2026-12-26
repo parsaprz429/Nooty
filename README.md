@@ -15,6 +15,8 @@ Nooty مجموعه‌ای از ابزارهای وب و ابزارهای خط ف
 
 [وب‌سایت نوتی](https://nooty.ir) · [وب‌سایت CLI](https://cli.nooty.ir) · [گزارش مشکل](https://github.com/parsaprz429/Nooty/issues)
 
+<div dir="rtl" lang="fa">
+
 ## ابزارها
 
 | ابزار | کاربرد | کد منبع |
@@ -59,6 +61,10 @@ go build -o nooty-beta NootyCLI/Beta/nooty.go
 
 مجوز مخزن در [LICENSE](LICENSE) آمده است. برای اطلاعات مربوط به گزارش‌های حساس، [SECURITY.md](SECURITY.md) را ببینید.
 
+</div>
+
+<div dir="ltr" lang="en">
+
 ## English overview
 
 Nooty is an open-source collection of web utilities and a Go-based AI coding terminal. The repository groups independent tools under one project so users can browse their source and follow tool-specific guides.
@@ -93,3 +99,5 @@ For the experimental edition, build `NootyCLI/Beta/nooty.go` as a separate execu
 - [License](LICENSE)
 
 [راهنمای مشارکت / Contributing](CONTRIBUTING.md)
+
+</div>
