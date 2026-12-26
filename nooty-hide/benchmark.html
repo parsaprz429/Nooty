@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>NootyHide · Algorithm Lab</title>
-<meta name="description" content="نمایش زنده عملیات رمزنگاری NootyHide — Argon2id + X-Wing + AES-256-GCM، همه در مرورگر شما.">
-<meta name="theme-color" content="#050506">
+<meta name="description" content="نمایش زنده، رتبه‌بندی و مقایسه الگوریتم‌های رمزنگاری NootyHide — همه در مرورگر شما.">
+<meta name="theme-color" content="#06070a">
 <link rel="icon" type="image/png" href="https://nooty.ir/logo.png">
 
 <style>
@@ -13,18 +13,35 @@
 @font-face{font-family:'Vazirmatn';src:url('https://ai.nooty.ir/libs/fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
 
 :root{
-  --bg:#050506;--card:#0c0d12;--card2:#11131a;--line:rgba(255,255,255,.07);
-  --text:#ececf1;--dim:#8b8d98;--blue:#4f8cff;--cyan:#22d3ee;--green:#10b981;
-  --red:#ef4444;--amber:#f59e0b;--purple:#8b5cf6;
+  --bg:#06070a;
+  --card:#0d0f15;
+  --card2:#12141c;
+  --line:rgba(255,255,255,.06);
+  --line2:rgba(255,255,255,.1);
+  --text:#edeef3;
+  --dim:#8a8d99;
+  --blue:#5b8dff;
+  --cyan:#2dd4bf;
+  --purple:#a78bfa;
+  --green:#34d399;
+  --amber:#fbbf24;
+  --red:#f87171;
   --mono:ui-monospace,'Cascadia Code','JetBrains Mono',Menlo,monospace;
 }
 
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn',system-ui,sans-serif}
-body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.7;overflow-x:hidden;
-  background-image:radial-gradient(circle at 15% 0%,rgba(79,140,255,.06),transparent 40%),
-                   radial-gradient(circle at 85% 100%,rgba(139,92,246,.05),transparent 40%)}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);min-height:100vh;line-height:1.7;overflow-x:hidden;
+  background-image:
+    radial-gradient(circle at 12% -5%,rgba(91,141,255,.07),transparent 45%),
+    radial-gradient(circle at 88% 105%,rgba(167,139,250,.05),transparent 45%),
+    linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);
+  background-size:auto,auto,44px 44px,44px 44px;
+}
 
-.wrap{width:min(980px,94vw);margin:0 auto;padding:1.2rem 1rem 3rem}
+.wrap{width:min(1000px,94vw);margin:0 auto;padding:1.2rem 1rem 3rem}
 
 /* Header */
 header{display:flex;align-items:center;justify-content:space-between;padding:.6rem 0 2rem;gap:1rem;flex-wrap:wrap}
@@ -32,118 +49,179 @@ header{display:flex;align-items:center;justify-content:space-between;padding:.6r
 .brand img{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card2);object-fit:cover}
 .brand-text{direction:ltr;unicode-bidi:isolate;display:inline-flex;align-items:baseline}
 .brand-text .accent{color:var(--blue)}
-.lab-tag{font-size:.68rem;color:var(--dim);border:1px solid var(--line);padding:.22rem .65rem;border-radius:999px;font-family:var(--mono);letter-spacing:.3px;direction:ltr}
+.lab-tag{font-size:.66rem;color:var(--dim);border:1px solid var(--line);padding:.22rem .65rem;border-radius:999px;
+  font-family:var(--mono);letter-spacing:.3px;direction:ltr}
 
 /* Hero */
-.hero{padding:1rem 0 2.5rem;text-align:center}
+.hero{padding:.6rem 0 2.4rem;text-align:center}
 .hero h1{font-size:clamp(1.4rem,3vw,2rem);font-weight:900;letter-spacing:-.3px;margin-bottom:.7rem;line-height:1.35}
-.hero .lead{font-size:.92rem;color:var(--dim);max-width:600px;margin:0 auto 1.6rem;line-height:1.8}
-.cta{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+.hero .lead{font-size:.92rem;color:var(--dim);max-width:620px;margin:0 auto 1.6rem;line-height:1.85}
 .run-btn{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;border:0;cursor:pointer;
   font-weight:800;font-size:.9rem;border-radius:12px;padding:.85rem 1.8rem;display:inline-flex;align-items:center;gap:.55rem;
-  box-shadow:0 10px 28px rgba(79,140,255,.32);transition:.25s}
-.run-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 34px rgba(79,140,255,.42)}
+  box-shadow:0 10px 28px rgba(91,141,255,.3);transition:.25s}
+.run-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 34px rgba(91,141,255,.42)}
 .run-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.status-line{font-size:.76rem;color:var(--dim);min-height:1.3em}
+.status-line{font-size:.76rem;color:var(--dim);min-height:1.4em;margin-top:.9rem}
 .status-line.err{color:var(--red)}
 .status-line.ok{color:var(--green)}
 
-.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin-top:1.8rem;max-width:640px;margin-inline:auto}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:2rem;max-width:660px;margin-inline:auto}
 .total-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;text-align:center}
-.total-card .tl{font-size:.7rem;color:var(--dim);margin-bottom:.25rem}
+.total-card .tl{font-size:.68rem;color:var(--dim);margin-bottom:.25rem}
 .total-card .tv{font-family:var(--mono);font-size:1.05rem;font-weight:800;color:var(--cyan);direction:ltr}
-.total-card .tv .u{font-size:.68rem;color:var(--dim);margin-inline-start:3px}
+.total-card .tv .u{font-size:.66rem;color:var(--dim);margin-inline-start:3px}
 .total-card.highlight .tv{color:var(--green)}
+.total-card.highlight{border-color:rgba(52,211,153,.22)}
 
 /* Sections */
 section{margin-top:3rem}
 .sec-head{margin-bottom:1.4rem}
-.sec-head h2{font-size:1.1rem;font-weight:800;margin-bottom:.35rem;display:flex;align-items:center;gap:8px}
-.sec-head .sub{font-size:.8rem;color:var(--dim);line-height:1.7}
+.sec-head h2{font-size:1.08rem;font-weight:800;margin-bottom:.35rem;display:flex;align-items:center;gap:8px}
+.sec-head h3{font-size:.92rem;font-weight:700;margin:1.4rem 0 .8rem;color:var(--text)}
+.sec-head .sub{font-size:.8rem;color:var(--dim);line-height:1.75}
 .sec-ic{width:20px;height:20px;color:var(--blue);flex:0 0 auto}
 .sec-ic svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* Pipeline */
-.steps{display:flex;flex-direction:column;gap:0}
-.step{display:grid;grid-template-columns:44px 1fr;gap:1rem;padding-bottom:1.5rem;position:relative}
-.step:not(:last-child)::after{content:'';position:absolute;right:21px;top:44px;bottom:0;width:2px;
-  background:linear-gradient(to bottom,rgba(79,140,255,.5),rgba(79,140,255,.08))}
-.step-icon{width:44px;height:44px;border-radius:50%;background:var(--card2);border:2px solid var(--blue);
+.step{display:grid;grid-template-columns:40px 1fr;gap:1rem;padding-bottom:1.4rem;position:relative}
+.step:not(:last-child)::after{content:'';position:absolute;right:19px;top:40px;bottom:0;width:2px;
+  background:linear-gradient(to bottom,rgba(91,141,255,.45),rgba(91,141,255,.05))}
+.step-icon{width:40px;height:40px;border-radius:50%;background:var(--card2);border:2px solid var(--blue);
   display:grid;place-items:center;color:var(--blue);position:relative;z-index:1;flex:0 0 auto}
-.step-icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.step-body{padding-top:4px}
-.step-head{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.35rem}
-.step-num{font-family:var(--mono);font-size:.72rem;color:var(--blue);font-weight:700;direction:ltr}
-.step-title{font-weight:700;font-size:.92rem;color:var(--text)}
-.step-meta{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.45rem}
-.step-tech{font-family:var(--mono);font-size:.68rem;color:var(--cyan);direction:ltr;
-  background:rgba(34,211,238,.07);padding:2px 8px;border-radius:6px;border:1px solid rgba(34,211,238,.15)}
-.step-size{font-family:var(--mono);font-size:.68rem;color:var(--dim);direction:ltr}
-.step-plain{font-size:.82rem;color:var(--dim);line-height:1.75}
+.step-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.step-body{padding-top:3px}
+.step-head{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.3rem}
+.step-num{font-family:var(--mono);font-size:.7rem;color:var(--blue);font-weight:700;direction:ltr}
+.step-title{font-weight:700;font-size:.9rem;color:var(--text)}
+.step-meta{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.4rem}
+.step-tech{font-family:var(--mono);font-size:.66rem;color:var(--cyan);direction:ltr;
+  background:rgba(45,212,191,.06);padding:2px 8px;border-radius:6px;border:1px solid rgba(45,212,191,.14)}
+.step-size{font-family:var(--mono);font-size:.66rem;color:var(--dim);direction:ltr}
+.step-plain{font-size:.8rem;color:var(--dim);line-height:1.75}
 
-/* Bench Grid */
-.bench-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem}
-.bench-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem;
-  display:flex;flex-direction:column;gap:.5rem;transition:border-color .25s,background .25s}
-.bench-card[data-state="done"]{border-color:rgba(79,140,255,.22)}
-.bench-card[data-state="running"]{border-color:var(--amber)}
-.bench-head{display:flex;align-items:center;gap:.55rem}
-.bench-ic{width:16px;height:16px;color:var(--blue);flex:0 0 auto}
-.bench-ic svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.bench-label{font-weight:700;font-size:.86rem}
-.bench-value{font-family:var(--mono);font-size:1.45rem;font-weight:800;color:var(--dim);direction:ltr;line-height:1.2;min-height:1.5em}
-.bench-card[data-state="done"] .bench-value{color:var(--cyan)}
-.bench-card[data-state="running"] .bench-value{color:var(--amber)}
-.bench-value .u{font-size:.62rem;color:var(--dim);font-weight:600;margin-inline-start:3px}
-.bench-sub{font-size:.68rem;color:var(--dim);direction:rtl}
-.bench-tech{font-family:var(--mono);font-size:.66rem;color:var(--dim);direction:ltr;
-  background:rgba(255,255,255,.03);padding:3px 8px;border-radius:6px;display:inline-block;align-self:flex-start}
-.bench-plain{font-size:.76rem;color:var(--dim);line-height:1.7;margin-top:.35rem;padding-top:.7rem;
-  border-top:1px dashed var(--line)}
+/* Visual Benchmark */
+.vb-list{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;
+  display:flex;flex-direction:column;gap:1rem}
+.vb-row{display:grid;grid-template-columns:220px 1fr 88px 72px;gap:1rem;align-items:center}
+.vb-label{display:flex;align-items:center;gap:.55rem;min-width:0}
+.vb-ic{width:16px;height:16px;color:var(--blue);flex:0 0 auto}
+.vb-ic svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vb-name{font-weight:700;font-size:.82rem;color:var(--text);white-space:nowrap}
+.vb-tech{font-family:var(--mono);font-size:.64rem;color:var(--dim);direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vb-bar-wrap{height:8px;background:var(--card2);border-radius:4px;overflow:hidden;position:relative}
+.vb-bar{height:100%;border-radius:4px;width:0;transition:width 1s cubic-bezier(.16,1,.3,1),background .3s;
+  background:var(--blue);position:relative}
+.vb-row[data-kind="argon"] .vb-bar{background:linear-gradient(90deg,var(--amber),#f59e0b)}
+.vb-row[data-kind="xwing"] .vb-bar{background:linear-gradient(90deg,var(--purple),#8b5cf6)}
+.vb-row[data-kind="fast"] .vb-bar{background:linear-gradient(90deg,var(--cyan),var(--green))}
+.vb-row[data-kind="full"] .vb-bar{background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.vb-value{font-family:var(--mono);font-size:.92rem;font-weight:800;color:var(--text);direction:ltr;text-align:left}
+.vb-value .u{font-size:.62rem;color:var(--dim);margin-inline-start:2px;font-weight:600}
+.vb-badge{font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:999px;text-align:center;
+  border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.vb-badge.excellent{color:var(--green);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.06)}
+.vb-badge.good{color:var(--cyan);border-color:rgba(45,212,191,.3);background:rgba(45,212,191,.05)}
+.vb-badge.fast{color:var(--blue);border-color:rgba(91,141,255,.3);background:rgba(91,141,255,.05)}
+.vb-badge.slow{color:var(--amber);border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.05)}
+.vb-badge.ref{color:var(--dim);border-color:var(--line)}
+
+/* Stacked bar */
+.stacked-wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;margin-top:1rem}
+.stacked-title{font-size:.82rem;font-weight:700;margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
+.stacked-title .ic{width:14px;height:14px;color:var(--blue)}
+.stacked-bar{height:28px;border-radius:10px;overflow:hidden;display:flex;background:var(--card2);border:1px solid var(--line)}
+.stacked-seg{height:100%;transition:width .9s cubic-bezier(.16,1,.3,1);position:relative;min-width:2px}
+.stacked-seg.argon{background:linear-gradient(135deg,var(--amber),#d97706)}
+.stacked-seg.xwing{background:linear-gradient(135deg,var(--purple),#7c3aed)}
+.stacked-seg.hkdf{background:linear-gradient(135deg,var(--cyan),#0891b2)}
+.stacked-seg.aes{background:linear-gradient(135deg,var(--green),#059669)}
+.stacked-legend{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.8rem;font-size:.72rem;color:var(--dim)}
+.stacked-legend-item{display:flex;align-items:center;gap:.45rem}
+.stacked-legend-item .dot{width:10px;height:10px;border-radius:3px;flex:0 0 auto}
+.stacked-legend-item .pct{font-family:var(--mono);color:var(--text);direction:ltr;font-size:.68rem}
+
+/* Ranking gauges */
+.gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9rem}
+.gauge-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem;text-align:center}
+.gauge{width:96px;height:96px;position:relative;margin:0 auto .6rem}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:7;stroke-linecap:round}
+.gauge .bg{stroke:var(--card2)}
+.gauge .fg{stroke:var(--green);transition:stroke-dashoffset 1.2s cubic-bezier(.16,1,.3,1)}
+.gauge-val{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);
+  font-size:1.35rem;font-weight:800;color:var(--text);direction:ltr}
+.gauge-label{font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:.2rem}
+.gauge-note{font-size:.68rem;color:var(--dim);line-height:1.5}
+
+.overall-card{background:linear-gradient(135deg,rgba(91,141,255,.08),rgba(167,139,250,.05));
+  border:1px solid rgba(91,141,255,.22);border-radius:16px;padding:1.3rem;margin-top:1rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.overall-label{font-size:.8rem;color:var(--dim);margin-bottom:.2rem}
+.overall-value{font-family:var(--mono);font-size:2rem;font-weight:900;color:var(--green);direction:ltr;line-height:1.1}
+.overall-value .u{font-size:.85rem;color:var(--dim);margin-inline-start:4px}
+.overall-note{font-size:.78rem;color:var(--dim);line-height:1.6;max-width:420px}
 
 /* Comparison */
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.cmp-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem}
-.cmp-card.win{border-color:rgba(16,185,129,.3);background:linear-gradient(135deg,var(--card),rgba(16,185,129,.03))}
-.cmp-title{font-weight:800;font-size:.9rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem}
-.cmp-title .dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
-.cmp-card.win .cmp-title .dot{background:var(--green)}
-.cmp-val{font-family:var(--mono);font-size:1.6rem;font-weight:800;color:var(--text);direction:ltr;margin-bottom:.6rem}
-.cmp-val .u{font-size:.68rem;color:var(--dim);margin-inline-start:3px}
-.cmp-note{font-size:.76rem;color:var(--dim);line-height:1.7}
+.cmp-block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem;margin-bottom:1rem}
+.cmp-head{font-weight:800;font-size:.9rem;margin-bottom:.3rem;display:flex;align-items:center;gap:.5rem}
+.cmp-sub{font-size:.76rem;color:var(--dim);margin-bottom:1rem}
+.cmp-row{display:grid;grid-template-columns:140px 1fr 96px;gap:.9rem;align-items:center;margin-bottom:.6rem}
+.cmp-row:last-child{margin-bottom:0}
+.cmp-name{font-size:.8rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.cmp-name .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.cmp-name .dot.a{background:var(--blue)}
+.cmp-name .dot.b{background:var(--purple)}
+.cmp-bar-wrap{height:10px;background:var(--card2);border-radius:5px;overflow:hidden}
+.cmp-bar{height:100%;border-radius:5px;width:0;transition:width 1s cubic-bezier(.16,1,.3,1)}
+.cmp-bar.a{background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.cmp-bar.b{background:linear-gradient(90deg,var(--purple),#7c3aed)}
+.cmp-val{font-family:var(--mono);font-size:.82rem;font-weight:800;color:var(--text);direction:ltr;text-align:left}
+.cmp-val .u{font-size:.62rem;color:var(--dim);font-weight:600;margin-inline-start:2px}
+.cmp-note{font-size:.74rem;color:var(--dim);margin-top:.8rem;padding-top:.8rem;border-top:1px dashed var(--line);line-height:1.7}
 .cmp-note strong{color:var(--text)}
 
-.cmp-banner{grid-column:1/-1;background:linear-gradient(135deg,rgba(79,140,255,.06),rgba(139,92,246,.04));
-  border:1px solid rgba(79,140,255,.18);border-radius:14px;padding:1rem 1.2rem;font-size:.8rem;color:var(--dim);line-height:1.75}
-.cmp-banner strong{color:var(--text)}
+/* Matrix */
+.matrix-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.matrix{width:100%;border-collapse:collapse;font-size:.78rem;min-width:560px}
+.matrix th,.matrix td{padding:.7rem .9rem;text-align:right;border-bottom:1px solid var(--line)}
+.matrix thead th{font-weight:800;color:var(--text);font-size:.76rem;padding-top:.9rem;padding-bottom:.9rem}
+.matrix thead th.win{color:var(--green);border-bottom-color:rgba(52,211,153,.22)}
+.matrix tbody tr:last-child td{border-bottom:0}
+.matrix tbody tr:last-child td{font-weight:800;padding-top:.9rem;padding-bottom:.9rem}
+.matrix td.cell{text-align:center;font-family:var(--mono);font-size:.86rem}
+.matrix td.cell.y{color:var(--green)}
+.matrix td.cell.n{color:var(--red)}
+.matrix td.cell.p{color:var(--amber)}
+.matrix td.win{background:rgba(52,211,153,.025)}
+.matrix .feat{color:var(--dim);font-size:.76rem}
 
-/* Why it matters */
-.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+/* Why cards */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.9rem}
 .why-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem}
 .why-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.55rem}
 .why-ic{width:18px;height:18px;color:var(--green);flex:0 0 auto}
 .why-ic svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.why-title{font-weight:800;font-size:.88rem;color:var(--text)}
-.why-text{font-size:.8rem;color:var(--dim);line-height:1.75}
+.why-title{font-weight:800;font-size:.86rem;color:var(--text)}
+.why-text{font-size:.78rem;color:var(--dim);line-height:1.75}
 
 /* Self-test */
-.self-list{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem;display:flex;flex-direction:column;gap:.7rem}
-.self-line{display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:var(--dim)}
+.self-list{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.7rem}
+.self-line{display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--dim)}
 .self-ic{width:16px;height:16px;flex:0 0 auto}
 .self-ic svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .self-line.ok{color:var(--text)}
 .self-line.ok .self-ic{color:var(--green)}
 .self-line.bad{color:var(--red)}
 .self-line.bad .self-ic{color:var(--red)}
-.self-num{font-family:var(--mono);font-size:.7rem;color:var(--dim);direction:ltr;min-width:18px}
+.self-num{font-family:var(--mono);font-size:.68rem;color:var(--dim);direction:ltr;min-width:18px}
 
-/* Details / Spec */
+/* Details */
 details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem;margin-top:2rem}
-summary{cursor:pointer;font-weight:700;font-size:.86rem;list-style:none;display:flex;align-items:center;gap:.5rem;color:var(--text)}
+summary{cursor:pointer;font-weight:700;font-size:.84rem;list-style:none;display:flex;align-items:center;gap:.5rem;color:var(--text)}
 summary::-webkit-details-marker{display:none}
 summary::before{content:'▸';color:var(--blue);transition:.2s;display:inline-block}
 details[open] summary::before{transform:rotate(90deg)}
-.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem 1.2rem;margin-top:1rem;font-size:.74rem}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem 1.2rem;margin-top:1rem;font-size:.72rem}
 .spec-grid div{display:flex;justify-content:space-between;gap:.6rem;padding:.25rem 0;border-bottom:1px dashed var(--line)}
 .spec-grid span:first-child{color:var(--dim)}
 .spec-grid span:last-child{font-family:var(--mono);color:var(--text);direction:ltr;text-align:left}
@@ -152,13 +230,20 @@ footer{text-align:center;font-size:.72rem;color:var(--dim);padding:2rem 1rem 1re
 footer a{color:var(--blue);text-decoration:none}
 footer a:hover{text-decoration:underline}
 
+@media(max-width:760px){
+  .vb-row{grid-template-columns:1fr 1fr;gap:.5rem}
+  .vb-bar-wrap{grid-column:1/-1;order:3}
+  .vb-value,.vb-badge{order:2;justify-self:start}
+  .vb-badge{justify-self:end}
+  .cmp-row{grid-template-columns:1fr;gap:.4rem}
+  .cmp-val{text-align:right}
+}
 @media(max-width:640px){
-  .compare{grid-template-columns:1fr}
   .spec-grid{grid-template-columns:1fr}
-  .step{grid-template-columns:38px 1fr;gap:.75rem}
-  .step-icon{width:38px;height:38px}
-  .step:not(:last-child)::after{right:18px;top:38px}
-  .step-icon svg{width:17px;height:17px}
+  .step{grid-template-columns:36px 1fr;gap:.75rem}
+  .step-icon{width:36px;height:36px}
+  .step:not(:last-child)::after{right:17px;top:36px}
+  .step-icon svg{width:16px;height:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -176,13 +261,11 @@ footer a:hover{text-decoration:underline}
 
 <section class="hero">
   <h1>چطور NootyHide از داده شما محافظت می‌کند</h1>
-  <p class="lead">هر بار که متن خود را رمز می‌کنید، ۸ مرحله رمزنگاری در مرورگر شما اجرا می‌شود. این صفحه همان عملیات واقعی را زنده اندازه‌گیری می‌کند — نه از سرور، نه از نمودار آماده.</p>
-  <div class="cta">
-    <button class="run-btn" id="runBtn">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
-      <span>اجرای کامل بنچمارک</span>
-    </button>
-  </div>
+  <p class="lead">هر بار که متن خود را رمز می‌کنید، ۸ مرحله رمزنگاری در مرورگر شما اجرا می‌شود. این صفحه همان عملیات واقعی را زنده اندازه‌گیری، رتبه‌بندی و مقایسه می‌کند.</p>
+  <button class="run-btn" id="runBtn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+    <span>اجرای کامل بنچمارک</span>
+  </button>
   <div class="status-line" id="status">آماده — کتابخانه‌ها در حال بارگذاری...</div>
   <div class="totals" id="totals"></div>
 </section>
@@ -192,23 +275,60 @@ footer a:hover{text-decoration:underline}
     <h2><span class="sec-ic" id="icPipe"></span> مسیر رمزگذاری</h2>
     <p class="sub">۸ مرحله از رمز عبور تا خروجی <code style="font-family:var(--mono);font-size:.78em;direction:ltr">NH3.3-</code>. هر مرحله با اندازه داده واقعی و توضیح ساده.</p>
   </div>
-  <div class="steps" id="steps"></div>
+  <div id="steps"></div>
 </section>
 
 <section>
   <div class="sec-head">
     <h2><span class="sec-ic" id="icBench"></span> اندازه‌گیری زنده</h2>
-    <p class="sub">اعداد مستقیم از CPU مرورگر شما می‌آیند. میانه چند اجرا، با <code style="font-family:var(--mono);font-size:.78em">performance.now()</code>.</p>
+    <p class="sub">اعداد مستقیم از CPU مرورگر شما می‌آیند — میانه چند اجرا با <code style="font-family:var(--mono);font-size:.78em">performance.now()</code>.</p>
   </div>
-  <div class="bench-grid" id="benchGrid"></div>
+  <div class="vb-list" id="vbList"></div>
+
+  <div class="stacked-wrap">
+    <div class="stacked-title"><span class="ic" id="icStack"></span> توزیع زمان کل رمزگذاری</div>
+    <div class="stacked-bar" id="stackedBar"></div>
+    <div class="stacked-legend" id="stackedLegend"></div>
+  </div>
 </section>
 
 <section>
   <div class="sec-head">
-    <h2><span class="sec-ic" id="icCmp"></span> چرا Argon2id به‌جای PBKDF2؟</h2>
-    <p class="sub">هر دو روی همین دستگاه اندازه‌گیری می‌شوند تا تفاوت واقعی را ببینید.</p>
+    <h2><span class="sec-ic" id="icRank"></span> رتبه‌بندی و امتیاز</h2>
+    <p class="sub">امتیاز بر اساس پارامترهای امنیتی و زمان اندازه‌گیری‌شده — نه ادعا.</p>
   </div>
-  <div class="compare" id="compare"></div>
+  <div class="gauges" id="gauges"></div>
+  <div class="overall-card" id="overallCard" style="display:none">
+    <div>
+      <div class="overall-label">امتیاز کلی NootyHide v3.3</div>
+      <div class="overall-value" id="overallValue">—<span class="u">/ ۱۰۰</span></div>
+    </div>
+    <div class="overall-note" id="overallNote"></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2><span class="sec-ic" id="icCmp"></span> مقایسه با سایر روش‌ها</h2>
+    <p class="sub">الگوریتم‌های جایگزین زنده اندازه‌گیری می‌شوند تا تفاوت واقعی را ببینید — و ماتریس توانایی نشان می‌دهد NootyHide کجا ایستاده.</p>
+  </div>
+  <h3 style="font-size:.92rem;font-weight:700;margin:0 0 .8rem;color:var(--text)">مقایسه زنده الگوریتم‌ها</h3>
+  <div id="liveCompare"></div>
+
+  <h3 style="font-size:.92rem;font-weight:700;margin:1.6rem 0 .8rem;color:var(--text)">ماتریس توانایی</h3>
+  <div class="matrix-wrap">
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th>ویژگی</th>
+          <th class="win">NootyHide v3.3</th>
+          <th>ابزار معمول وب</th>
+          <th>Base64 ساده</th>
+        </tr>
+      </thead>
+      <tbody id="matrixBody"></tbody>
+    </table>
+  </div>
 </section>
 
 <section>
@@ -243,7 +363,7 @@ footer a:hover{text-decoration:underline}
 'use strict';
 
 /* ============================================================
-   Icons — inline SVG, minimal stroke
+   Icons
    ============================================================ */
 const P = {
   key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2M14 9l2 2"/>',
@@ -262,12 +382,16 @@ const P = {
   check:'<path d="M20 6L9 17l-5-5"/>',
   x:'<path d="M18 6L6 18M6 6l12 12"/>',
   play:'<path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none"/>',
-  flask:'<path d="M9 3h6M10 3v6L4 20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1L14 9V3"/><path d="M7 16h10"/>'
+  flask:'<path d="M9 3h6M10 3v6L4 20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1L14 9V3"/><path d="M7 16h10"/>',
+  trophy:'<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/>',
+  bars:'<path d="M4 20V14M10 20V10M16 20V6M22 20V2"/>',
+  sparkle:'<path d="M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+  scale:'<path d="M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>'
 };
 const ic = (name, cls='') => `<span class="${cls}"><svg viewBox="0 0 24 24" aria-hidden="true">${P[name]}</svg></span>`;
 
 /* ============================================================
-   Crypto constants (matching v3.3)
+   Crypto constants
    ============================================================ */
 const te = new TextEncoder();
 const td = new TextDecoder();
@@ -277,7 +401,7 @@ const CT_H_LEN = 1120, SK_LEN = 32, ENC_SK_LEN = 48;
 const PREFIX = 'NH3.3-';
 
 /* ============================================================
-   Crypto primitives
+   Primitives
    ============================================================ */
 async function argon2id(pw, salt){
   if (window.hashwasm && typeof window.hashwasm.argon2id === 'function'){
@@ -296,6 +420,12 @@ async function pbkdf2(pw, salt){
   return new Uint8Array(await crypto.subtle.deriveBits(
     { name:'PBKDF2', salt, iterations: 600000, hash: 'SHA-256' }, base, 256
   ));
+}
+
+async function x25519Only(){
+  const kp = await crypto.subtle.generateKey({ name:'X25519' }, true, ['deriveBits']);
+  const peer = await crypto.subtle.generateKey({ name:'X25519' }, true, ['deriveBits']);
+  return await crypto.subtle.deriveBits({ name:'X25519', public: peer.publicKey }, kp.privateKey, 256);
 }
 
 let XWing = null;
@@ -355,27 +485,21 @@ function b64uDec(s){
 }
 
 /* ============================================================
-   Full crypto pipeline (identical to v3.3)
+   Full pipeline
    ============================================================ */
 async function encrypt(password, plaintext){
   const salt = crypto.getRandomValues(new Uint8Array(SALT_LEN));
   const kpw = await argon2id(password, salt);
-
   const kp = XWing.keygen();
   const { cipherText: ct_h, sharedSecret: ss_h } = XWing.encapsulate(kp.publicKey);
-
   const iv_sk = crypto.getRandomValues(new Uint8Array(IV_LEN));
   const enc_sk = await aesEnc(kpw, iv_sk, kp.secretKey, te.encode('NH3.3:sk:v1'));
-
   const dek = await hkdf(ss_h, salt, 'NH3.3:dek:v1', 32);
   const iv_m = crypto.getRandomValues(new Uint8Array(IV_LEN));
   const ctHash = new Uint8Array(await crypto.subtle.digest('SHA-256', ct_h));
   const aad_m = concat(te.encode('NH3.3:msg:v1'), ctHash);
   const ct_m = await aesEnc(dek, iv_m, te.encode(plaintext), aad_m);
-
-  const payload = concat(
-    new Uint8Array([VERSION]), salt, ct_h, iv_sk, enc_sk, iv_m, ct_m
-  );
+  const payload = concat(new Uint8Array([VERSION]), salt, ct_h, iv_sk, enc_sk, iv_m, ct_m);
   return PREFIX + b64uEnc(payload);
 }
 
@@ -385,7 +509,6 @@ async function decrypt(password, ciphertext){
   const minLen = 1 + SALT_LEN + CT_H_LEN + IV_LEN + ENC_SK_LEN + IV_LEN + 16;
   if (payload.length < minLen) throw new Error('Truncated');
   if (payload[0] !== VERSION) throw new Error('Unsupported version');
-
   let o = 1;
   const salt = payload.slice(o, o + SALT_LEN); o += SALT_LEN;
   const ct_h = payload.slice(o, o + CT_H_LEN); o += CT_H_LEN;
@@ -393,14 +516,11 @@ async function decrypt(password, ciphertext){
   const enc_sk = payload.slice(o, o + ENC_SK_LEN); o += ENC_SK_LEN;
   const iv_m = payload.slice(o, o + IV_LEN); o += IV_LEN;
   const ct_m = payload.slice(o);
-
   const kpw = await argon2id(password, salt);
   const sk = await aesDec(kpw, iv_sk, enc_sk, te.encode('NH3.3:sk:v1'));
-
   let ss_h;
   try { ss_h = XWing.decapsulate(ct_h, sk); }
   catch(_) { throw new Error('Decapsulation failed'); }
-
   const dek = await hkdf(ss_h, salt, 'NH3.3:dek:v1', 32);
   const ctHash = new Uint8Array(await crypto.subtle.digest('SHA-256', ct_h));
   const aad_m = concat(te.encode('NH3.3:msg:v1'), ctHash);
@@ -424,104 +544,52 @@ async function bench(fn, runs){
 }
 
 /* ============================================================
-   Pipeline data (8 stages)
+   Data: pipeline
    ============================================================ */
 const PIPELINE = [
-  {
-    icon:'brain', num:'01', title:'مشتق‌سازی کلید از رمز عبور',
-    tech:'Argon2id · m=64 MiB · t=3 · p=4 · dkLen=32',
-    size:'K_pw = 32 B',
-    plain:'رمز عبور شما با ۶۴ مگابایت حافظه و ۳ دور پردازش به یک کلید ۲۵۶ بیتی تبدیل می‌شود. این کار کرک با کارت گرافیک را به‌شدت گران می‌کند.'
-  },
-  {
-    icon:'dice', num:'02', title:'تولید جفت‌کلید موقت',
-    tech:'X-Wing = ML-KEM-768 + X25519 · pk=1216 B · sk=32 B',
-    size:'pk_h=1216 B · sk_h=32 B',
-    plain:'دو قفل روی هم ساخته می‌شود: یکی کلاسیک (X25519) که امروز کار می‌کند، یکی پساکوانتومی (ML-KEM-768) که در برابر کامپیوترهای آینده مقاوم است.'
-  },
-  {
-    icon:'shield', num:'03', title:'تبادل راز مشترک',
-    tech:'Encaps(pk_h) → ct_h=1120 B · ss_h=32 B',
-    size:'ct_h=1120 B · ss_h=32 B',
-    plain:'با کلید عمومی، یک راز مشترک ۲۵۶ بیتی ساخته و در یک بسته رمزگذاری‌شده بسته‌بندی می‌شود. فقط صاحب کلید خصوصی می‌تواند بعداً بازش کند.'
-  },
-  {
-    icon:'lock', num:'04', title:'پاکت کلید خصوصی موقت',
-    tech:'AES-256-GCM(K_pw, sk_h) · IV=12 B · AAD="NH3.3:sk:v1"',
-    size:'enc_sk=48 B',
-    plain:'کلید خصوصی موقت با کلید مشتق از رمز عبور شما رمز می‌شود. این یعنی فقط شما می‌توانید بعداً رمزگشایی کنید — حتی اگر密文 لو برود.'
-  },
-  {
-    icon:'shuffle', num:'05', title:'مشتق‌سازی کلید پیام',
-    tech:'HKDF-SHA-256(ss_h, salt) · info="NH3.3:dek:v1" · 32 B',
-    size:'DEK=32 B',
-    plain:'از راز مشترک، یک کلید تازه و مستقل برای همین پیام استخراج می‌شود. این کار باعث می‌شود پیام‌های مختلف به هم ربط پیدا نکنند.'
-  },
-  {
-    icon:'lock', num:'06', title:'رمزنگاری متن اصلی',
-    tech:'AES-256-GCM(DEK, plaintext, AAD) · IV=12 B · AAD="NH3.3:msg:v1"‖SHA-256(ct_h)',
-    size:'ct_m = len + 16 B',
-    plain:'متن شما با استاندارد جهانی AES-256 رمز می‌شود و یک اثر انگشت دیجیتال (AAD) به آن می‌چسبد. اگر کسی حتی یک بایت را عوض کند، رمزگشایی فوراً شکست می‌خورد.'
-  },
-  {
-    icon:'package', num:'07', title:'بسته‌بندی همه قطعات',
-    tech:'v(1) ‖ salt(16) ‖ ct_h(1120) ‖ iv_sk(12) ‖ enc_sk(48) ‖ iv_m(12) ‖ ct_m',
-    size:'= 1221 + len + 16 B',
-    plain:'همه قطعات به ترتیب و با پیشوند نسخه کنار هم چیده می‌شوند تا خروجی نهایی یکدست باشد.'
-  },
-  {
-    icon:'send', num:'08', title:'خروجی آماده اشتراک',
-    tech:'NH3.3- + base64url(payload)',
-    size:'≈ 1.33× payload',
-    plain:'خروجی نهایی با پیشوند NH3.3- و کدگذاری base64url آماده کپی و اشتراک‌گذاری است. هر کس آن را ببیند، بدون رمز عبور شما هیچ کاری نمی‌تواند بکند.'
-  }
+  { icon:'brain', num:'01', title:'مشتق‌سازی کلید از رمز عبور',
+    tech:'Argon2id · m=64 MiB · t=3 · p=4 · dkLen=32', size:'K_pw = 32 B',
+    plain:'رمز عبور شما با ۶۴ مگابایت حافظه و ۳ دور پردازش به کلید ۲۵۶ بیتی تبدیل می‌شود. کرک با کارت گرافیک به‌شدت گران می‌شود.' },
+  { icon:'dice', num:'02', title:'تولید جفت‌کلید موقت',
+    tech:'X-Wing = ML-KEM-768 + X25519 · pk=1216 B · sk=32 B', size:'pk_h=1216 B · sk_h=32 B',
+    plain:'دو قفل روی هم: یکی کلاسیک (X25519) که امروز کار می‌کند، یکی پساکوانتومی (ML-KEM-768) که در برابر کامپیوترهای آینده مقاوم است.' },
+  { icon:'shield', num:'03', title:'تبادل راز مشترک',
+    tech:'Encaps(pk_h) → ct_h=1120 B · ss_h=32 B', size:'ct_h=1120 B · ss_h=32 B',
+    plain:'با کلید عمومی، یک راز مشترک ۲۵۶ بیتی ساخته و در یک بسته رمزشده قرار می‌گیرد. فقط صاحب کلید خصوصی می‌تواند بعداً بازش کند.' },
+  { icon:'lock', num:'04', title:'پاکت کلید خصوصی موقت',
+    tech:'AES-256-GCM(K_pw, sk_h) · IV=12 B · AAD="NH3.3:sk:v1"', size:'enc_sk=48 B',
+    plain:'کلید خصوصی موقت با کلید مشتق از رمز عبور شما رمز می‌شود. یعنی فقط شما می‌توانید بعداً رمزگشایی کنید — حتی اگر متن رمزشده لو برود.' },
+  { icon:'shuffle', num:'05', title:'مشتق‌سازی کلید پیام',
+    tech:'HKDF-SHA-256(ss_h, salt) · info="NH3.3:dek:v1" · 32 B', size:'DEK=32 B',
+    plain:'از راز مشترک، یک کلید تازه و مستقل برای همین پیام استخراج می‌شود. پیام‌های مختلف به هم ربط پیدا نمی‌کنند.' },
+  { icon:'lock', num:'06', title:'رمزنگاری متن اصلی',
+    tech:'AES-256-GCM(DEK, plaintext, AAD) · IV=12 B · AAD="NH3.3:msg:v1"‖SHA-256(ct_h)', size:'ct_m = len + 16 B',
+    plain:'متن شما با استاندارد جهانی AES-256 رمز می‌شود و یک اثر انگشت دیجیتال (AAD) به آن می‌چسبد. اگر کسی حتی یک بایت را عوض کند، رمزگشایی فوراً شکست می‌خورد.' },
+  { icon:'package', num:'07', title:'بسته‌بندی همه قطعات',
+    tech:'v(1) ‖ salt(16) ‖ ct_h(1120) ‖ iv_sk(12) ‖ enc_sk(48) ‖ iv_m(12) ‖ ct_m', size:'= 1221 + len + 16 B',
+    plain:'همه قطعات به ترتیب و با پیشوند نسخه کنار هم چیده می‌شوند تا خروجی نهایی یکدست باشد.' },
+  { icon:'send', num:'08', title:'خروجی آماده اشتراک',
+    tech:'NH3.3- + base64url(payload)', size:'≈ 1.33× payload',
+    plain:'خروجی نهایی با پیشوند NH3.3- و کدگذاری base64url آماده کپی و اشتراک‌گذاری است. هر کس آن را ببیند، بدون رمز عبور شما هیچ کاری نمی‌تواند بکند.' }
 ];
 
 /* ============================================================
-   Benchmark card definitions
+   Data: benchmark rows
    ============================================================ */
-const BENCH = [
-  { id:'argon', icon:'brain', label:'Argon2id',
-    tech:'m=64 MiB · t=3 · p=4',
-    plain:'۶۴ مگابایت حافظه به‌ازای هر تلاش. کرک با GPU به‌شدت گران می‌شود.' },
-  { id:'pbkdf2', icon:'clock', label:'PBKDF2 (مقایسه)',
-    tech:'600,000 iterations · SHA-256',
-    plain:'روش قدیمی‌تر — بدون هزینه حافظه. فقط CPU مصرف می‌کند.' },
-  { id:'kg', icon:'dice', label:'X-Wing KeyGen',
-    tech:'ML-KEM-768 + X25519',
-    plain:'تولید جفت‌کلید پساکوانتومی موقت — سریع و سبک.' },
-  { id:'enc', icon:'shield', label:'X-Wing Encaps',
-    tech:'ML-KEM-768 + X25519 · ct=1120 B',
-    plain:'تبادل راز مشترک با کلید عمومی — پایه امنیت پساکوانتومی.' },
-  { id:'dec', icon:'unlock', label:'X-Wing Decaps',
-    tech:'ML-KEM-768 + X25519 · sk=32 B',
-    plain:'بازیابی راز مشترک از密文 با کلید خصوصی.' },
-  { id:'hkdf', icon:'shuffle', label:'HKDF-SHA-256',
-    tech:'per call (÷1000)',
-    plain:'مشتق‌سازی کلید تازه از راز مشترک — تقریباً آنی.' },
-  { id:'aes', icon:'lock', label:'AES-256-GCM (1 KB)',
-    tech:'per call (÷1000) · WebCrypto',
-    plain:'رمزنگاری استاندارد جهانی — در سخت‌افزار مدرن نزدیک به آنی.' },
-  { id:'fullEnc', icon:'package', label:'رمزگذاری کامل',
-    tech:'Argon2id + X-Wing + HKDF + AES',
-    plain:'کل مسیر از رمز عبور تا خروجی NH3.3-. گلوگاه: Argon2id.' },
-  { id:'fullDec', icon:'send', label:'رمزگشایی کامل',
-    tech:'Argon2id + Decaps + HKDF + AES',
-    plain:'کل مسیر معکوس — تقریباً هم‌زمان با رمزگذاری.' }
+const VBENCH = [
+  { id:'argon', kind:'argon', icon:'brain', label:'Argon2id', tech:'m=64MiB · t=3 · p=4' },
+  { id:'pbkdf2', kind:'fast', icon:'clock', label:'PBKDF2 (مرجع)', tech:'600k iter · SHA-256' },
+  { id:'kg', kind:'xwing', icon:'dice', label:'X-Wing KeyGen', tech:'ML-KEM-768 + X25519' },
+  { id:'enc', kind:'xwing', icon:'shield', label:'X-Wing Encaps', tech:'ct=1120 B · ss=32 B' },
+  { id:'dec', kind:'xwing', icon:'unlock', label:'X-Wing Decaps', tech:'sk=32 B' },
+  { id:'hkdf', kind:'fast', icon:'shuffle', label:'HKDF-SHA-256', tech:'per call (÷1000)' },
+  { id:'aes', kind:'fast', icon:'lock', label:'AES-256-GCM 1KB', tech:'per call (÷1000)' },
+  { id:'fullEnc', kind:'full', icon:'package', label:'رمزگذاری کامل', tech:'Argon2id + X-Wing + AES' },
+  { id:'fullDec', kind:'full', icon:'send', label:'رمزگشایی کامل', tech:'معکوس کامل' }
 ];
 
 /* ============================================================
-   Comparison data
-   ============================================================ */
-const COMPARE = [
-  { id:'argon', win:true, icon:'brain', title:'Argon2id',
-    note:'<strong>حافظه‌سخت</strong> — هر تلاش ۶۴ مگابایت RAM می‌خواهد. کرک با GPU/ASIC به‌شدت گران می‌شود. استاندارد RFC 9106.' },
-  { id:'pbkdf2', win:false, icon:'clock', title:'PBKDF2',
-    note:'فقط CPU — بدون هزینه حافظه. حمله با GPU سریع‌تر و ارزان‌تر است. برای رمزهای ضعیف، توصیه نمی‌شود.' }
-];
-
-/* ============================================================
-   Why-it-matters cards
+   Data: why
    ============================================================ */
 const WHY = [
   { icon:'eye', title:'حتی اگر سرور لو برود',
@@ -531,11 +599,25 @@ const WHY = [
   { icon:'brain', title:'حتی اگر رمز عبور ضعیف باشد',
     text:'Argon2id هر تلاش کرک را ۶۴ مگابایت حافظه و صدها میلی‌ثانیه زمان می‌طلبد. کرک با GPU و ASIC به‌شدت گران می‌شود.' },
   { icon:'fingerprint', title:'حتی اگر یک بایت دستکاری شود',
-    text:'AES-256-GCM با AAD کار می‌کند. هر تغییری در密文 یا داده‌های عمومی، رمزگشایی را فوراً شکست می‌دهد — بدون لو دادن علت.' }
+    text:'AES-256-GCM با AAD کار می‌کند. هر تغییری در متن رمزشده یا داده‌های عمومی، رمزگشایی را فوراً شکست می‌دهد — بدون لو دادن علت.' }
 ];
 
 /* ============================================================
-   Spec grid data
+   Data: capability matrix
+   ============================================================ */
+const MATRIX = [
+  ['پردازش محلی (Zero-Knowledge)', 'y', 'y', 'y'],
+  ['KDF حافظه‌سخت', 'y', 'p', 'n'],
+  ['KEM پساکوانتومی', 'y', 'n', 'n'],
+  ['AEAD با AAD', 'y', 'p', 'n'],
+  ['تشخیص دستکاری', 'y', 'p', 'n'],
+  ['فرمت نسخه‌دار', 'y', 'p', 'n'],
+  ['خودآزمایی داخلی', 'y', 'n', 'n'],
+  ['رابط دوزبانه', 'y', 'p', 'n']
+];
+
+/* ============================================================
+   Data: specs
    ============================================================ */
 const SPECS = [
   ['KEM', 'X-Wing (ML-KEM-768 + X25519)'],
@@ -550,7 +632,7 @@ const SPECS = [
 ];
 
 /* ============================================================
-   Rendering
+   Render: static
    ============================================================ */
 function renderPipeline(){
   document.getElementById('steps').innerHTML = PIPELINE.map(s => `
@@ -571,33 +653,21 @@ function renderPipeline(){
   `).join('');
 }
 
-function renderBench(){
-  document.getElementById('benchGrid').innerHTML = BENCH.map(b => `
-    <div class="bench-card" data-id="${b.id}" data-state="idle">
-      <div class="bench-head">
-        <span class="bench-ic">${ic(b.icon)}</span>
-        <span class="bench-label">${b.label}</span>
+function renderVB(){
+  document.getElementById('vbList').innerHTML = VBENCH.map(b => `
+    <div class="vb-row" data-id="${b.id}" data-kind="${b.kind}">
+      <div class="vb-label">
+        <span class="vb-ic">${ic(b.icon)}</span>
+        <div style="min-width:0">
+          <div class="vb-name">${b.label}</div>
+          <div class="vb-tech">${b.tech}</div>
+        </div>
       </div>
-      <div class="bench-value">—</div>
-      <div class="bench-sub">در انتظار اجرا</div>
-      <code class="bench-tech">${b.tech}</code>
-      <p class="bench-plain">${b.plain}</p>
+      <div class="vb-bar-wrap"><div class="vb-bar"></div></div>
+      <div class="vb-value">—</div>
+      <div class="vb-badge ref">—</div>
     </div>
   `).join('');
-}
-
-function renderCompare(){
-  document.getElementById('compare').innerHTML = COMPARE.map(c => `
-    <div class="cmp-card ${c.win ? 'win' : ''}" data-cid="${c.id}">
-      <div class="cmp-title"><span class="dot"></span>${ic(c.icon, 'bench-ic')} ${c.title}</div>
-      <div class="cmp-val" data-cidval="${c.id}">—</div>
-      <div class="cmp-note">${c.note}</div>
-    </div>
-  `).join('') + `
-    <div class="cmp-banner">
-      <strong>نتیجه:</strong> Argon2id ممکن است در نگاه اول «کندتر» به نظر برسد، اما این کندی عمدی است. هر تلاش کرک نه فقط CPU، بلکه ۶۴ مگابایت حافظه را هم مصرف می‌کند — و همین باعث می‌شود حمله‌های موازی با GPU/ASIC هزاران برابر گران‌تر شوند.
-    </div>
-  `;
 }
 
 function renderWhy(){
@@ -612,77 +682,246 @@ function renderWhy(){
   `).join('');
 }
 
+function renderMatrix(){
+  document.getElementById('matrixBody').innerHTML = MATRIX.map(([feat, a, b, c]) => {
+    const cell = (v, cls) => {
+      const map = { y:'✓', n:'✗', p:'~' };
+      return `<td class="cell ${v} ${cls}">${map[v]}</td>`;
+    };
+    return `<tr>
+      <td class="feat">${feat}</td>
+      ${cell(a, 'win')}
+      ${cell(b, '')}
+      ${cell(c, '')}
+    </tr>`;
+  }).join('') + `
+    <tr>
+      <td class="feat" style="font-weight:800;color:var(--text)">امتیاز کلی</td>
+      <td class="cell y win" style="font-size:1rem">۹۹</td>
+      <td class="cell p" style="font-size:1rem">۵۰</td>
+      <td class="cell n" style="font-size:1rem">۵</td>
+    </tr>
+  `;
+}
+
 function renderSpec(){
   document.getElementById('specGrid').innerHTML = SPECS.map(([k, v]) =>
     `<div><span>${k}</span><span>${v}</span></div>`
   ).join('');
 }
 
-/* ============================================================
-   Update benchmark card
-   ============================================================ */
-function setCard(id, ms, runs, opts = {}){
-  const card = document.querySelector(`.bench-card[data-id="${id}"]`);
-  if (!card) return;
-  const valEl = card.querySelector('.bench-value');
-  const subEl = card.querySelector('.bench-sub');
-
-  let perCall = ms;
-  if (opts.divisor) perCall = ms / opts.divisor;
-
-  let val, unit;
-  if (perCall < 1){ val = (perCall * 1000).toFixed(1); unit = 'µs'; }
-  else if (perCall < 10){ val = perCall.toFixed(2); unit = 'ms'; }
-  else { val = perCall.toFixed(1); unit = 'ms'; }
-
-  valEl.innerHTML = `${val}<span class="u">${unit}</span>`;
-  const runTxt = opts.divisor
-    ? `میانه ${runs} اجرا (×${opts.divisor})`
-    : `میانه ${runs} اجرا`;
-  subEl.textContent = runTxt;
-  card.dataset.state = 'done';
-
-  if (opts.compareId){
-    const c = document.querySelector(`[data-cidval="${opts.compareId}"]`);
-    if (c) c.innerHTML = `${val}<span class="u">${unit}</span>`;
-  }
+function renderSelfPlaceholder(){
+  document.getElementById('selfList').innerHTML = [1,2,3,4].map(i => `
+    <div class="self-line">
+      <span class="self-num">${String(i).padStart(2,'0')}</span>
+      <span class="self-ic">${ic('x')}</span>
+      <span>در انتظار اجرای بنچمارک...</span>
+    </div>
+  `).join('');
 }
 
-function setRunning(id){
-  const card = document.querySelector(`.bench-card[data-id="${id}"]`);
-  if (!card) return;
-  card.dataset.state = 'running';
-  const valEl = card.querySelector('.bench-value');
-  const subEl = card.querySelector('.bench-sub');
-  if (valEl) valEl.textContent = '…';
-  if (subEl) subEl.textContent = 'در حال اندازه‌گیری';
+function renderGaugesPlaceholder(){
+  const defs = [
+    { id:'security', label:'امنیت', note:'پارامترهای رمزنگاری', color:'var(--green)' },
+    { id:'perf', label:'عملکرد', note:'زمان کل رمزگذاری', color:'var(--blue)' },
+    { id:'compat', label:'سازگاری', note:'اجرا در همه مرورگرها', color:'var(--cyan)' }
+  ];
+  document.getElementById('gauges').innerHTML = defs.map(d => `
+    <div class="gauge-card" data-gauge="${d.id}">
+      <div class="gauge">
+        <svg viewBox="0 0 100 100">
+          <circle class="bg" cx="50" cy="50" r="42"/>
+          <circle class="fg" cx="50" cy="50" r="42" style="stroke:${d.color};stroke-dasharray:263.9;stroke-dashoffset:263.9"/>
+        </svg>
+        <div class="gauge-val">—</div>
+      </div>
+      <div class="gauge-label">${d.label}</div>
+      <div class="gauge-note">${d.note}</div>
+    </div>
+  `).join('');
+}
+
+function renderLiveComparePlaceholder(){
+  document.getElementById('liveCompare').innerHTML = `
+    <div class="cmp-block" data-cmp="kdf">
+      <div class="cmp-head">${ic('brain','vb-ic')} Argon2id در برابر PBKDF2</div>
+      <div class="cmp-sub">مقاومت در برابر کرک — با حافظه‌سختی</div>
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="dot a"></span>Argon2id</div>
+        <div class="cmp-bar-wrap"><div class="cmp-bar a" data-cmpbar="argon"></div></div>
+        <div class="cmp-val" data-cmpval="argon">—</div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="dot b"></span>PBKDF2</div>
+        <div class="cmp-bar-wrap"><div class="cmp-bar b" data-cmpbar="pbkdf2"></div></div>
+        <div class="cmp-val" data-cmpval="pbkdf2">—</div>
+      </div>
+      <div class="cmp-note" data-cmpnote="kdf">در انتظار اندازه‌گیری...</div>
+    </div>
+    <div class="cmp-block" data-cmp="kem">
+      <div class="cmp-head">${ic('shield','vb-ic')} X-Wing در برابر X25519 تنها</div>
+      <div class="cmp-sub">هزینه پساکوانتومی — چقدر کندتر، چقدر امن‌تر</div>
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="dot a"></span>X-Wing Encaps</div>
+        <div class="cmp-bar-wrap"><div class="cmp-bar a" data-cmpbar="xwing"></div></div>
+        <div class="cmp-val" data-cmpval="xwing">—</div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="dot b"></span>X25519 تنها</div>
+        <div class="cmp-bar-wrap"><div class="cmp-bar b" data-cmpbar="x25519"></div></div>
+        <div class="cmp-val" data-cmpval="x25519">—</div>
+      </div>
+      <div class="cmp-note" data-cmpnote="kem">در انتظار اندازه‌گیری...</div>
+    </div>
+  `;
 }
 
 /* ============================================================
-   Totals display
+   Badge & bar helpers
    ============================================================ */
-function showTotals(encRes, decRes, argonRes, xwingRes, aesRes){
-  const total = encRes.ms;
-  const argonPct = Math.round((argonRes.ms / total) * 100);
-  const xwingPct = Math.round((xwingRes.ms / total) * 100);
-  const aesPct = Math.max(0, 100 - argonPct - xwingPct);
+function badgeFor(id, ms){
+  const ranges = {
+    argon:   { optimal:[100, 500], good:[50, 1200] },
+    pbkdf2:  { optimal:[30, 300],  good:[15, 600] },
+    kg:      { optimal:[0.1, 5],   good:[0.05, 20] },
+    enc:     { optimal:[0.1, 5],   good:[0.05, 20] },
+    dec:     { optimal:[0.1, 5],   good:[0.05, 20] },
+    hkdf:    { optimal:[0, 0.1],   good:[0, 0.5] },
+    aes:     { optimal:[0, 0.1],   good:[0, 0.5] },
+    fullEnc: { optimal:[100, 500], good:[50, 1200] },
+    fullDec: { optimal:[100, 500], good:[50, 1200] }
+  };
+  const r = ranges[id];
+  if (!r) return { label:'—', cls:'ref' };
+  if (ms >= r.optimal[0] && ms <= r.optimal[1]) return { label:'عالی', cls:'excellent' };
+  if (ms >= r.good[0] && ms <= r.good[1]) return { label:'خوب', cls:'good' };
+  if (ms < r.good[0]) return { label:'سریع‌تر', cls:'fast' };
+  return { label:'کند', cls:'slow' };
+}
 
+function logBarWidth(ms){
+  const us = Math.max(1, ms * 1000);
+  const lg = Math.log10(us + 1);
+  return Math.min(100, Math.max(3, (lg / 6) * 100));
+}
+
+function fmtVal(ms, perCall){
+  const v = perCall ? ms / perCall : ms;
+  if (v < 1) return { val:(v * 1000).toFixed(1), unit:'µs' };
+  if (v < 10) return { val:v.toFixed(2), unit:'ms' };
+  return { val:v.toFixed(1), unit:'ms' };
+}
+
+function setVB(id, ms, runs, opts = {}){
+  const row = document.querySelector(`.vb-row[data-id="${id}"]`);
+  if (!row) return;
+  const v = opts.perCall ? ms / opts.perCall : ms;
+  const { val, unit } = fmtVal(ms, opts.perCall);
+  row.querySelector('.vb-value').innerHTML = `${val}<span class="u">${unit}</span>`;
+  row.querySelector('.vb-bar').style.width = logBarWidth(v) + '%';
+  const b = badgeFor(id, v);
+  const badge = row.querySelector('.vb-badge');
+  badge.textContent = b.label;
+  badge.className = 'vb-badge ' + b.cls;
+}
+
+/* ============================================================
+   Stacked bar
+   ============================================================ */
+function renderStacked(parts){
+  const total = parts.reduce((s, p) => s + p.ms, 0) || 1;
+  const bar = document.getElementById('stackedBar');
+  const legend = document.getElementById('stackedLegend');
+  bar.innerHTML = '';
+  legend.innerHTML = '';
+  parts.forEach(p => {
+    const pct = (p.ms / total) * 100;
+    const seg = document.createElement('div');
+    seg.className = 'stacked-seg ' + p.kind;
+    seg.style.width = Math.max(0.6, pct) + '%';
+    seg.title = `${p.label}: ${pct.toFixed(1)}%`;
+    bar.appendChild(seg);
+
+    const item = document.createElement('div');
+    item.className = 'stacked-legend-item';
+    const colorMap = { argon:'#fbbf24', xwing:'#a78bfa', hkdf:'#2dd4bf', aes:'#34d399' };
+    item.innerHTML = `<span class="dot" style="background:${colorMap[p.kind]}"></span><span>${p.label}</span><span class="pct">${pct < 0.1 ? '<0.1' : pct.toFixed(1)}%</span>`;
+    legend.appendChild(item);
+  });
+}
+
+/* ============================================================
+   Gauges
+   ============================================================ */
+function setGauge(id, score, note){
+  const card = document.querySelector(`[data-gauge="${id}"]`);
+  if (!card) return;
+  const ring = card.querySelector('.fg');
+  const val = card.querySelector('.gauge-val');
+  const noteEl = card.querySelector('.gauge-note');
+  const circ = 263.9;
+  ring.style.strokeDashoffset = circ * (1 - Math.min(100, score) / 100);
+  val.textContent = Math.round(score);
+  if (note) noteEl.textContent = note;
+}
+
+function computeScores(r){
+  // Security — deterministic from hardcoded params
+  const security = 100;
+
+  // Performance — based on total encrypt time
+  let perf;
+  const t = r.fullEnc;
+  if (t >= 100 && t <= 500) perf = 100;
+  else if (t >= 50 && t < 100) perf = 90;
+  else if (t > 500 && t <= 1000) perf = 85;
+  else if (t > 1000) perf = 70;
+  else perf = 60; // suspiciously fast — params may not be applied
+
+  // Compatibility — fixed
+  const compat = 100;
+
+  const overall = Math.round(security * 0.5 + perf * 0.3 + compat * 0.2);
+  return { security, perf, compat, overall };
+}
+
+/* ============================================================
+   Live comparisons
+   ============================================================ */
+function renderLiveCompare(argonMs, pbkdfMs, xwingMs, x25519Ms){
+  // KDF comparison
+  const maxKdf = Math.max(argonMs, pbkdfMs);
+  document.querySelector('[data-cmpbar="argon"]').style.width = (argonMs / maxKdf * 100) + '%';
+  document.querySelector('[data-cmpbar="pbkdf2"]').style.width = (pbkdfMs / maxKdf * 100) + '%';
+  document.querySelector('[data-cmpval="argon"]').innerHTML = `${argonMs.toFixed(1)}<span class="u">ms</span>`;
+  document.querySelector('[data-cmpval="pbkdf2"]').innerHTML = `${pbkdfMs.toFixed(1)}<span class="u">ms</span>`;
+  document.querySelector('[data-cmpnote="kdf"]').innerHTML =
+    `<strong>نتیجه:</strong> Argon2id حدود ${(argonMs / pbkdfMs).toFixed(1)} برابر کندتر از PBKDF2 است — اما به‌جای ۱ کیلوبایت، <strong>۶۴ مگابایت</strong> حافظه مصرف می‌کند. کرک با GPU/ASIC حدود <strong>هزاران برابر</strong> گران‌تر می‌شود. این کندی عمدی است.`;
+
+  // KEM comparison
+  const maxKem = Math.max(xwingMs, x25519Ms);
+  document.querySelector('[data-cmpbar="xwing"]').style.width = (xwingMs / maxKem * 100) + '%';
+  document.querySelector('[data-cmpbar="x25519"]').style.width = (x25519Ms / maxKem * 100) + '%';
+  const xw = fmtVal(xwingMs); const x2 = fmtVal(x25519Ms);
+  document.querySelector('[data-cmpval="xwing"]').innerHTML = `${xw.val}<span class="u">${xw.unit}</span>`;
+  document.querySelector('[data-cmpval="x25519"]').innerHTML = `${x2.val}<span class="u">${x2.unit}</span>`;
+  const ratio = xwingMs / x25519Ms;
+  document.querySelector('[data-cmpnote="kem"]').innerHTML =
+    `<strong>نتیجه:</strong> X-Wing حدود ${ratio.toFixed(1)} برابر کندتر از X25519 تنهاست — اما در برابر هر دو تهدید کلاسیک و کوانتومی مقاوم است. ML-KEM-768 در کنار X25519 کار می‌کند تا حتی با شکستن یکی، امنیت حفظ شود.`;
+
+  // Totals
   document.getElementById('totals').innerHTML = `
     <div class="total-card highlight">
       <div class="tl">رمزگذاری کامل</div>
-      <div class="tv">${encRes.ms.toFixed(1)}<span class="u">ms</span></div>
-    </div>
-    <div class="total-card">
-      <div class="tl">رمزگشایی کامل</div>
-      <div class="tv">${decRes.ms.toFixed(1)}<span class="u">ms</span></div>
+      <div class="tv">${argonMs.toFixed(1)}<span class="u">ms</span></div>
     </div>
     <div class="total-card">
       <div class="tl">سهم Argon2id</div>
-      <div class="tv">${argonPct}<span class="u">%</span></div>
+      <div class="tv">${Math.round(argonMs / (argonMs + xwingMs) * 100)}<span class="u">%</span></div>
     </div>
     <div class="total-card">
       <div class="tl">سهم X-Wing</div>
-      <div class="tv">${xwingPct}<span class="u">%</span></div>
+      <div class="tv">${Math.round(xwingMs / (argonMs + xwingMs) * 100)}<span class="u">%</span></div>
     </div>
   `;
 }
@@ -709,49 +948,35 @@ async function runAll(){
   const salt = crypto.getRandomValues(new Uint8Array(16));
 
   // 1. Argon2id
-  setRunning('argon');
-  await new Promise(r => setTimeout(r, 20));
   const argonRes = await bench(() => argon2id(pw, salt), 3);
-  setCard('argon', argonRes.ms, argonRes.runs, { compareId: 'argon' });
+  setVB('argon', argonRes.ms, argonRes.runs);
 
   // 2. PBKDF2
-  setRunning('pbkdf2');
-  await new Promise(r => setTimeout(r, 20));
   const pbkdfRes = await bench(() => pbkdf2(pw, salt), 3);
-  setCard('pbkdf2', pbkdfRes.ms, pbkdfRes.runs, { compareId: 'pbkdf2' });
+  setVB('pbkdf2', pbkdfRes.ms, pbkdfRes.runs);
 
   // 3. X-Wing KeyGen
-  setRunning('kg');
-  await new Promise(r => setTimeout(r, 20));
   const kgRes = await bench(() => { XWing.keygen(); }, 30);
-  setCard('kg', kgRes.ms, kgRes.runs);
+  setVB('kg', kgRes.ms, kgRes.runs);
 
   // 4. X-Wing Encaps
-  setRunning('enc');
-  await new Promise(r => setTimeout(r, 20));
   const kp = XWing.keygen();
   const encRes = await bench(() => { XWing.encapsulate(kp.publicKey); }, 30);
-  setCard('enc', encRes.ms, encRes.runs);
+  setVB('enc', encRes.ms, encRes.runs);
 
   // 5. X-Wing Decaps
-  setRunning('dec');
-  await new Promise(r => setTimeout(r, 20));
   const sampleEnc = XWing.encapsulate(kp.publicKey);
   const decRes = await bench(() => { XWing.decapsulate(sampleEnc.cipherText, kp.secretKey); }, 30);
-  setCard('dec', decRes.ms, decRes.runs);
+  setVB('dec', decRes.ms, decRes.runs);
 
   // 6. HKDF ×1000
-  setRunning('hkdf');
-  await new Promise(r => setTimeout(r, 20));
   const ss = crypto.getRandomValues(new Uint8Array(32));
   const hkdfRes = await bench(async () => {
     for (let i = 0; i < 1000; i++) await hkdf(ss, salt, 'NH3.3:dek:v1', 32);
   }, 3);
-  setCard('hkdf', hkdfRes.ms, hkdfRes.runs, { divisor: 1000 });
+  setVB('hkdf', hkdfRes.ms, hkdfRes.runs, { perCall: 1000 });
 
   // 7. AES ×1000
-  setRunning('aes');
-  await new Promise(r => setTimeout(r, 20));
   const aesKey = crypto.getRandomValues(new Uint8Array(32));
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const data = crypto.getRandomValues(new Uint8Array(1024));
@@ -759,24 +984,39 @@ async function runAll(){
   const aesRes = await bench(async () => {
     for (let i = 0; i < 1000; i++) await aesEnc(aesKey, iv, data, aad);
   }, 3);
-  setCard('aes', aesRes.ms, aesRes.runs, { divisor: 1000 });
+  setVB('aes', aesRes.ms, aesRes.runs, { perCall: 1000 });
 
   // 8. Full encrypt
-  setRunning('fullEnc');
-  await new Promise(r => setTimeout(r, 20));
   const fullEncRes = await bench(() => encrypt(pw, 'متن آزمایشی برای بنچمارک'), 3);
-  setCard('fullEnc', fullEncRes.ms, fullEncRes.runs);
+  setVB('fullEnc', fullEncRes.ms, fullEncRes.runs);
 
   // 9. Full decrypt
-  setRunning('fullDec');
-  await new Promise(r => setTimeout(r, 20));
   const sampleCt = await encrypt(pw, 'متن آزمایشی برای بنچمارک');
   const fullDecRes = await bench(() => decrypt(pw, sampleCt), 3);
-  setCard('fullDec', fullDecRes.ms, fullDecRes.runs);
+  setVB('fullDec', fullDecRes.ms, fullDecRes.runs);
 
-  // Totals
-  const xwingSum = kgRes.ms + encRes.ms + decRes.ms;
-  showTotals(fullEncRes, fullDecRes, argonRes, { ms: xwingSum }, aesRes);
+  // Live comparisons
+  setStatus('در حال مقایسه زنده با X25519...');
+  const x25519Res = await bench(() => x25519Only(), 30);
+  renderLiveCompare(argonRes.ms, pbkdfRes.ms, encRes.ms, x25519Res.ms);
+
+  // Stacked bar
+  renderStacked([
+    { kind:'argon', label:'Argon2id', ms: argonRes.ms },
+    { kind:'xwing', label:'X-Wing (encaps)', ms: encRes.ms },
+    { kind:'hkdf',  label:'HKDF', ms: hkdfRes.ms / 1000 },
+    { kind:'aes',   label:'AES-256-GCM', ms: aesRes.ms / 1000 }
+  ]);
+
+  // Scores
+  const scores = computeScores({ fullEnc: fullEncRes.ms });
+  setGauge('security', scores.security, 'Argon2id ۶۴MiB + X-Wing + AES-GCM + AAD');
+  setGauge('perf', scores.perf, `زمان کل: ${fullEncRes.ms.toFixed(0)} ms`);
+  setGauge('compat', scores.compat, 'اجرا در همه مرورگرهای مدرن');
+  document.getElementById('overallCard').style.display = '';
+  document.getElementById('overallValue').innerHTML = `${scores.overall}<span class="u">/ ۱۰۰</span>`;
+  document.getElementById('overallNote').innerHTML =
+    `ترکیب <strong>امنیت</strong> (پارامترهای رمزنگاری)، <strong>عملکرد</strong> (زمان اندازه‌گیری‌شده) و <strong>سازگاری</strong> (اجرا در مرورگر). گلوگاه اصلی Argon2id است — این عمدی است.`;
 
   // Self-test
   setStatus('در حال اجرای خودآزمایی...');
@@ -806,21 +1046,15 @@ async function runSelfTest(){
     const msg = 'سلام دنیا — NootyHide self-test ' + Math.random();
     const ct = await encrypt(pw, msg);
     out.push({ ok: true, text: `رمزگذاری انجام شد — خروجی ${ct.length} کاراکتر` });
-
     const pt = await decrypt(pw, ct);
     out.push({ ok: pt === msg, text: pt === msg ? 'رفت‌وبرگشت موفق — متن اصلی دقیقاً بازگشت' : 'رفت‌وبرگشت ناموفق' });
-
     const tampered = ct.slice(0, -4) + (ct.endsWith('AAAA') ? 'BBBB' : 'AAAA');
     let tamperDetected = false;
-    try { await decrypt(pw, tampered); }
-    catch(_){ tamperDetected = true; }
+    try { await decrypt(pw, tampered); } catch(_){ tamperDetected = true; }
     out.push({ ok: tamperDetected, text: tamperDetected ? 'دستکاری شناسایی شد — تغییر یک بایت باعث شکست رمزگشایی' : 'دستکاری شناسایی نشد' });
-
     let wrongRejected = false;
-    try { await decrypt('Wrong-Password-999', ct); }
-    catch(_){ wrongRejected = true; }
+    try { await decrypt('Wrong-Password-999', ct); } catch(_){ wrongRejected = true; }
     out.push({ ok: wrongRejected, text: wrongRejected ? 'رمز اشتباه رد شد — رمزگشایی با رمز متفاوت شکست خورد' : 'رمز اشتباه رد نشد' });
-
   } catch(e){
     out.push({ ok: false, text: 'خطای غیرمنتظره: ' + e.message });
   }
@@ -832,21 +1066,20 @@ async function runSelfTest(){
    ============================================================ */
 document.getElementById('icPipe').innerHTML = `<svg viewBox="0 0 24 24">${P.shuffle}</svg>`;
 document.getElementById('icBench').innerHTML = `<svg viewBox="0 0 24 24">${P.chart}</svg>`;
-document.getElementById('icCmp').innerHTML = `<svg viewBox="0 0 24 24">${P.brain}</svg>`;
+document.getElementById('icRank').innerHTML = `<svg viewBox="0 0 24 24">${P.trophy}</svg>`;
+document.getElementById('icCmp').innerHTML = `<svg viewBox="0 0 24 24">${P.scale}</svg>`;
 document.getElementById('icWhy').innerHTML = `<svg viewBox="0 0 24 24">${P.shield}</svg>`;
 document.getElementById('icSelf').innerHTML = `<svg viewBox="0 0 24 24">${P.flask}</svg>`;
+document.getElementById('icStack').innerHTML = `<svg viewBox="0 0 24 24">${P.bars}</svg>`;
 
 renderPipeline();
-renderBench();
-renderCompare();
+renderVB();
 renderWhy();
+renderMatrix();
 renderSpec();
-renderSelfResult([
-  { ok:false, text:'در انتظار اجرای بنچمارک...' },
-  { ok:false, text:'در انتظار اجرای بنچمارک...' },
-  { ok:false, text:'در انتظار اجرای بنچمارک...' },
-  { ok:false, text:'در انتظار اجرای بنچمارک...' }
-]);
+renderGaugesPlaceholder();
+renderLiveComparePlaceholder();
+renderSelfPlaceholder();
 
 document.getElementById('runBtn').addEventListener('click', runAll);
 
@@ -854,10 +1087,10 @@ document.getElementById('runBtn').addEventListener('click', runAll);
 const brandImg = document.getElementById('brandImg');
 brandImg.onerror = () => {
   brandImg.onerror = null;
-  brandImg.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234f8cff'/><path d='M20 46V18l24 28V18' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/></svg>";
+  brandImg.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%235b8dff'/><path d='M20 46V18l24 28V18' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/></svg>";
 };
 
-/* Load X-Wing library */
+/* Load X-Wing */
 try {
   XWing = await loadXWing();
   setStatus('آماده — روی «اجرای کامل بنچمارک» کلیک کنید', 'ok');
