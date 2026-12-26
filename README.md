@@ -1,8 +1,8 @@
 # Nooty | اکوسیستم متن‌باز نوتی
 
-<p align="center">
-  <img src="assets/nooty-ecosystem.png" alt="NootyCLI — AI coding assistant | دستیار برنامه‌نویسی نوتی" width="100%">
-</p>
+![Language](https://img.shields.io/badge/Language-Go%20%C2%B7%20PHP%20%C2%B7%20HTML-00ADD8?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-Web%20%C2%B7%20CLI-2563eb?style=for-the-badge)
+
 
 <p align="center">
   <a href="docs/cli-fa.md">📖 راهنمای فارسی</a> ·
