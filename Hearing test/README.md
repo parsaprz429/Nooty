@@ -21,3 +21,23 @@ Open [index.html](index.html), read the on-page warnings, keep device volume low
 The current slider spans 1,000–40,000 Hz. Actual output depends on the browser and audio hardware.
 
 [خانه Nooty / Nooty home](../README.md)
+
+## 🎛️ کنترل‌ها / Controls
+
+| کنترل / Control | کاربرد / Purpose |
+| --- | --- |
+| Frequency slider | انتخاب فرکانس / Select frequency |
+| Play button | آغاز پخش / Start playback |
+| Initial warning | نمایش هشدار استفاده / Show usage warning |
+
+## ⚠️ نکات استفاده / Usage notes
+
+از صدای بلند و پخش طولانی خودداری کنید. فرکانس‌های بالا ممکن است برای برخی افراد شنیدنی نباشند و همچنان خطر آسیب داشته باشند. این ابزار جایگزین ارزیابی شنوایی توسط متخصص نیست.
+
+Avoid loud or prolonged playback. High frequencies may be inaudible to some listeners and can still cause harm. This tool cannot replace professional hearing assessment.
+
+## 🛠️ توسعه / Development
+
+رابط در [index.html](index.html) قرار دارد. پس از تغییر، نمایش کنترل‌ها و عملکرد توقف و شروع را با صدای پایین بررسی کنید.
+
+The interface is in [index.html](index.html). After changes, check the controls and playback behavior at low volume.
