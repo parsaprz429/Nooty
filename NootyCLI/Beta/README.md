@@ -70,3 +70,22 @@ NootyCLI Beta is the experimental Go version of the Nooty terminal assistant. Bu
 ## گزارش مشکل
 
 در [GitHub Issues](https://github.com/parsaprz429/Nooty/issues) نام نسخه، سیستم‌عامل و مراحل بازتولید را ثبت کنید. کلید API را منتشر نکنید. [مجوز مخزن](../../LICENSE)
+
+## 💻 سیستم‌عامل‌ها / Platforms
+
+| سیستم‌عامل / OS | روش اجرا / Build and run |
+| --- | --- |
+| 🍎 macOS | Go build · Terminal |
+| 🐧 Linux | Go build · Terminal |
+| 🪟 Windows | Go build · PowerShell · `.exe` |
+
+### 🐹 نسخه Go / Go version
+
+کد از کتابخانه استاندارد Go استفاده می‌کند. نسخه حداقل دقیق در فایل go.mod این پوشه مشخص نشده است. با `go version` نسخه نصب‌شده را ببینید.
+
+The source uses the Go standard library. No minimum Go version is pinned in a go.mod file in this directory. Run `go version` to check your installation.
+
+## 📚 مستندات فنی / Technical reference
+
+- [🇮🇷 راهنمای فارسی](../../docs/cli-fa.md) — ساخت، جریان اجرا، توابع و داده‌های محلی
+- [🇬🇧 English developer guide](../../docs/cli-en.md) — build, execution flow, functions and local state
