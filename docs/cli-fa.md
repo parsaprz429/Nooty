@@ -1,5 +1,8 @@
 # راهنمای توسعه NootyCLI
 
+<div dir="rtl" lang="fa">
+
+
 [خانه](../README.md) · [English guide](cli-en.md) · [نسخه اصلی](../NootyCLI/README.md) · [بتا](../NootyCLI/Beta/README.md)
 
 ## ۱. NootyCLI چیست؟
@@ -106,3 +109,6 @@ go build -trimpath -o nooty-beta NootyCLI/Beta/nooty.go
 ## ۹. مشارکت
 
 [راهنمای مشارکت](../CONTRIBUTING.md) و [مجوز](../LICENSE) را ببینید.
+
+
+</div>
