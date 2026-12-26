@@ -1,91 +1,70 @@
-# NootyCLI Beta · 0.3.0
+# 🌌 NootyCLI Beta
 
-![Version: 0.3.0](https://img.shields.io/badge/Version-0.3.0-6f42c1?style=for-the-badge)
-![Language: Go](https://img.shields.io/badge/Language-Go-00ADD8?style=for-the-badge&logo=go)
-![Platform: macOS · Linux · Windows](https://img.shields.io/badge/Platform-macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-2563eb?style=for-the-badge)
-![Status: Beta](https://img.shields.io/badge/Status-Beta-e67e22?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-0.3.0-6f42c1?style=for-the-badge)
+![Go](https://img.shields.io/badge/Language-Go-00ADD8?style=for-the-badge&logo=go)
+![Platforms](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20Windows-2563eb?style=for-the-badge)
 
-[🇮🇷 راهنمای فارسی](../../docs/cli-fa.md) · [🇬🇧 English guide](../../docs/cli-en.md)
+[🇮🇷 فارسی](#فارسی) · [🇬🇧 English](#english) · [🏠 Nooty](../../README.md)
 
+<div dir="rtl" lang="fa">
 
-<p align="center">
-  <a href="../../docs/cli-fa.md">📖 راهنمای فارسی</a> ·
-  <a href="../../docs/cli-en.md">📘 English guide</a> ·
-  <a href="../../CONTRIBUTING.md">🤝 Contribute</a>
-</p>
+## فارسی
 
+### 🎯 معرفی
 
-نسخه آزمایشی دستیار برنامه‌نویسی NootyCLI با پیاده‌سازی تک‌فایلی Go. نام نسخه در کد **v0.3.0 Titan** است. رفتار و فرمان‌های این نسخه ممکن است تغییر کنند.
+نسخه آزمایشی دستیار ترمینال با انتخاب ارائه‌دهنده، نقشه پروژه و حالت‌های کاری بیشتر.
 
-[خانه مخزن](../../README.md) · [نسخه اصلی CLI](../README.md) · [وب‌سایت CLI](https://cli.nooty.ir)
+### 📦 پیش‌نیاز
 
-## قابلیت‌ها
+Go را نصب کنید. برای استفاده از مدل میزبانی‌شده به حساب و تنظیمات API نیاز دارید. کد هر نسخه مستقل و مبتنی بر کتابخانه استاندارد Go است.
 
-- گفت‌وگو و حالت‌های `chat`، `cli` و `auto`
-- تنظیم ارائه‌دهنده مدل با گزینه‌های Groq، Gemini، DeepSeek، OpenRouter، Ollama، OpenAI و API سفارشی سازگار
-- نمایش نقشه پروژه با `/map`
-- انتخاب مسیر پروژه، مدیریت یادداشت‌ها و مشاهده تاریخچه
-- پاسخ جریانی و رابط متنی تعاملی
+### 🚀 شروع کار
 
-فهرست مدل‌ها و دسترسی به سرویس‌ها به حساب و تنظیمات ارائه‌دهنده بستگی دارد. حالت `auto` می‌تواند برخی اقدامات را خودکار تأیید کند. برای شروع از `cli` استفاده کنید و تغییرات پیشنهادی را بررسی کنید.
+از ریشه مخزن فرمان ساخت زیر را اجرا کنید. در ویندوز خروجی را با پسوند `.exe` بسازید و از PowerShell اجرا کنید.
 
-## ساخت و اجرا
-
-با نصب Go، از ریشه مخزن اجرا کنید.
+</div>
 
 ```bash
 go build -trimpath -o nooty-beta NootyCLI/Beta/nooty.go
 ./nooty-beta
 ```
 
-در ویندوز نام خروجی را `nooty-beta.exe` انتخاب کنید. نصب‌کننده Bash نیز در [install.sh](install.sh) موجود است. پیش از اجرا آن را بخوانید. نصب‌کننده ممکن است وابستگی‌ها را نصب کند و فایل اجرایی را در مسیر سیستمی قرار دهد.
+<div dir="rtl" lang="fa">
 
-## پیکربندی
+### 💻 استفاده
 
-۱. فرمان `/provider` را برای انتخاب ارائه‌دهنده اجرا کنید.
+با فرمان `/config` مدل را تنظیم کنید. مسیر پروژه را با `/workspace set <path>` انتخاب کنید. برای گفت‌وگو از `/mode chat` و برای کار تعاملی از `/mode cli` استفاده کنید. فرمان `/help` راهنمای نسخه جاری را نمایش می‌دهد.
 
-۲. در صورت نیاز با `/config` تنظیمات API و مدل را وارد کنید.
+### 📚 راهنمای تخصصی
 
-۳. با `/workspace set <path>` مسیر پروژه را تعیین کنید.
+[راهنمای فنی فارسی](../../docs/cli-fa.md) شامل ساختار کد، جریان اجرا، فرمان‌ها و عیب‌یابی است. نصب‌کننده Bash نیز در همین پوشه قرار دارد. پیش از اجرا محتوای آن را بخوانید.
 
-۴. با `/mode cli` حالت تعاملی عامل را فعال کنید.
+</div>
 
-| دستور | کاربرد |
-| --- | --- |
-| `/help` | راهنمای فرمان‌ها |
-| `/model list` | فهرست مدل‌ها |
-| `/model set <id>` | انتخاب مدل |
-| `/mode chat`، `/mode cli`، `/mode auto` | تغییر حالت |
-| `/map` | نمایش نقشه پروژه |
-| `/workspace show` | نمایش مسیر پروژه |
-| `/memory add <note>` | ذخیره یادداشت |
-| `/memory list` | نمایش یادداشت‌ها |
-| `/history` | تاریخچه نشست |
-| `/exit` | خروج |
+<div dir="ltr" lang="en">
 
-## English guide
+## English
 
-NootyCLI Beta is the experimental Go version of the Nooty terminal assistant. Build `nooty.go` with Go, launch the binary, and select a provider using `/provider`. Use `/mode cli` for interactive agent tasks and `/map` to view the workspace map. The `auto` mode can approve actions automatically.
+### 🎯 Overview
 
-## گزارش مشکل
+The experimental terminal assistant with provider selection, a workspace map and additional modes.
 
-در [GitHub Issues](https://github.com/parsaprz429/Nooty/issues) نام نسخه، سیستم‌عامل و مراحل بازتولید را ثبت کنید. کلید API را منتشر نکنید. [مجوز مخزن](../../LICENSE)
+### 📦 Requirements
 
-## 💻 سیستم‌عامل‌ها / Platforms
+Install Go. Hosted models require a compatible API account and configuration. Each edition is a standalone Go source file using the standard library. The repository does not pin a minimum Go version in a go.mod file.
 
-| سیستم‌عامل / OS | روش اجرا / Build and run |
-| --- | --- |
-| 🍎 macOS | Go build · Terminal |
-| 🐧 Linux | Go build · Terminal |
-| 🪟 Windows | Go build · PowerShell · `.exe` |
+### 🚀 Getting started
 
-### 🐹 نسخه Go / Go version
+Run the build and launch commands above from the repository root. On Windows, use an `.exe` output name and launch it in PowerShell.
 
-کد از کتابخانه استاندارد Go استفاده می‌کند. نسخه حداقل دقیق در فایل go.mod این پوشه مشخص نشده است. با `go version` نسخه نصب‌شده را ببینید.
+### 💻 Usage
 
-The source uses the Go standard library. No minimum Go version is pinned in a go.mod file in this directory. Run `go version` to check your installation.
+Use `/config` to configure the model and `/workspace set <path>` to select a project. Choose `/mode chat` for conversation or `/mode cli` for interactive work. Run `/help` for the edition's command reference.
 
-## 📚 مستندات فنی / Technical reference
+### 📚 Developer reference
 
-- [🇮🇷 راهنمای فارسی](../../docs/cli-fa.md) — ساخت، جریان اجرا، توابع و داده‌های محلی
-- [🇬🇧 English developer guide](../../docs/cli-en.md) — build, execution flow, functions and local state
+[English developer guide](../../docs/cli-en.md) covers the source layout, execution flow, commands and troubleshooting. A Bash installer is available in this directory. Read it before running it.
+
+</div>
+
+[🤝 Contributing](../../CONTRIBUTING.md) · [📄 License](../../LICENSE)
