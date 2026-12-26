@@ -1,50 +1,51 @@
-# ⚡ NootySpeedTest
+# NootySpeedTest
 
-![Runtime: PHP](https://img.shields.io/badge/Runtime-PHP-777BB4?style=for-the-badge&logo=php)
-![Interface: Web](https://img.shields.io/badge/Interface-Web-2563eb?style=for-the-badge)
+![Technology](https://img.shields.io/badge/Technology-PHP%20%C2%B7%20HTML%20%C2%B7%20JavaScript-2563eb?style=for-the-badge)
 
 [🇮🇷 فارسی](#فارسی) · [🇬🇧 English](#english) · [🏠 Nooty](../README.md)
 
+<div dir="rtl" lang="fa">
+
 ## فارسی
 
-### 🎯 هدف
+### 🎯 معرفی
 
-NootySpeedTest رابط وب بررسی دسترس‌پذیری یک وب‌سایت است. صفحه ورودی دامنه و نتیجه بررسی را نمایش می‌دهد. نام این ابزار به معنی آزمون سرعت پهنای باند نیست.
+رابط وب نمایش وضعیت دسترس‌پذیری وب‌سایت.
 
-### 📁 ساختار
+### 🚀 روش استفاده
 
-- [index.php](index.php) صفحه و منطق برنامه
+با PHP نصب‌شده فرمان زیر را از ریشه مخزن اجرا کنید و نشانی localhost را باز کنید.
 
-### 🚀 اجرای محلی
+### 💡 نکات
 
-با PHP نصب‌شده از ریشه مخزن اجرا کنید.
+دامنه را در فرم وارد و نتیجه را در صفحه مشاهده کنید. این ابزار آزمون پهنای باند نیست.
+
+</div>
 
 ```bash
 php -S localhost:8000 -t nooty-speedtest
 ```
 
-سپس `http://localhost:8000` را باز کنید. دسترسی سرویس‌های مورد استفاده و تنظیمات محیط بر نتیجه اثر دارد.
-
-### 💡 استفاده
-
-دامنه موردنظر را در کادر وارد کنید و Check را بزنید. نتیجه را در صفحه بخوانید. پیشنهادهای مبتنی بر سرویس خارجی ممکن است در دسترس نباشند.
+<div dir="ltr" lang="en">
 
 ## English
 
-### 🎯 Purpose
+### 🎯 Overview
 
-NootySpeedTest is a web interface for checking website availability. It accepts a domain and displays the result. It is not a bandwidth benchmark.
+A web interface for website availability results.
+
+### 🚀 Usage
+
+With PHP installed, run the command below from the repository root and open the local address.
+
+### 💡 Notes
+
+Enter a domain to view the result. This is not a bandwidth benchmark.
 
 ### 📁 Source
 
-[index.php](index.php) contains the page and application logic.
+[index.php](index.php)
 
-### 🚀 Local setup
+</div>
 
-With PHP installed, run the command above from the repository root and open `http://localhost:8000`.
-
-### 💡 Usage
-
-Enter a domain and select Check. Results depend on the application environment and external services. Optional suggestions may be unavailable.
-
-[🤝 Contribute](../CONTRIBUTING.md) · [📄 License](../LICENSE)
+[📄 License](../LICENSE) · [🤝 Contributing](../CONTRIBUTING.md)
